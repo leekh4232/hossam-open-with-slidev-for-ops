@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open with Slidev 옵시디언 플러그인 시안</title>
+<!-- 시안 하나 = 파일 하나. 외부 주소를 부르지 않음. 화면은 아래 SCREENS 목록에서 번호 순서로 그림.
+     색 값은 옵시디언 1.15.1 기본 테마의 CSS 변수에서 옮김. 아이콘은 Lucide(ISC License, Copyright (c) 2026 Lucide Icons and Contributors) -->
+<style>
+:root{--page:#e6e6ea;--page-ink:#222;--page-sub:#55555e}
+.ob{--b00:#fff;--b05:#fcfcfc;--b10:#fafafa;--b20:#f6f6f6;--b25:#efefef;--b30:#e4e4e4;--b35:#dadada;--b40:#bdbdbd;--faint:#8a8a8a;--muted:#5c5c5c;--ink:#222;
+ --accent:#7c4df0;--accent-soft:#8a5cf526;--link:#6d3fe0;--red:#c9213a;--green:#067d35;--orange:#b25400;--hover:rgba(0,0,0,.067);--btn:#fff;--field:#fff;--cover:rgba(220,220,220,.55);
+ --btn-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.065);--pop:0 8px 28px rgba(0,0,0,.16),0 1px 4px rgba(0,0,0,.08);--code:#f2f2f2;--group:#f9f9f9}
+.ob[data-mode=dark]{--b00:#1c1c1c;--b05:#212121;--b10:#232323;--b20:#282828;--b25:#2e2e2e;--b30:#333;--b35:#3f3f3f;--b40:#555;--faint:#8f8f8f;--muted:#b3b3b3;--ink:#dadada;
+ --accent:#7f52ea;--accent-soft:#8a5cf540;--link:#b39bff;--red:#ff7b80;--green:#5fdc85;--orange:#f0ab5c;--hover:rgba(255,255,255,.075);--btn:#363636;--field:#2a2a2a;--cover:rgba(10,10,10,.55);
+ --btn-shadow:inset 0 .5px .5px .5px rgba(255,255,255,.09),0 2px 4px rgba(0,0,0,.15);--pop:0 10px 32px rgba(0,0,0,.5);--code:#262626;--group:#242424}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:var(--page);color:var(--page-ink);font:15px/1.55 -apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+h1{margin:0;font-size:26px}
+.intro{margin:6px 0 14px;color:var(--page-sub);max-width:900px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 36px;max-width:1536px}
+nav a{padding:3px 10px;border-radius:6px;background:#fff;color:#333;text-decoration:none;font-size:13px}
+.board{margin:0 0 56px;max-width:1536px}
+.board figcaption{margin-bottom:12px}
+.board figcaption b{font-size:18px;display:block}
+.board figcaption span{color:var(--page-sub);max-width:900px;display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+/* 옵시디언 창 */
+.ob{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:10px;border:1px solid var(--b35);background:var(--b00);color:var(--ink);font:13px/1.5 Inter,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;height:560px}
+.ob.full{height:780px}
+.ob button,.ob input{font:inherit;color:inherit}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.main{flex:1;display:flex;min-height:0}
+.ribbon{width:44px;flex:none;background:var(--b20);position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:48px 0 10px;color:var(--muted)}
+.ribbon::before{content:"";position:absolute;left:0;right:0;top:39px;bottom:0;border:solid var(--b30);border-width:1px 1px 0 0}
+.ic{width:30px;height:28px;border:0;background:transparent;border-radius:5px;display:grid;place-items:center;color:var(--muted);flex:none;padding:0}
+.ic.on{background:var(--hover);color:var(--ink)}
+.ic .i{width:17px;height:17px}
+.sp{flex:1}
+.ob:not(.mac) .lights{display:none}
+.lights{position:absolute;z-index:1;left:14px;top:14px;display:flex;gap:8px}.lights i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.side{width:236px;flex:none;background:var(--b20);border-right:1px solid var(--b30);display:flex;flex-direction:column}
+.bar{height:40px;flex:none;display:flex;align-items:center;gap:2px;padding:0 8px;background:var(--b20);border-bottom:1px solid var(--b30)}
+.mac .side>.bar{padding-left:46px}
+.tools{display:flex;justify-content:center;gap:2px;padding:8px 0 4px}
+.tree{padding:4px 8px;flex:1;min-height:0;overflow:hidden}
+.tree div{display:flex;align-items:center;gap:4px;height:26px;padding:0 8px;border-radius:5px;color:var(--muted);white-space:nowrap}
+.tree div.k{padding-left:27px}.tree div.kk{padding-left:44px}
+.tree div.on{background:var(--hover);color:var(--ink)}
+.tree .tag{margin-left:auto;font-size:10px;color:var(--faint)}
+.vault{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-top:1px solid var(--b30);font-weight:500}
+.leaf{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--b00)}
+.leaf+.leaf{border-left:1px solid var(--b30)}
+.tab{height:32px;align-self:flex-end;display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;border-radius:8px 8px 0 0;background:var(--b00);border:1px solid var(--b30);border-bottom-color:var(--b00);margin-bottom:-1px;min-width:0;white-space:nowrap}
+.tab .i{width:14px;height:14px;color:var(--muted)}
+.tab span,.vh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vh{height:40px;flex:none;display:flex;align-items:center;gap:2px;padding:0 10px;color:var(--muted)}
+.vh b{flex:1;text-align:center;font-weight:400;min-width:0}
+.win{display:flex;align-self:stretch;margin-left:auto;margin-right:-8px}.win span{width:44px;display:grid;place-items:center;color:var(--muted)}.win .i{width:13px;height:13px}
+.status{position:absolute;right:0;bottom:0;display:flex;gap:14px;align-items:center;height:26px;padding:0 12px;background:var(--b20);border:1px solid var(--b30);border-width:1px 0 0 1px;border-radius:8px 0 0 0;font-size:12px;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:#1fae55;display:inline-block;margin-right:6px}
+/* 노트 */
+.note{flex:1;min-height:0;overflow:hidden;padding:8px 40px;font-size:15px;line-height:1.6}
+.note h2{font-size:24px;margin:14px 0 4px;line-height:1.3}.note p{margin:6px 0}
+.note hr{border:0;border-top:2px solid var(--b30);margin:20px 0}
+.note a{color:var(--link)}
+.prop{display:grid;grid-template-columns:110px 1fr;row-gap:2px;font-size:13px;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--b30)}
+.prop span{display:flex;align-items:center;gap:6px;height:26px}.prop span:nth-child(even){color:var(--ink)}
+.call{background:color-mix(in srgb,#00a8a8 11%,transparent);border-radius:4px;padding:10px 14px;margin:12px 0}
+.call b{display:flex;gap:6px;align-items:center;color:#00787b}.ob[data-mode=dark] .call b{color:#53dfdd}
+.call p{margin:2px 0 0}
+.pic{display:block;border-radius:2px}
+pre{margin:0;font:13px/1.7 ui-monospace,Menlo,Consolas,"Apple SD Gothic Neo","Malgun Gothic",monospace;white-space:pre-wrap;word-break:break-all}
+/* 미리보기 창 */
+.pv{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 16px 40px;gap:12px;overflow:hidden}
+.slide{container-type:inline-size;position:relative;aspect-ratio:16/9;width:100%;flex:none;background:#fff;color:#22262b;overflow:hidden;border-radius:3px;box-shadow:0 0 0 1px var(--b30)}
+.slide>.body{position:absolute;inset:0;padding:4.2cqw 5.7cqw;font-size:2cqw;line-height:1.55}
+.slide h3{margin:0 0 1.6cqw;font-size:4.1cqw;line-height:1.2;font-weight:500;font-family:Georgia,"AppleMyungjo","Batang",serif}
+.slide p{margin:1.2cqw 0}.slide u{text-decoration:none;border-bottom:1px dashed #777}
+.slide .call{font-size:1.75cqw;padding:1cqw 1.6cqw;margin:1.4cqw 0;background:#e9f6f1;border-left:.35cqw solid #1a7f4f;border-radius:.4cqw}.slide .call b,.ob[data-mode=dark] .slide .call b{color:#136b41}
+.snav{position:absolute;left:0;bottom:0;display:flex;gap:4px;align-items:center;padding:5px 10px;background:#fff;border-top-right-radius:6px;box-shadow:0 0 0 1px #ddd;color:#444;font-size:11px}
+.snav .i{width:14px;height:14px}
+.rows{border:1px solid var(--b30);border-radius:8px}
+.rows>div{display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:38px}
+.rows>div+div{border-top:1px solid var(--b30)}
+.rows span:first-of-type{color:var(--muted);width:72px;flex:none}.rows em{margin-left:auto;font-style:normal;color:var(--link);white-space:nowrap}
+.warn{color:var(--orange)}.err{color:var(--red)}.ok{color:var(--green)}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:12px;padding:0 44px 30px;width:100%;max-width:560px;margin:0 auto}
+.center h4{margin:0;font-size:17px;display:flex;gap:8px;align-items:center}.center h4 .i{width:20px;height:20px}
+.center p{margin:0;color:var(--muted);font-size:13.5px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.btn{height:30px;padding:0 13px;border:0;border-radius:5px;background:var(--btn);box-shadow:var(--btn-shadow);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex:none}
+.ob .btn.cta{background:var(--accent);color:#fff;box-shadow:none}
+.btn .i{width:14px;height:14px}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--code);border:1px solid var(--b30);border-radius:6px;padding:8px 8px 8px 12px;font:12.5px/1.6 ui-monospace,Menlo,Consolas,"Apple SD Gothic Neo",monospace;word-break:break-all}
+.cmd span{flex:1}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{display:flex;gap:9px;align-items:center}.steps li small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.steps .wait{color:var(--faint)}
+.prog{height:6px;border-radius:3px;background:var(--b30);overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.log{background:var(--code);border:1px solid var(--b30);border-radius:6px;padding:8px 12px;font:12px/1.6 ui-monospace,Menlo,Consolas,"Apple SD Gothic Neo",monospace;color:var(--muted);overflow:hidden}
+/* 메뉴와 모달 */
+.menu{position:absolute;z-index:3;background:var(--b20);border:1px solid var(--b35);border-radius:8px;box-shadow:var(--pop);padding:6px;width:216px}
+.menu div{display:flex;align-items:center;gap:9px;height:28px;padding:0 8px;border-radius:5px;white-space:nowrap}
+.menu div.on{background:var(--hover)}.menu hr{border:0;border-top:1px solid var(--b30);margin:6px -6px}
+.menu .i{color:var(--muted)}.menu .i:last-child:not(:first-child){margin-left:auto;width:14px}
+.menu .red,.menu .red .i{color:var(--red)}
+.tip{position:absolute;z-index:3;background:#111;color:#fff;border-radius:6px;padding:4px 9px;font-size:12px;white-space:nowrap}
+.cover{position:absolute;inset:0;z-index:2;background:var(--cover);display:grid;place-items:center;padding:24px}
+.modal{position:relative;width:100%;max-width:560px;background:var(--b00);border:1px solid var(--b35);border-radius:12px;box-shadow:var(--pop);padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-height:100%}
+.modal h4{margin:0;font-size:17px;padding-right:30px}.modal>.x{position:absolute;right:12px;top:12px}
+.modal.prompt{align-self:start;margin-top:20px;padding:0;gap:0}
+.prompt .q{height:46px;padding:0 16px;display:flex;align-items:center;border-bottom:1px solid var(--b30);font-size:15px}
+.prompt .r{padding:8px}.prompt .r div{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:5px}.prompt .r div.on{background:var(--hover)}
+.prompt .r kbd{margin-left:auto;font:12px ui-monospace,Menlo,monospace;color:var(--muted);background:var(--b25);border-radius:4px;padding:1px 6px}
+.prompt .f{display:flex;justify-content:center;gap:16px;border-top:1px solid var(--b30);padding:8px;font-size:12px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1px solid var(--b35);background:var(--b00);border-radius:8px;padding:9px 12px;text-align:left;line-height:1.4}
+.seg button b{display:block;font-size:14px}.seg button small{color:var(--muted);font-size:12px}
+.seg button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft)}
+.set{display:flex;align-items:center;gap:16px;padding:9px 0}.set+.set{border-top:1px solid var(--b30)}
+.set>div:first-child{flex:1;min-width:0}.set small{display:block;color:var(--muted);font-size:12px;line-height:1.45}
+.in{height:30px;border-radius:5px;background:var(--field);box-shadow:inset 0 0 0 1px var(--b35);padding:0 9px;display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0}
+.in .i{width:14px;height:14px;color:var(--muted);margin-left:auto}.in.ph{color:var(--faint)}.in>span{overflow:hidden;text-overflow:ellipsis}
+.tg{width:38px;height:22px;border-radius:11px;background:var(--b40);position:relative;flex:none}.tg::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tg.on{background:var(--accent)}.tg.on::after{left:19px}
+.foot{display:flex;justify-content:flex-end;gap:8px;align-items:center}.foot>span{margin-right:auto;color:var(--muted);font-size:12px}
+.themes{border:1px solid var(--b30);border-radius:8px;overflow:hidden}
+.themes>div{display:flex;align-items:center;gap:12px;padding:8px 12px;min-height:50px}.themes>div+div{border-top:1px solid var(--b30)}
+.themes>div.on{background:var(--accent-soft)}.themes p{margin:0;flex:1;min-width:0;line-height:1.4}.themes small{color:var(--muted);font-size:12px;display:block}
+.themes .st{display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap}.themes .st .i{width:14px;height:14px}
+.badge{font-size:11px;border:1px solid var(--b35);border-radius:4px;padding:0 5px;color:var(--muted);margin-left:6px;font-weight:400}
+.notice{position:absolute;right:16px;top:50px;z-index:4;width:320px;background:#1a1a1a;color:#fff;border-radius:8px;padding:12px 14px;box-shadow:var(--pop);display:grid;gap:8px}
+.ob[data-mode=dark] .notice{background:#333;border:1px solid #555}.ob[data-mode=dark] .notice .btn{background:#4a4a4a}
+.notice .btn{background:#3a3a3a;box-shadow:none;color:#fff}.notice .i{color:#7ee2a0}
+/* 설정 */
+.settings{max-width:none;width:100%;height:100%;flex-direction:row;padding:0;gap:0;overflow:hidden}
+.full .settings{width:1080px;height:700px}
+.snv{width:210px;flex:none;background:var(--b20);border-right:1px solid var(--b30);padding:16px 10px;color:var(--muted)}
+.snv small{display:block;padding:0 8px 4px;font-weight:600}.snv div{height:28px;display:flex;align-items:center;padding:0 8px;border-radius:5px}.snv div.on{background:var(--hover);color:var(--ink)}.snv div+small{margin-top:14px}
+.sbd{flex:1;padding:20px 40px;overflow:hidden}.sbd h5{font-size:14px;margin:16px 0 6px}
+.grp{background:var(--group);border:1px solid var(--b30);border-radius:10px;padding:0 14px}
+/* 변환 비교 */
+.cmp{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+.cmp>section{padding:18px 24px;min-width:0}.cmp>section+section{border-left:1px solid var(--b30)}
+.cmp h5{margin:0 0 10px;font-size:14px}
+mark{background:#ffe58a;color:#222;border-radius:2px;padding:0 2px}
+.conv td,.conv th{padding:5px 8px;border-bottom:1px solid var(--b30);text-align:left;vertical-align:top}.conv{border-collapse:collapse;width:100%;margin-top:12px;font-size:12.5px}
+.conv th{color:var(--muted);font-weight:500}
+@media (max-width:1100px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Open with Slidev 옵시디언 플러그인 시안</h1>
+<p class="intro">확정한 화면입니다. S4는 쓰지 않기로 해서 뺐고, 다른 화면의 번호는 그대로 둡니다. 왼쪽이 밝은 모드, 오른쪽이 어두운 모드입니다. 노트와 파일 이름, 숫자는 모두 꾸며 낸 예시이고 버튼은 움직이지 않습니다.</p>
+<nav></nav>
+<main></main>
+<script>
+const ICONS = {"presentation": "<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />", "download": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "external-link": "<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "ellipsis-vertical": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"12\" cy=\"5\" r=\"1\" /> <circle cx=\"12\" cy=\"19\" r=\"1\" />", "palette": "<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "file-plus": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M9 15h6\" /> <path d=\"M12 18v-6\" />", "folder-plus": "<path d=\"M12 10v6\" /> <path d=\"M9 13h6\" /> <path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />", "arrow-up-narrow-wide": "<path d=\"m3 8 4-4 4 4\" /> <path d=\"M7 4v16\" /> <path d=\"M11 12h4\" /> <path d=\"M11 16h7\" /> <path d=\"M11 20h10\" />", "chevrons-down-up": "<path d=\"m7 20 5-5 5 5\" /> <path d=\"m7 4 5 5 5-5\" />", "panel-left": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M9 3v18\" />", "panel-right": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M15 3v18\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "git-fork": "<circle cx=\"12\" cy=\"18\" r=\"3\" /> <circle cx=\"6\" cy=\"6\" r=\"3\" /> <circle cx=\"18\" cy=\"6\" r=\"3\" /> <path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\" /> <path d=\"M12 12v3\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "terminal": "<path d=\"M12 19h8\" /> <path d=\"m4 17 6-6-6-6\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "vault": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m7.9 7.9 2.7 2.7\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m13.4 10.6 2.7-2.7\" /> <circle cx=\"7.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m7.9 16.1 2.7-2.7\" /> <circle cx=\"16.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m13.4 13.4 2.7 2.7\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "file-code": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 12.5 8 15l2 2.5\" /> <path d=\"m14 12.5 2 2.5-2 2.5\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-alert": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /> <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "loader-circle": "<path d=\"M21 12a9 9 0 1 1-6.219-8.56\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "trash-2": "<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />", "folder": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "minus": "<path d=\"M5 12h14\" />", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />", "power": "<path d=\"M12 2v10\" /> <path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\" />", "list": "<path d=\"M3 5h.01\" /> <path d=\"M3 12h.01\" /> <path d=\"M3 19h.01\" /> <path d=\"M8 5h13\" /> <path d=\"M8 12h13\" /> <path d=\"M8 19h13\" />", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /> <path d=\"m9 15 6-6\" />", "bookmark": "<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />", "monitor-play": "<path d=\"M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z\" /> <path d=\"M12 17v4\" /> <path d=\"M8 21h8\" /> <rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" />", "scroll-text": "<path d=\"M15 12h-5\" /> <path d=\"M15 8h-5\" /> <path d=\"M19 17V5a2 2 0 0 0-2-2H4\" /> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />", "cloud-off": "<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\" /> <path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\" /> <path d=\"m2 2 20 20\" />", "columns-2": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M12 3v18\" />"};
+const I = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const ic = (n, on) => `<button type="button" class="ic${on ? ' on' : ''}" aria-label="${n}">${I(n)}</button>`;
+const btn = (t, cta, i) => `<button type="button" class="btn${cta ? ' cta' : ''}">${i ? I(i) : ''}${t}</button>`;
+
+// 꾸며 낸 사진: 상추 화분
+const plant = w => `<svg class="pic" style="width:${w}" viewBox="0 0 300 180" role="img" aria-label="상추 화분 그림"><rect width="300" height="180" fill="#dcebf3"/><rect y="128" width="300" height="52" fill="#c9a77c"/><path d="M96 112h108l-12 52H108z" fill="#b4613b"/><path d="M90 104h120v14H90z" fill="#c8734a"/><g fill="#5fa845"><ellipse cx="112" cy="84" rx="36" ry="19" transform="rotate(28 112 84)"/><ellipse cx="188" cy="84" rx="36" ry="19" transform="rotate(-28 188 84)"/></g><g fill="#79c057"><ellipse cx="130" cy="64" rx="21" ry="40" transform="rotate(-20 130 64)"/><ellipse cx="170" cy="64" rx="21" ry="40" transform="rotate(20 170 64)"/></g><ellipse cx="150" cy="62" rx="22" ry="44" fill="#98d472"/><path d="M150 104V34" stroke="#6bab4c" stroke-width="3"/></svg>`;
+
+const slide2 = (nav = true, code = '') => `<div class="slide"><div class="body"><h3>상추가 자란 모습</h3>${plant('30.6cqw')}<p>자세한 기록은 <u>상추 일지</u>에 있습니다</p><div class="call"><b>물 주기</b><p style="margin:0">아침에 한 번, 흙이 마르면 한 번 더</p></div>${code}</div>${nav ? `<div class="snav">${I('arrow-left')}${I('arrow-right')}<span>2 / 6</span></div>` : ''}</div>`;
+
+const note = () => `<div class="note"><div class="prop"><span>${I('file-text')}theme</span><span>seriph</span><span>${I('file-text')}title</span><span>텃밭 발표</span></div>
+<h2>우리 동네 텃밭</h2><p>3월부터 6월까지 키운 기록</p><hr><h2>상추가 자란 모습</h2>${plant('300px')}<p>자세한 기록은 <a>상추 일지</a>에 있습니다</p><div class="call"><b>${I('lightbulb')}물 주기</b><p>아침에 한 번, 흙이 마르면 한 번 더</p></div><hr><h2>심은 작물</h2><p>상추, 방울토마토, 고추</p></div>`;
+
+const tree = () => `<div class="tools">${ic('file-plus')}${ic('folder-plus')}${ic('arrow-up-narrow-wide')}${ic('chevrons-down-up')}</div><div class="tree"><div>${I('chevron-right')}모임 기록</div><div>${I('chevron-down')}텃밭</div><div class="kk">상추 기르기</div><div class="kk on">텃밭 발표</div><div class="kk">텃밭 발표<span class="tag">PDF</span></div><div class="kk">토마토 지지대</div><div>${I('chevron-right')}첨부</div><div class="k">읽을 책</div></div><div class="vault">${I('vault')}예시 보관함${'<span class="sp"></span>'}${I('settings')}</div>`;
+const ribbon = hi => `<div class="ribbon">${ic('file-text')}${ic('git-fork')}${ic('layout-dashboard')}${ic('calendar')}${ic('terminal')}${ic('presentation', hi)}</div>`;
+const tabbar = (icon, name, end = '') => `<div class="bar"><div class="tab">${icon ? I(icon) : ''}<span>${name}</span>${I('x')}</div>${ic('plus')}<span class="sp"></span>${end}</div>`;
+const editor = (end = '') => `<div class="leaf">${tabbar('', '텃밭 발표', end)}<div class="vh">${ic('arrow-left')}${ic('arrow-right')}<b>텃밭 / 텃밭 발표</b>${ic('book-open')}${ic('ellipsis-vertical')}</div>${note()}</div>`;
+const preview = (body, end = '', name = '슬라이드: 텃밭 발표', on = true) => `<div class="leaf">${tabbar('presentation', name, end)}<div class="vh">${ic('arrow-left')}${ic('arrow-right')}<b>${name}</b>${on ? ic('palette') + ic('download') + ic('external-link') + ic('refresh-cw') : ''}${ic('ellipsis-vertical')}</div>${body}</div>`;
+const status = t => `<div class="status">${t}</div>`;
+const live = `<div class="pv">${slide2()}<div class="rows"><div>${I('palette')}<span>테마</span>Seriph<em>바꾸기</em></div><div>${I('globe')}<span>주소</span>localhost:3030<em>브라우저에서 열기</em></div><div class="warn">${I('triangle-alert')}<span style="color:inherit">찾지 못함</span>물뿌리개.png (5쪽)<em>노트에서 보기</em></div></div></div>`;
+const winBtns = `<div class="win"><span>${I('minus')}</span><span>${I('square')}</span><span>${I('x')}</span></div>`;
+const app = (mode, right, over = '', hi = true) => { const mac = mode === 'light';
+  return `${mac ? '<div class="lights"><i></i><i></i><i></i></div>' : ''}<div class="main">${ribbon(hi)}<div class="side"><div class="bar">${ic('folder-open', 1)}${ic('search')}${ic('bookmark')}<span class="sp"></span></div>${tree()}</div>${editor()}${right ? preview(right, mac ? '' : winBtns) : ''}</div>${status(right ? '<span><i class="dot"></i>Slidev 3030</span><span>낱말 48개</span>' : '<span>낱말 48개</span>')}${over}`; };
+const pane = (body, name) => `<div class="main">${preview(body, '', name, false)}</div>`;
+const modal = (title, body, cls = '') => `<div class="main">${editor()}</div><div class="cover"><div class="modal ${cls}">${title ? `<h4>${title}</h4>` : ''}${cls === 'prompt' ? '' : `<div class="x">${ic('x')}</div>`}${body}</div></div>`;
+
+// ---------- 내보내기 창 ----------
+const seg = on => `<div class="seg">${[['HTML', '한 파일, 서버 없이 열림'], ['PDF', '인쇄와 제출용'], ['Markdown', '쪽 그림과 md 파일']].map(([n, d]) => `<button type="button" aria-pressed="${n === on}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
+const set = (t, d, c) => `<div class="set"><div>${t}${d ? `<small>${d}</small>` : ''}</div>${c}</div>`;
+const field = (t, w, i, ph) => `<div class="in${ph ? ' ph' : ''}" style="width:${w}px"><span>${t}</span>${i ? I(i) : ''}</div>`;
+const exportModal = (f, sets, foot) => modal('슬라이드 내보내기', `${seg(f)}<div>${sets}</div><div class="foot"><span>${foot}</span>${btn('취소')}${btn('내보내기', 1)}</div>`);
+const where = set('저장 위치', '노트가 있는 폴더', field('텃밭/', 190, 'folder'));
+
+// ---------- 테마 ----------
+const themeRow = (n, id, d, st, on, off = '공식') => `<div class="${on ? 'on' : ''}"><p><b>${n}</b><span class="badge">${off}</span><small>${d}</small></p>${st}</div>`;
+const have = `<span class="st ok">${I('check')}받음</span>`, get = btn('받는 명령', 0, 'copy');
+const themes = (busy) => modal('테마 고르기', `<div class="in ph" style="height:34px">${I('search').replace('class="i"', 'class="i" style="margin:0"')}<span>테마 이름이나 설명으로 찾기</span></div><div class="themes">${[
+  themeRow('Seriph', '', '세리프 글꼴의 격식 있는 테마', have, !busy),
+  themeRow('Default', '', 'Slidev 기본 테마. 미니멀, 라이트/다크', have),
+  themeRow('Bricks', '', '벽돌 느낌의 블록 레이아웃', get, busy),
+  themeRow('Dracula', '', 'Dracula 다크 색상 테마', get, 0, '갤러리'),
+  busy ? '' : themeRow('Nord', '', 'Nord 색상 팔레트', get, 0, '갤러리')].join('')}</div>${busy ? `<p style="margin:0">Bricks 테마를 받는 명령입니다. 터미널에서 실행한 뒤 다시 찾기를 누르세요.</p><div class="log">npm install --prefix "/Users/example/.open-with-slidev/themes" --ignore-scripts --legacy-peer-deps @slidev/theme-bricks@0.25.0</div><div class="btns">${btn('명령 복사', 1, 'copy')}${btn('다시 찾기', 0, 'refresh-cw')}</div>` : ''}<div class="foot"><span>${busy ? '받아야 쓸 수 있음' : '내장 테마 32개 가운데 5개 표시'}</span>${btn('기본 테마로 쓰기')}${btn('이 노트에 쓰기', !busy)}</div>`);
+
+// ---------- 설정 ----------
+const settings = () => `<div class="main">${editor()}</div><div class="cover"><div class="modal settings"><div class="x">${ic('x')}</div><div class="snv"><small>옵션</small><div>일반</div><div>편집기</div><div>파일 및 링크</div><div>모양</div><div>단축키</div><div>코어 플러그인</div><div>커뮤니티 플러그인</div><small style="margin-top:14px">커뮤니티 플러그인</small><div class="on">Open with Slidev</div></div><div class="sbd">
+<div class="grp">${set('기본 테마', '노트에 theme 속성이 없을 때 씀', field('Default', 180, 'chevron-down'))}${set('저장하면 바로 반영', '끄면 새로 고침을 눌렀을 때만 슬라이드를 바꿈', '<span class="tg on"></span>')}${set('미리보기를 닫으면 서버 끄기', '끄면 브라우저로 발표하는 동안 미리보기를 닫아도 됨', '<span class="tg on"></span>')}${set('시작 포트', '노트마다 이 번호부터 빈 포트를 씀', field('3030', 90))}</div>
+<h5>내보내기</h5><div class="grp">${set('저장 위치', '보관함 안 폴더. 비우면 노트가 있는 폴더', field('노트가 있는 폴더', 200, '', 1))}${set('PDF를 만들 브라우저', '비우면 자동으로 찾음. 지금은 Google Chrome을 씀', field('자동', 200, '', 1))}</div>
+<h5>Node.js와 Slidev</h5><div class="grp">${set('Node.js 경로', '비우면 자동으로 찾음. 지금은 v24.4.0을 씀', field('자동', 200, '', 1))}${set('Slidev 경로', '비우면 자동으로 찾음. 지금은 53.3.1을 씀', field('자동', 200, '', 1))}${set('작업 폴더', '받은 테마와 작업용 사본이 들어 있음', btn('폴더 열기'))}</div></div></div></div>`;
+
+// ---------- 화면 목록 ----------
+const step = (s, t, r = '') => `<li class="${s === 'wait' ? 'wait' : ''}"><span class="${s === 'done' ? 'ok' : ''}" style="display:grid">${I(s === 'done' ? 'check' : s === 'now' ? 'loader-circle' : 'minus')}</span>${t}<small>${r}</small></li>`;
+const menuAt = (x, y, items) => `<div class="menu" style="left:${x}px;top:${y}px">${items.map(t => t === '-' ? '<hr>' : `<div class="${t[2] || ''}">${I(t[0])}${t[1]}${t[3] ? I('chevron-right') : ''}</div>`).join('')}</div>`;
+const narrow = (over, hi) => `<div class="lights"><i></i><i></i><i></i></div><div class="main">${ribbon(hi)}<div class="side"><div class="bar">${ic('folder-open', 1)}${ic('search')}${ic('bookmark')}</div>${tree()}</div>${editor()}</div>${over}`;
+const SRC = `---
+theme: seriph
+title: 텃밭 발표
+---
+# 우리 동네 텃밭
+
+---
+
+# 상추가 자란 모습
+
+<mark>![[상추 6주차.png|300]]</mark>
+
+자세한 기록은 <mark>[[상추 기르기|상추 일지]]</mark>에 있습니다
+
+<mark>> [!tip] 물 주기</mark>
+> 아침에 한 번, 흙이 마르면 한 번 더
+
+\`\`\`md
+![[코드 블록 안은 그대로]]
+\`\`\``;
+const SCREENS = [
+ ['노트 옆 미리보기', '노트를 저장하면 오른쪽 슬라이드가 바뀝니다. 찾지 못한 그림은 쪽 번호와 함께 아래에 알립니다. 쪽 넘김 막대는 Slidev가 그리는 것입니다.', m => app(m, live), 'full'],
+ ['빈 상태', '마크다운 노트를 열지 않고 미리보기를 켰을 때입니다.', () => pane(`<div class="center"><h4>${I('presentation')}슬라이드로 볼 노트가 없습니다</h4><p>마크다운 노트를 열고 다시 누르거나, 아래에서 노트를 고르세요.</p><div class="btns">${btn('노트 고르기', 1)}</div></div>`, '슬라이드')],
+ ['Slidev 설치 안내', 'Slidev가 없을 때 나옵니다. 플러그인은 아무것도 설치하지 않고, 터미널에서 실행할 명령을 보여 줍니다.', () => pane(`<div class="center"><h4>${I('download')}Slidev를 설치해야 합니다</h4><p>아래 명령을 복사해 터미널에서 실행하세요. 처음 한 번만 하면 됩니다. 다 되면 다시 찾기를 누르세요.</p><div class="log">npm install -g --ignore-scripts @slidev/cli @slidev/theme-default playwright-chromium</div><div class="rows"><div><span>받는 것</span>Slidev, 기본 테마, PDF 도구</div><div><span>Node.js</span><b class="ok">v24.4.0 찾음</b></div></div><div class="btns">${btn('명령 복사', 1, 'copy')}${btn('다시 찾기', 0, 'refresh-cw')}</div></div>`)],
+ null, // S4는 뺌. 다른 화면의 번호를 바꾸지 않으려고 자리를 비워 둠
+ ['Node.js 없음', 'Node.js를 찾지 못했거나 버전이 낮을 때입니다. 설치 페이지는 누를 때만 브라우저로 엽니다.', () => pane(`<div class="center"><h4 class="warn">${I('triangle-alert')}Node.js를 찾지 못했습니다</h4><p>Slidev를 실행하려면 Node.js 22.22.0 이상이 필요합니다. 설치한 뒤 다시 찾기를 누르세요.</p><div class="btns">${btn('Node.js 받는 곳 열기', 1, 'external-link')}${btn('다시 찾기', 0, 'refresh-cw')}</div><p style="margin-top:10px">이미 설치했다면 터미널에서 <b>which node</b>(Windows는 <b>where node</b>)를 실행해 나온 경로를 넣으세요.</p><div style="display:flex;gap:8px"><div class="in ph" style="flex:1"><span>예: /opt/homebrew/bin/node</span></div>${btn('확인')}</div></div>`)],
+ ['오류', 'Slidev가 뜨지 않았을 때 원인 한 줄과 할 일을 보여 줍니다. 노트의 문법 오류는 Slidev가 슬라이드 자리에 직접 보여 줍니다.', () => pane(`<div class="center"><h4 class="err">${I('circle-alert')}슬라이드를 띄우지 못했습니다</h4><p>테마 <b>garden-note</b>를 찾지 못했습니다. 내장 테마에 없는 이름입니다.</p><div class="btns">${btn('다른 테마 고르기', 1)}${btn('노트 속성 보기')}${btn('다시 시작', 0, 'refresh-cw')}</div><div class="log" style="margin-top:8px">텃밭 발표.md<br>theme: garden-note<br>내장 테마 32개와 보관함 안 테마 폴더에서 찾음</div><div class="btns">${btn('기록 복사', 0, 'copy')}</div></div>`)],
+ ['리본으로 열기', '왼쪽 리본의 발표 아이콘을 누르면 지금 노트가 열립니다.', () => narrow('<div class="tip" style="left:50px;top:212px">Slidev로 열기</div>', true)],
+ ['우클릭으로 열기', '파일 목록, 탭, 편집기에서 같은 메뉴가 나옵니다.', () => narrow(menuAt(150, 196, [['plus', '새 탭에서 열기'], ['columns-2', '오른쪽에 열기'], '-', ['presentation', 'Slidev로 열기', 'on'], ['download', '슬라이드 내보내기...'], '-', ['copy', '사본 만들기'], ['folder-open', '폴더에서 보기'], '-', ['pencil', '이름 바꾸기...'], ['trash-2', '삭제', 'red']]))],
+ ['명령 팔레트로 열기', '단축키는 미리 정해 두지 않습니다. 설정의 단축키에서 직접 지정합니다.', () => modal('', `<div class="q">slidev</div><div class="r"><div class="on">Open with Slidev: 슬라이드로 열기</div><div>Open with Slidev: 브라우저에서 열기</div><div>Open with Slidev: 내보내기</div><div>Open with Slidev: 테마 고르기</div><div>Open with Slidev: 미리보기 모두 끄기</div></div><div class="f"><span>↑↓ 이동</span><span>↵ 실행</span><span>esc 닫기</span></div>`, 'prompt')],
+ ['내보내기 PDF', '비밀번호는 저장하지 않고 내보낼 때마다 묻습니다.', () => exportModal('PDF', where + set('파일 이름', '', field('텃밭 발표.pdf', 190)) + set('비밀번호 걸기', '열 때 비밀번호를 묻는 AES-256 암호화', '<span class="tg on"></span>') + set('비밀번호', '잊으면 파일을 열 수 없음', field('••••••••', 190, 'eye')) + set('비밀번호 다시 입력', '', field('••••••••', 190, 'eye')), '')],
+ ['내보내기 HTML', '같은 이름의 다른 파일이 있으면 덮어쓰기 전에 알립니다.', () => exportModal('HTML', where + set('파일 이름', `<span class="warn">같은 이름의 파일이 있음. 내보내면 바뀜</span>`, field('텃밭 발표.html', 190)), '더블 클릭하면 브라우저에서 열림')],
+ ['내보내기 Markdown', '쪽마다 그림으로 찍고 그 그림을 잇는 md 파일을 만듭니다. 글자를 고칠 수 있는 파일이 아님을 창에서 밝힙니다.', () => exportModal('Markdown', where + set('폴더 이름', '쪽 그림과 md 파일이 들어감', field('텃밭 발표-slides', 190)) + set('md 파일 이름', '원본 노트와 겹치지 않게 다른 이름을 씀', field('텃밭 발표-slides.md', 190)), '슬라이드가 그림으로 들어감')],
+ ['내보내기 진행', '창을 닫아도 계속 진행하고 끝나면 알림이 뜹니다.', () => modal('PDF로 내보내는 중', `<ul class="steps">${step('done', '노트 변환', '그림 3개, 링크 4개')}${step('now', 'PDF 만들기', '')}${step('wait', '비밀번호 걸기')}</ul><div class="prog" role="progressbar" aria-label="내보내는 중"><i style="width:50%"></i></div><div class="foot"><span>6초 지남</span>${btn('중단')}${btn('창 닫기')}</div>`)],
+ ['내보내기 완료', '오른쪽 위 알림에서 바로 열 수 있습니다.', () => `<div class="main">${editor()}</div><div class="notice"><div style="display:flex;gap:9px">${I('check')}<div><b>PDF를 만들었습니다</b><br>텃밭/텃밭 발표.pdf<br>비밀번호 걸림, 2.4MB</div></div><div class="btns">${btn('열기')}${btn('폴더에서 보기')}</div></div>`],
+ ['내보내기 실패', 'PDF와 Markdown은 Chrome이나 Edge가 있어야 만들 수 있습니다. HTML은 없어도 됩니다.', () => modal('PDF를 만들지 못했습니다', `<p style="margin:0">슬라이드를 찍을 브라우저를 찾지 못했습니다. Chrome이나 Edge를 설치하거나, 아래 명령을 터미널에서 실행해 Chromium을 받으세요.</p><div class="log">node "/opt/homebrew/lib/node_modules/playwright-chromium/cli.js" install chromium</div><div class="rows"><div><span>만든 파일</span>없음. 노트는 그대로임</div></div><div class="foot"><span></span>${btn('브라우저 경로 지정')}${btn('HTML로 내보내기')}${btn('명령 복사', 1, 'copy')}</div>`)],
+ ['테마 고르기', '"이 노트에 쓰기"를 누르면 노트의 theme 속성이 바뀝니다. 노트 파일을 고치는 동작은 이것 하나입니다.', () => themes(false)],
+ ['테마 받는 명령', '받지 않은 테마를 고르면 터미널에서 실행할 명령이 나옵니다. 받은 테마는 모든 보관함에서 씁니다.', () => themes(true)],
+ ['설정', '비밀번호를 저장하는 칸은 두지 않습니다.', settings, 'full'],
+ ['문법 변환 비교', '왼쪽이 원본 노트, 오른쪽이 슬라이드입니다. 원본은 그대로 두고 사본만 바꿉니다.', () => `<div class="cmp"><section><h5>원본 노트</h5><pre>${SRC}</pre></section><section><h5>슬라이드 2쪽</h5>${slide2(false, '<pre style="background:#f3f3f3;border-radius:.4cqw;padding:.8cqw 1.4cqw;font-size:1.7cqw">![[코드 블록 안은 그대로]]</pre>')}<table class="conv"><tr><th>노트에 쓴 것</th><th>슬라이드에서</th></tr><tr><td>![[상추 6주차.png|300]]</td><td>너비 300인 그림</td></tr><tr><td>[[상추 기르기|상추 일지]]</td><td>상추 일지 (글자만)</td></tr><tr><td>[!tip] 콜아웃</td><td>Slidev 알림 상자</td></tr><tr><td>코드 블록 안 문법</td><td>바꾸지 않음</td></tr></table></section></div>`, 'cmpb'],
+];
+const slug = i => 'S' + (i + 1);
+document.querySelector('nav').innerHTML = SCREENS.map((s, i) => s && `<a href="#${slug(i)}">${slug(i)} ${s[0]}</a>`).filter(Boolean).join('');
+document.querySelector('main').innerHTML = SCREENS.map((s, i) => {
+  if (!s) return '';
+  const [t, d, fn, size] = s;
+  const one = m => `<div class="ob ${size === 'full' ? 'full' : ''} ${m === 'light' ? 'mac' : ''}" data-mode="${m}">${fn(m)}</div>`;
+  return `<figure class="board" id="${slug(i)}"><figcaption><b>${slug(i)} ${t}</b><span>${d}</span></figcaption><div class="${size === 'full' ? '' : 'pair'}" ${size === 'full' ? 'style="display:grid;gap:24px"' : ''}>${one('light')}${one('dark')}</div></figure>`;
+}).join('');
+</script>
+</body>
+</html>
