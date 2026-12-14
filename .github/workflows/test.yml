@@ -1,0 +1,68 @@
+# macOS와 Windows에서 빌드하고, 화면에 보여 주는 명령으로 Slidev를 설치해 실제로 실행해 봄.
+# push마다 돌지 않음. Actions 화면에서 직접 실행하거나 태그를 올릴 때만 돎
+name: 시험
+on:
+  workflow_dispatch:
+    inputs:
+      os:
+        description: 한 운영체제에서만 실행
+        type: choice
+        options: ['', macos-latest, windows-latest]
+  push:
+    tags: ['*']
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.os && format('["{0}"]', inputs.os) || '["macos-latest","windows-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint
+      - run: npm test
+
+      - name: 안내하는 명령 실행 (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          eval "$(node .test/commands.cjs install)"
+          eval "$(node .test/commands.cjs theme seriph)"
+          eval "$(node .test/commands.cjs chromium)"
+      - name: 안내하는 명령 실행 (Windows PowerShell)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          foreach ($c in @(@('install'), @('theme', 'seriph'))) {
+            $line = node .test/commands.cjs @c
+            Write-Host $line
+            Invoke-Expression $line
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+
+      # 옵시디언이 받는 PATH에 Node.js가 없을 때
+      - name: PATH 없이 Node.js 찾기 (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          node="$(command -v node)"
+          PATH=/usr/bin:/bin:/usr/sbin:/sbin "$node" .test/commands.cjs setup
+      - name: PATH 없이 Node.js 찾기 (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $node = (Get-Command node).Source
+          $env:PATH = 'C:\Windows\System32'
+          & $node .test/commands.cjs setup
+
+      - run: npm run test:real
+        env:
+          OWS_BROWSER: ${{ runner.os == 'Windows' && 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' || '' }}
+          OWS_THEME: seriph
+          OWS_CHROMIUM: ${{ runner.os == 'macOS' && '1' || '' }}

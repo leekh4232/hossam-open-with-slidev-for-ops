@@ -1,5 +1,5 @@
 // 이 컴퓨터의 Node.js, Slidev, 브라우저로 실제로 실행해 봄. 옵시디언은 쓰지 않음
-// OWS_BROWSER: 쓸 브라우저 경로(비우면 자동)
+// OWS_BROWSER: 쓸 브라우저 경로(비우면 자동). OWS_THEME: 쓸 테마(비우면 default). OWS_CHROMIUM: Markdown을 명령으로 받은 Chromium으로 만듦
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as fs from 'node:fs'
@@ -11,7 +11,8 @@ import { helperFolder } from '../src/helpers'
 import { Exporter, Server, SlidevError, type Job } from '../src/slidev'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mNk+M9Qz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 'base64')
-const DECK = '---\nmcp: false\neditor: false\ntheme: default\n---\n# 첫 쪽 글자\n\n<img src="./assets/a.png" alt="" width="300">\n\n---\n\n> [!TIP] 물 주기\n> 아침\n'
+const THEME = process.env.OWS_THEME || 'default'
+const DECK = '---\nmcp: false\neditor: false\n---\n# 첫 쪽 글자\n\n<img src="./assets/a.png" alt="" width="300">\n\n---\n\n> [!TIP] 물 주기\n> 아침\n'
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 const get = (url: string) => fetch(url, { signal: AbortSignal.timeout(20000) })
@@ -20,11 +21,13 @@ const gone = async (url: string) => { for (let i = 0; i < 50; i++, await sleep(2
 async function prepare(root: string): Promise<Job> {
   const found = await findSetup('', '')
   assert.ok(found.ok, `준비가 안 됨: ${JSON.stringify(found)}`)
+  const theme = findTheme(THEME, root, found.setup.slidev)
+  assert.ok(theme, `${THEME} 테마가 없음`)
   const dir = path.join(root, '작업 폴더')
   fs.mkdirSync(path.join(dir, 'assets'), { recursive: true })
   fs.writeFileSync(path.join(dir, 'assets', 'a.png'), PNG)
   fs.writeFileSync(path.join(dir, 'slides.md'), DECK)
-  return { setup: found.setup, data: path.join(root, '자료'), dir, theme: findTheme('default', root, found.setup.slidev) }
+  return { setup: found.setup, data: path.join(root, '자료'), dir, theme }
 }
 
 if (process.env.OWS_HOST) {
@@ -36,7 +39,7 @@ if (process.env.OWS_HOST) {
     setInterval(() => {}, 1000)
   })
 } else {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), '한글 공백 '))
+  const root = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), '한글 공백 '))   // Windows CI의 짧은 이름(RUNNER~1)을 폄
   let job: Job
   let setup: Setup
   test.before(async () => { job = await prepare(root); setup = job.setup; console.log(setup) })
@@ -93,7 +96,7 @@ if (process.env.OWS_HOST) {
   })
 
   test('Markdown은 쪽마다 그림', async () => {
-    const dir = await new Exporter(job).run('md', browser, '', () => {})
+    const dir = await new Exporter(job).run('md', process.env.OWS_CHROMIUM ? { name: 'Chromium', path: '' } : browser, '', () => {})
     assert.deepEqual(fs.readdirSync(dir).sort(), ['1.png', '2.png', 'slides.md'])
     assert.equal((fs.readFileSync(path.join(dir, 'slides.md'), 'utf8').match(/!\[/g) ?? []).length, 2)
   })

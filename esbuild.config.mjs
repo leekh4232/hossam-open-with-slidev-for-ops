@@ -1,5 +1,6 @@
 // 보통: main.js 하나를 만듦. --test: test/*.test.ts를 .test/에 묶음. --watch: 고칠 때마다 다시 만듦
 import esbuild from 'esbuild'
+import { readFileSync } from 'node:fs'
 
 const test = process.argv.includes('--test')
 const options = {
@@ -20,7 +21,9 @@ const options = {
   }],
   ...(test
     ? { entryPoints: ['test/unit.test.ts', 'test/real.test.ts', 'test/commands.ts'], outdir: '.test', outExtension: { '.js': '.cjs' } }
-    : { entryPoints: ['src/main.ts'], outfile: 'main.js', external: ['obsidian', 'electron'] }),
+    : { entryPoints: ['src/main.ts'], outfile: 'main.js', external: ['obsidian', 'electron'],
+        // 설치하는 사람은 main.js만 받으므로 라이선스 고지를 함께 넣음
+        banner: { js: `/*!\n${readFileSync('THIRD-PARTY-NOTICES.txt', 'utf8')}*/` } }),
 }
 if (process.argv.includes('--watch')) await (await esbuild.context(options)).watch()
 else await esbuild.build(options)
