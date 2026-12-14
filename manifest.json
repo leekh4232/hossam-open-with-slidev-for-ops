@@ -1,0 +1,10 @@
+{
+  "id": "open-with-slidev",
+  "name": "Open with Slidev",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.7",
+  "description": "Preview a note as Slidev slides next to the editor and export it to HTML, PDF and Markdown.",
+  "author": "이광호",
+  "authorUrl": "https://github.com/leekh4232",
+  "isDesktopOnly": true
+}

@@ -1,0 +1,105 @@
+// 이 컴퓨터의 Node.js, Slidev, 브라우저로 실제로 실행해 봄. 옵시디언은 쓰지 않음
+// OWS_BROWSER: 쓸 브라우저 경로(비우면 자동)
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import * as fs from 'node:fs'
+import * as os from 'node:os'
+import * as path from 'node:path'
+import { spawn } from 'node:child_process'
+import { findBrowser, findSetup, findTheme, type Setup } from '../src/env'
+import { helperFolder } from '../src/helpers'
+import { Exporter, Server, SlidevError, type Job } from '../src/slidev'
+
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mNk+M9Qz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 'base64')
+const DECK = '---\nmcp: false\neditor: false\ntheme: default\n---\n# 첫 쪽 글자\n\n<img src="./assets/a.png" alt="" width="300">\n\n---\n\n> [!TIP] 물 주기\n> 아침\n'
+
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
+const get = (url: string) => fetch(url, { signal: AbortSignal.timeout(20000) })
+const gone = async (url: string) => { for (let i = 0; i < 50; i++, await sleep(200)) if (await get(url).then(() => false, () => true)) return true; return false }
+
+async function prepare(root: string): Promise<Job> {
+  const found = await findSetup('', '')
+  assert.ok(found.ok, `준비가 안 됨: ${JSON.stringify(found)}`)
+  const dir = path.join(root, '작업 폴더')
+  fs.mkdirSync(path.join(dir, 'assets'), { recursive: true })
+  fs.writeFileSync(path.join(dir, 'assets', 'a.png'), PNG)
+  fs.writeFileSync(path.join(dir, 'slides.md'), DECK)
+  return { setup: found.setup, data: path.join(root, '자료'), dir, theme: findTheme('default', root, found.setup.slidev) }
+}
+
+if (process.env.OWS_HOST) {
+  // 갑자기 죽는 옵시디언 흉내. 아래 시험이 이 프로세스를 강제로 끝냄
+  void prepare(process.env.OWS_HOST).then(async job => {
+    const server = new Server(job, () => {})
+    await server.start(3930)
+    console.log(server.url)
+    setInterval(() => {}, 1000)
+  })
+} else {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), '한글 공백 '))
+  let job: Job
+  let setup: Setup
+  test.before(async () => { job = await prepare(root); setup = job.setup; console.log(setup) })
+  test.after(() => fs.rmSync(root, { recursive: true, force: true, maxRetries: 5 }))
+
+  test('미리보기 서버: 시작과 종료, 포트 나누기', async () => {
+    const server = new Server(job, () => {})
+    await server.start(3930)
+    const second = new Server(job, () => {})
+    await second.start(3930)
+    assert.notEqual(second.port, server.port)
+    assert.match(await (await get(server.url)).text(), /<div id="app">/)
+    await Promise.all([server.stop(), second.stop()])
+    assert.ok(await gone(server.url))
+    assert.deepEqual(fs.readdirSync(path.join(job.data, 'claims')), [])
+  })
+
+  test('부모가 강제로 끝나면 서버도 끝남', async () => {
+    const host = spawn(process.execPath, [__filename], { env: { ...process.env, OWS_HOST: path.join(root, '강제 종료') }, stdio: ['ignore', 'pipe', 'inherit'] })
+    const url = await new Promise<string>(resolve => host.stdout.on('data', (d: Buffer) => { const m = /http\S+/.exec(String(d)); if (m) resolve(m[0]) }))
+    assert.ok((await get(url)).ok)
+    host.kill('SIGKILL')
+    assert.ok(await gone(url))
+  })
+
+  test('HTML은 한 파일', async () => {
+    const file = await new Exporter(job).run('html', null, '', () => {})
+    const html = fs.readFileSync(file, 'utf8')
+    assert.ok(html.includes('첫 쪽 글자') && html.includes('data:image/png'))
+    assert.ok(!/<(script|link)[^>]+(src|href)="\.\//.test(html), '바깥 파일을 부르지 않음')
+  })
+
+  const browser = findBrowser(process.env.OWS_BROWSER ?? '')
+  test('PDF와 비밀번호', async () => {
+    assert.ok(browser, '브라우저가 없음')
+    console.log(browser)
+    const file = await new Exporter(job).run('pdf', browser, '비밀 번호 1!', () => {})
+    const pdf = fs.readFileSync(file)
+    assert.ok(pdf.includes('/Encrypt'))
+    assert.deepEqual(fs.readdirSync(path.dirname(file)), ['slides.pdf'], '암호 없는 PDF를 남기지 않음')
+    const dist = path.join(helperFolder(job.data), 'qpdf', 'dist')
+    interface Qpdf { FS: { writeFile(p: string, b: Uint8Array): void; readFile(p: string): Uint8Array }; callMain(args: string[]): number }
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- 실행할 때 풀어 낸 파일임
+    const create = require(path.join(dist, 'qpdf.js')) as (o: object) => Promise<Qpdf>
+    const opens = async (password: string) => {
+      const q = await create({ locateFile: () => path.join(dist, 'qpdf.wasm'), noInitialRun: true, print() {}, printErr() {} })
+      q.FS.writeFile('/in.pdf', pdf)
+      try { q.callMain([`--password=${password}`, '--decrypt', '/in.pdf', '/out.pdf']); return q.FS.readFile('/out.pdf').length > 0 } catch { return false }
+    }
+    assert.ok(await opens('비밀 번호 1!'))
+    assert.ok(!await opens('틀린 번호'))
+    assert.ok(!await opens(''))
+    process.exitCode = 0   // qpdf가 실패 코드를 남김
+  })
+
+  test('Markdown은 쪽마다 그림', async () => {
+    const dir = await new Exporter(job).run('md', browser, '', () => {})
+    assert.deepEqual(fs.readdirSync(dir).sort(), ['1.png', '2.png', 'slides.md'])
+    assert.equal((fs.readFileSync(path.join(dir, 'slides.md'), 'utf8').match(/!\[/g) ?? []).length, 2)
+  })
+
+  test('Slidev가 뜨지 않으면 원인을 알려 줌', async () => {
+    const broken = { ...job, setup: { ...setup, slidev: root } }
+    await assert.rejects(new Server(broken, () => {}).start(3930), (e: unknown) => e instanceof SlidevError && /cannot find module/i.test(e.message))
+  })
+}
