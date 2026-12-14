@@ -204,7 +204,7 @@ function doneNotice(app: App, name: string, saved: string, locked: boolean): voi
     const body = head.createDiv()
     body.createEl('b', { text: t.done(name) })
     body.createDiv({ text: saved })
-    body.createDiv({ text: (locked ? t.locked : '') + text })
+    if (!saved.endsWith('.md')) body.createDiv({ text: (locked ? t.locked : '') + text })
     const b = f.createDiv({ cls: 'ows-buttons' })
     button(b, t.openFile, () => void (saved.endsWith('.md') ? app.workspace.openLinkText(saved, '', 'tab') : shell.openPath(full)))
     button(b, t.showInFolder, () => shell.showItemInFolder(full))

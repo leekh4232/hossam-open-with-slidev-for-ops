@@ -23,7 +23,7 @@ export class ThemesModal extends Modal {
 
     const search = el.createEl('input', { type: 'search', cls: 'ows-search', placeholder: t.searchTheme, attr: { 'aria-label': t.searchTheme } })
     const list = el.createDiv({ cls: 'ows-themes', attr: { role: 'listbox', 'aria-label': t.theme, tabindex: '0' } })
-    const guide = el.createDiv()
+    const guide = el.createDiv({ cls: 'ows-guide' })
     const foot = el.createDiv({ cls: 'ows-foot' })
     const has = (x: Theme) => Boolean(findTheme(x.id, '', this.slidev))
     const text = (x: Theme) => (korean ? x.description : x.descriptionEn)

@@ -35,6 +35,7 @@
 /* 창 */
 .ows-modal .modal-content { display: flex; flex-direction: column; gap: var(--size-4-3); }
 .ows-modal .setting-item { width: 100%; padding: var(--size-4-2) 0; }
+.ows-modal .setting-item + .setting-item { margin-top: calc(var(--size-4-3) * -1); }
 .ows-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--size-4-2); }
 .ows-seg button { display: block; height: auto; padding: var(--size-4-2) var(--size-4-3); border: 1px solid var(--background-modifier-border); box-shadow: none; background: transparent; text-align: start; white-space: normal; }
 .ows-seg button[aria-pressed="true"] { border-color: var(--interactive-accent); box-shadow: 0 0 0 1px var(--interactive-accent); background: var(--background-modifier-hover); }
@@ -46,7 +47,7 @@
 .ows-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--size-4-2); }
 .ows-steps li { display: flex; align-items: center; gap: var(--size-4-2); }
 .ows-steps small { margin-inline-start: auto; }
-.ows-progress { width: 100%; }
+.ows-progress { width: 100%; accent-color: var(--interactive-accent); }
 .ows-search { width: 100%; }
 .ows-themes { max-height: 300px; overflow-y: auto; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); }
 .ows-themes > p { padding: var(--size-4-3); }
@@ -57,5 +58,6 @@
 .ows-theme > div { flex: 1; min-width: 0; }
 .ows-badge { margin-inline-start: var(--size-2-3); padding: 0 5px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); color: var(--text-muted); font-size: 11px; }
 .ows-state { flex: none; display: inline-flex; align-items: center; gap: var(--size-2-2); font-size: var(--font-ui-smaller); }
-.ows-modal .modal-content > div > * + * { margin-top: var(--size-4-2); }
+.ows-guide { display: flex; flex-direction: column; gap: var(--size-4-2); }
+.ows-guide:empty { display: none; }
 .ows-done { display: flex; gap: var(--size-4-2); margin-bottom: var(--size-4-2); overflow-wrap: anywhere; }

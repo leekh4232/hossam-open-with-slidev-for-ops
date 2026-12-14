@@ -20,11 +20,12 @@ export class SettingsTab extends PluginSettingTab {
     const save = () => void plugin.saveSettings()
     el.empty()
     const theme = new Setting(el).setName(t.defaultTheme).setDesc(t.defaultThemeText)
-    void plugin.setup().then(found => theme.addDropdown(c => {
+    // 중괄호가 필요함: Setting에는 then()이 있어, Promise 안에서 돌려주면 끝없이 되풀이됨
+    void plugin.setup().then(found => { theme.addDropdown(c => {
       const slidev = found.ok ? found.setup.slidev : ''
       for (const x of THEMES) if (x.id === s.defaultTheme || findTheme(x.id, '', slidev)) c.addOption(x.id, x.name)
       c.setValue(themeEntry(s.defaultTheme)?.id ?? 'default').onChange(v => { s.defaultTheme = v; save(); plugin.updateDecks() })
-    }))
+    }) })
     new Setting(el).setName(t.autoRefresh).setDesc(t.autoRefreshText).addToggle(c => c.setValue(s.autoRefresh).onChange(v => { s.autoRefresh = v; save() }))
     new Setting(el).setName(t.stopOnClose).setDesc(t.stopOnCloseText).addToggle(c => c.setValue(s.stopOnClose).onChange(v => { s.stopOnClose = v; save() }))
     new Setting(el).setName(t.startPort).setDesc(t.startPortText).addText(c => c.setValue(String(s.startPort)).onChange(v => {
