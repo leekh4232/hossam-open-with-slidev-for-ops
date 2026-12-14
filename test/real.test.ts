@@ -79,7 +79,7 @@ if (process.env.OWS_HOST) {
     assert.deepEqual(fs.readdirSync(path.dirname(file)), ['slides.pdf'], '암호 없는 PDF를 남기지 않음')
     const dist = path.join(helperFolder(job.data), 'qpdf', 'dist')
     interface Qpdf { FS: { writeFile(p: string, b: Uint8Array): void; readFile(p: string): Uint8Array }; callMain(args: string[]): number }
-    // eslint-disable-next-line @typescript-eslint/no-require-imports -- 실행할 때 풀어 낸 파일임
+     
     const create = require(path.join(dist, 'qpdf.js')) as (o: object) => Promise<Qpdf>
     const opens = async (password: string) => {
       const q = await create({ locateFile: () => path.join(dist, 'qpdf.wasm'), noInitialRun: true, print() {}, printErr() {} })

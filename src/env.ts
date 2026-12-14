@@ -36,7 +36,7 @@ const here: System = { platform: process.platform, env: process.env, home: os.ho
 /** Node.js가 있을 만한 자리. 앞에 있을수록 먼저 씀. shell은 로그인 셸이 알려 준 경로 */
 export function nodePlaces(setting: string, shell: string, s: System = here): string[] {
   const win = s.platform === 'win32'
-  const { join } = win ? path.win32 : path.posix
+  const join = (...p: string[]) => (win ? path.win32 : path.posix).join(...p)
   const name = win ? 'node.exe' : 'node'
   const each = (dir: string | undefined, ...rest: string[]) => !dir ? [] : s.list(dir)
     .sort((a, b) => b.localeCompare(a, 'en', { numeric: true })).map(v => join(dir, v, ...rest, name))
