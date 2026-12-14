@@ -224,7 +224,7 @@ class FailModal extends Modal {
     this.setTitle(t.exportFailed(name))
     if (problem?.kind === 'theme') {
       const theme = themeEntry(problem.name)
-      if (theme) return themeGuide(el, plugin, theme, again)
+      if (theme) { themeGuide(el, plugin, theme, again); return }
       el.createEl('p', { text: t.unknownTheme(problem.name) })
       button(el.createDiv({ cls: 'ows-foot' }), t.otherTheme, () => { this.close(); plugin.openThemes(file) }, { cta: true })
       return

@@ -61,10 +61,11 @@ export function setupGuide(el: HTMLElement, plugin: OpenWithSlidev, found: Found
   button(line, t.confirm, use)
 }
 
-export function themeGuide(el: HTMLElement, plugin: OpenWithSlidev, theme: Theme, again: () => void): void {
+export function themeGuide(el: HTMLElement, plugin: OpenWithSlidev, theme: Theme, again: () => void): HTMLElement {
   el.createEl('p', { text: t.themeCommandText(theme.name) })
   commandBox(el, themeCommand(theme))
   const b = el.createDiv({ cls: 'ows-buttons' })
   copyButton(b, themeCommand(theme))
   button(b, t.findAgain, again, { icon: 'refresh-cw' })
+  return b
 }

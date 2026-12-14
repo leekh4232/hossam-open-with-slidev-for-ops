@@ -12,7 +12,7 @@
 /* 미리보기 */
 .workspace-leaf-content[data-type="open-with-slidev"] .ows-view { padding: 0; display: flex; overflow: auto; }
 .ows-live { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--size-4-3); padding: var(--size-4-1) var(--size-4-4) var(--size-4-8); }
-.ows-live iframe { flex: 1 0 200px; width: 100%; max-height: calc(100cqw * 9 / 16); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); background: #000; }
+.ows-live iframe { flex: 1 0 200px; width: 100%; max-height: calc((100cqw - var(--size-4-4) * 2) * 9 / 16 + 2px); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); background: #000; }
 .workspace-leaf-content[data-type="open-with-slidev"] { container-type: inline-size; }
 .ows-rows { flex: none; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); font-size: var(--font-ui-small); }
 .ows-row { display: flex; align-items: center; gap: var(--size-4-2); padding: var(--size-4-2) var(--size-4-3); }

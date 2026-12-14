@@ -79,6 +79,7 @@ export class SlidesView extends ItemView {
     for (const a of this.actions) a.toggle(live)
     // 제목 글자는 옵시디언이 스스로 고치지 않음
     ;(this.leaf as WorkspaceLeaf & { updateHeader?(): void }).updateHeader?.()
+    this.containerEl.querySelector('.view-header-title')?.setText(this.getDisplayText())
     if (live && this.frame && this.rows) return this.renderRows(this.rows)
 
     this.frame = this.rows = null
@@ -103,8 +104,8 @@ export class SlidesView extends ItemView {
     } else if (state.kind === 'theme' && themeEntry(state.name)) {
       const theme = themeEntry(state.name)!
       heading(box, 'palette', t.needTheme(theme.name))
-      themeGuide(box, this.plugin, theme, again)
-      button(box.createDiv({ cls: 'ows-buttons' }), t.otherTheme, () => this.plugin.openThemes(this.file))
+      const buttons = themeGuide(box, this.plugin, theme, again)
+      button(buttons, t.otherTheme, () => this.plugin.openThemes(this.file))
     } else {
       const unknown = state.kind === 'theme'
       heading(box, 'circle-alert', t.failed, 'mod-error')
