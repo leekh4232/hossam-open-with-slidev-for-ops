@@ -71,7 +71,7 @@ async function askShell(): Promise<string> {
 const isSlidev = (dir: string) => isFile(path.join(dir, 'bin', 'slidev.mjs')) && isFile(path.join(dir, 'dist', 'index.mjs'))
 /** @slidev/cli 폴더, 또는 그것을 설치한 프로젝트 폴더 */
 export function slidevAt(dir: string): string {
-  return [dir, path.join(dir, 'node_modules', '@slidev', 'cli'), path.join(dir, '@slidev', 'cli')].find(isSlidev) ?? ''
+  return !dir ? '' : [dir, path.join(dir, 'node_modules', '@slidev', 'cli'), path.join(dir, '@slidev', 'cli')].find(isSlidev) ?? ''
 }
 /** npm install -g가 쓰는 폴더. npm을 셸 없이 Node로 직접 실행해 한글이나 공백이 든 경로에서도 안전함 */
 async function globalRoot(node: string): Promise<string> {
@@ -92,7 +92,8 @@ export async function findSetup(nodeSetting: string, slidevSetting: string): Pro
     const nodeVersion = (await output(node, ['--version'])).trim()
     if (!/^v\d+\.\d+\.\d+/.test(nodeVersion)) continue
     if (!best || versionAtLeast(nodeVersion, best)) best = nodeVersion
-    const slidev = slidevAt(slidevSetting || await globalRoot(node))
+    // 설정한 경로에 없으면 자동으로 찾음
+    const slidev = (slidevSetting && slidevAt(slidevSetting)) || slidevAt(await globalRoot(node))
     if (!slidev) continue
     const pkg = readPackage(slidev)
     need = /\d+\.\d+\.\d+/.exec(pkg.engines?.node ?? '')?.[0] ?? '0.0.0'

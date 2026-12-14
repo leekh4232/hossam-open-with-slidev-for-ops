@@ -225,7 +225,7 @@ export async function cleanUp(data: string): Promise<void> {
   const claims = path.join(data, 'claims')
   for (const name of fs.existsSync(claims) ? fs.readdirSync(claims) : []) {
     const c = readClaim(path.join(claims, name))
-    if (!c?.owner || alive(c.owner)) continue   // owner가 없으면 원본 플러그인의 것임
+    if (!c?.owner || (alive(c.owner) && alive(c.pid))) continue   // owner가 없으면 원본 플러그인의 것임
     if (c.port && c.pid !== c.owner && alive(c.pid) && await isSlidevProcess(c.pid, c.port)) forceKill(c.pid)
     fs.rmSync(path.join(claims, name), { force: true })
   }
