@@ -13,6 +13,8 @@ export interface Job { setup: Setup; data: string; /** slides.md가 든 작업 �
 const sleep = (ms: number) => new Promise<void>(r => { setTimeout(r, ms) })
 /** 디스크에 적힌 그대로의 경로. macOS는 한글 이름을 두 가지로 열어 주는데 Vite는 디스크의 이름만 씀 */
 const diskPath = (p: string) => (fs.existsSync(p) ? fs.realpathSync.native(p) : p)
+/** Slidev에 넘기는 경로. `C:\테마`처럼 역슬래시만 있으면 Slidev가 경로가 아니라 잘못된 테마 이름으로 봄 */
+const slidevPath = (p: string) => (process.platform === 'win32' ? diskPath(p).replace(/\\/g, '/') : diskPath(p))
 
 // ---------- 프로세스 ----------
 interface Child { process: ChildProcess; text(): string }
@@ -120,7 +122,7 @@ export class Server {
     const file = claimFile(job.data, `port-${port}`)
     if (this.stopped) { fs.rmSync(file, { force: true }); return }
 
-    const child = this.child = launch(job, [...slidevArgs(job), 'slides.md', '--port', String(port), '--theme', diskPath(job.theme)], { OWS_PORT: String(port) })
+    const child = this.child = launch(job, [...slidevArgs(job), 'slides.md', '--port', String(port), '--theme', slidevPath(job.theme)], { OWS_PORT: String(port) })
     let ended = false
     let ready = false
     child.process.on('error', () => { ended = true })
@@ -167,8 +169,8 @@ export class Exporter {
     const guard = ['-r', path.join(helpers, 'guard.cjs')]
     if (format === 'html') {
       const out = path.join(outDir, 'slides.html')
-      const root = diskPath(job.dir)
-      await this.step([...guard, path.join(helpers, 'build-html.cjs'), token({ entry: path.join(root, 'slides.md'), root, out, theme: diskPath(job.theme), slidevPath: job.setup.slidev })], {})
+      const root = slidevPath(job.dir)
+      await this.step([...guard, path.join(helpers, 'build-html.cjs'), token({ entry: `${root}/slides.md`, root, out, theme: slidevPath(job.theme), slidevPath: job.setup.slidev })], {})
       return out
     }
     // 내보내기도 Vite 캐시를 쓰므로 동시에 도는 다른 내보내기와 겹치지 않는 캐시 이름을 차지함
@@ -177,7 +179,7 @@ export class Exporter {
     try {
       const made = format === 'pdf' ? path.join(outDir, password ? 'plain.pdf' : 'slides.pdf') : path.join(outDir, 'md', 'slides.md')
       if (format === 'md') fs.mkdirSync(path.dirname(made))
-      await this.step([...slidevArgs(job), 'export', 'slides.md', '--format', format, '--output', made, '--theme', diskPath(job.theme),
+      await this.step([...slidevArgs(job), 'export', 'slides.md', '--format', format, '--output', made, '--theme', slidevPath(job.theme),
         ...(browser?.path ? ['--executable-path', browser.path] : [])], { OWS_PORT: `export-${slot}` })
       if (format === 'md') return path.dirname(made)
       if (!password) return made

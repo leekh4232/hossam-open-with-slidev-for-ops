@@ -59,7 +59,10 @@ if (process.env.OWS_HOST) {
 
   test('부모가 강제로 끝나면 서버도 끝남', async () => {
     const host = spawn(process.execPath, [__filename], { env: { ...process.env, OWS_HOST: path.join(root, '강제 종료') }, stdio: ['ignore', 'pipe', 'inherit'] })
-    const url = await new Promise<string>(resolve => host.stdout.on('data', (d: Buffer) => { const m = /http\S+/.exec(String(d)); if (m) resolve(m[0]) }))
+    const url = await new Promise<string>((resolve, reject) => {
+      host.stdout.on('data', (d: Buffer) => { const m = /http\S+/.exec(String(d)); if (m) resolve(m[0]) })
+      host.on('exit', () => reject(new Error('서버를 띄우지 못함')))
+    })
     assert.ok((await get(url)).ok)
     host.kill('SIGKILL')
     assert.ok(await gone(url))

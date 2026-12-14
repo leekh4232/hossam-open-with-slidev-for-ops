@@ -62,6 +62,7 @@ jobs:
           & $node .test/commands.cjs setup
 
       - run: npm run test:real
+        timeout-minutes: 15
         env:
           OWS_BROWSER: ${{ runner.os == 'Windows' && 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' || '' }}
           OWS_THEME: seriph
