@@ -16,7 +16,7 @@ class Cover {
   private frame: HTMLIFrameElement | null = null
   private readonly draw = () => this.render()
 
-  constructor(private plugin: OpenWithSlidev, readonly view: MarkdownView, readonly deck: Deck) {
+  constructor(private plugin: OpenWithSlidev, readonly view: MarkdownView, readonly deck: Deck, private pages: Map<TFile, number>) {
     const host = view.previewMode.containerEl
     host.addClass('ows-reading-host')
     this.el = host.createDiv({ cls: 'ows-reading' })
@@ -30,8 +30,18 @@ class Cover {
   }
   /** 원고를 보는 동안에는 슬라이드로 돌아가는 단추만 남김 */
   private toggle(hidden: boolean) { this.hidden = hidden; this.frame = null; this.render() }
+  /** 이 노트에서 마지막으로 보던 쪽의 주소 */
+  private get url() { const n = this.pages.get(this.deck.file); return this.deck.url + (n && n > 1 ? String(n) : '') }
+  /** 슬라이드가 보낸 쪽 번호 (Deck이 작업 폴더에 둔 setup/main.ts) */
+  heard(e: MessageEvent) {
+    if (!this.frame || e.source !== this.frame.contentWindow) return false
+    const page = (e.data as { owsPage?: unknown } | null)?.owsPage
+    const m = typeof page === 'string' ? /^\/(\d+)/.exec(page) : null
+    if (m) this.pages.set(this.deck.file, Number(m[1]))
+    return true
+  }
   private refresh() {
-    void this.deck.update().then(() => { if (this.frame && this.deck.state.kind === 'live') this.frame.src = this.deck.url })
+    void this.deck.update().then(() => { if (this.frame && this.deck.state.kind === 'live') this.frame.src = this.url })
   }
 
   render() {
@@ -53,7 +63,7 @@ class Cover {
       tool('refresh-cw', t.refresh, () => this.refresh())
       tool('external-link', t.openBrowser, () => void shell.openExternal(deck.url))
       // 슬라이드는 다른 주소의 페이지라 옵시디언 안을 읽거나 바꿀 수 없음
-      this.frame = el.createEl('iframe', { attr: { src: deck.url, title: t.viewOf(deck.file.basename), sandbox: 'allow-scripts allow-same-origin allow-popups allow-forms', allow: 'fullscreen' } })
+      this.frame = el.createEl('iframe', { attr: { src: this.url, title: t.viewOf(deck.file.basename), sandbox: 'allow-scripts allow-same-origin allow-popups allow-forms', allow: 'fullscreen' } })
       return
     }
     const box = el.createDiv({ cls: 'ows-center' })
@@ -70,6 +80,8 @@ export class Reading {
   private covers = new Map<WorkspaceLeaf, Cover>()
   /** 읽기 모드로 본 노트. 뒤쪽이 최근 */
   private recent: TFile[] = []
+  /** 노트마다 마지막으로 보던 쪽. 서버가 꺼졌다 다시 떠도 이 쪽으로 감. 옵시디언을 닫으면 잊음 */
+  private pages = new Map<TFile, number>()
 
   constructor(private plugin: OpenWithSlidev) {}
 
@@ -87,12 +99,13 @@ export class Reading {
       if (cover && (!want || cover.deck.file !== view.file || cover.view !== view)) { cover.remove(); this.covers.delete(leaf) }
       if (!want || !view.containerEl.isShown()) continue
       const file = view.file!
-      if (!this.covers.has(leaf)) this.covers.set(leaf, new Cover(plugin, view, plugin.deck(file)))
+      if (!this.covers.has(leaf)) this.covers.set(leaf, new Cover(plugin, view, plugin.deck(file), this.pages))
       this.recent = [...this.recent.filter(f => f !== file), file]
     }
     for (const [leaf, cover] of this.covers) if (!plugin.app.workspace.getLeavesOfType('markdown').includes(leaf)) { cover.remove(); this.covers.delete(leaf) }
     this.trim()
   }
+  heard(e: MessageEvent) { for (const c of this.covers.values()) if (c.heard(e)) return }
   /** 서버가 꺼진 노트의 덮개를 뗌. 다음에 그 노트를 보면 다시 붙음 */
   forget(file: TFile) { for (const [leaf, c] of this.covers) if (c.deck.file === file) { c.remove(); this.covers.delete(leaf) } }
   detach() { for (const c of this.covers.values()) c.remove(); this.covers.clear() }

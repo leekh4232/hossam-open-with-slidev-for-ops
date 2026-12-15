@@ -102,6 +102,11 @@ function slidevArgs(job: Job): string[] {
 }
 
 // ---------- 미리보기 서버 ----------
+/** 작업 폴더의 setup/main.js. 쪽이 바뀔 때마다 옵시디언에 알림. 읽기 모드가 보던 쪽을 기억하는 데 씀 (src/reading.ts) */
+export const PAGE_SETUP = `export default ({ router }) => {
+  if (window.parent !== window) router.afterEach(to => window.parent.postMessage({ owsPage: to.path }, '*'))
+}
+`
 export class Server {
   port = 0
   private child: Child | null = null

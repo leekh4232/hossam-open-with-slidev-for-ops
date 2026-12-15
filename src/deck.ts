@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { FileSystemAdapter, getLinkpath, normalizePath, type App, type TFile } from 'obsidian'
 import { convert, dataSlot, frontmatterTheme, type Issue } from './convert'
 import { DATA, findTheme, type Found, type Setup } from './env'
-import { Server, SlidevError } from './slidev'
+import { PAGE_SETUP, Server, SlidevError } from './slidev'
 import type OpenWithSlidev from './main'
 
 export const fullPath = (app: App, p: string) => (app.vault.adapter as FileSystemAdapter).getFullPath(p)
@@ -126,6 +126,9 @@ export class Deck {
     this.theme = await chooseTheme(this.plugin, this.file, found.setup)
     if (!this.theme.dir) { await this.halt(); return this.set({ kind: 'theme', name: this.theme.name }) }
     const built = await build(this.plugin.app, this.file, this.dir)
+    // Slidev는 서버를 띄울 때 setup 폴더를 찾으므로 그 전에 둠
+    const setup = path.join(this.dir, 'setup', 'main.js')
+    if (!fs.existsSync(setup)) { fs.mkdirSync(path.dirname(setup), { recursive: true }); fs.writeFileSync(setup, PAGE_SETUP) }
     this.notices = built.notices
     this.used = built.used
     if (this.server && !restart && before === this.theme.dir) return this.set({ kind: 'live' })

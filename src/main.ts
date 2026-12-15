@@ -8,6 +8,7 @@ import { Reading } from './reading'
 import { DEFAULTS, SettingsTab, type LocalKey, type Settings } from './settings'
 import { cleanUp, type Exporter } from './slidev'
 import { ThemesModal } from './themes'
+import { Tree } from './tree'
 import { SlidesView, VIEW } from './view'
 
 export default class OpenWithSlidev extends Plugin {
@@ -15,6 +16,7 @@ export default class OpenWithSlidev extends Plugin {
   /** 노트마다 끝나지 않은 내보내기 */
   exporting = new Map<string, Promise<void>>()
   reading = new Reading(this)
+  private tree = new Tree(this)
   private decks = new Map<TFile, Deck>()
   private exporters = new Set<Exporter>()
   private found: Promise<Found> | null = null
@@ -71,6 +73,18 @@ export default class OpenWithSlidev extends Plugin {
       this.registerEvent(this.app.metadataCache.on('changed', sync))
     })
     this.register(() => this.reading.detach())
+    // 슬라이드에서 보던 쪽을 받음 (src/reading.ts)
+    this.registerDomEvent(window, 'message', e => this.reading.heard(e))
+
+    // 파일 트리의 슬라이드 노트 표시. 트리가 새로 생기면 layout-change, 머리말과 이름이 바뀌면 changed와 rename이 옴
+    this.app.workspace.onLayoutReady(() => {
+      this.tree.watch()
+      this.registerEvent(this.app.workspace.on('layout-change', () => this.tree.watch()))
+      this.registerEvent(this.app.metadataCache.on('changed', () => this.tree.later()))
+      this.registerEvent(this.app.metadataCache.on('resolved', () => this.tree.later()))
+      this.registerEvent(vault.on('rename', () => this.tree.later()))
+    })
+    this.register(() => this.tree.detach())
 
     this.registerEvent(this.app.workspace.on('quit', tasks => { tasks.addPromise(this.stopProcesses()) }))
     this.registerDomEvent(window, 'beforeunload', () => void this.stopProcesses())

@@ -5,10 +5,12 @@ import assert from 'node:assert/strict'
 import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
+import * as http from 'node:http'
 import { spawn } from 'node:child_process'
 import { findBrowser, findSetup, findTheme, type Setup } from '../src/env'
 import { helperFolder } from '../src/helpers'
-import { Exporter, Server, SlidevError, type Job } from '../src/slidev'
+import { Exporter, PAGE_SETUP, Server, SlidevError, type Job } from '../src/slidev'
+import { findPlaywright } from '../src/env'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mNk+M9Qz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 'base64')
 const THEME = process.env.OWS_THEME || 'default'
@@ -102,6 +104,35 @@ if (process.env.OWS_HOST) {
     const dir = await new Exporter(job).run('md', process.env.OWS_CHROMIUM ? { name: 'Chromium', path: '' } : browser, '', () => {})
     assert.deepEqual(fs.readdirSync(dir).sort(), ['1.png', '2.png', 'slides.md'])
     assert.equal((fs.readFileSync(path.join(dir, 'slides.md'), 'utf8').match(/!\[/g) ?? []).length, 2)
+  })
+
+  test('보던 쪽을 옵시디언에 알림', async () => {
+    assert.ok(browser, '브라우저가 없음')
+    const dir = path.join(root, '쪽 알림')
+    fs.cpSync(job.dir, dir, { recursive: true })
+    fs.mkdirSync(path.join(dir, 'setup'))
+    fs.writeFileSync(path.join(dir, 'setup', 'main.js'), PAGE_SETUP)
+    const server = new Server({ ...job, dir }, () => {})
+    await server.start(3930)
+    // 이 시험에 쓰는 것만 적은 playwright의 형
+    interface Page { goto(url: string): Promise<unknown>; waitForFunction(f: (k: number) => boolean, arg: number, o: object): Promise<unknown>; evaluate<T>(f: () => T): Promise<T>; frames(): { locator(s: string): { click(): Promise<void> } }[]; keyboard: { press(key: string): Promise<void> } }
+    const { chromium } = require(findPlaywright(setup.slidev)) as { chromium: { launch(o: object): Promise<{ newPage(): Promise<Page>; close(): Promise<void> }> } }
+    const chrome = await chromium.launch({ executablePath: browser.path })
+    // 브라우저 안에서 실행되므로 바깥 변수를 쓰지 않음
+    let parent: http.Server | null = null
+    const heard = () => (window as unknown as { pages: string[] }).pages
+    try {
+      // about:blank 안에서는 Slidev가 localStorage를 읽지 못해 뜨지 않으므로 부모 페이지도 주소로 띄움
+      parent = http.createServer((_, res) => { res.setHeader('content-type', 'text/html'); res.end(`<iframe src="${server.url}2" width="800" height="450"></iframe><script>window.pages = []; addEventListener('message', e => pages.push(e.data.owsPage))</script>`) })
+      await new Promise<void>(r => parent!.listen(0, '127.0.0.1', r))
+      const page = await chrome.newPage()
+      await page.goto(`http://127.0.0.1:${(parent.address() as { port: number }).port}/`)
+      const pages = async (n: number) => { await page.waitForFunction(k => (window as unknown as { pages: string[] }).pages.length >= k, n, { timeout: 60000 }); return page.evaluate(heard) }
+      assert.deepEqual(await pages(1), ['/2'], '주소의 쪽에서 시작함')
+      await page.frames()[1]!.locator('body').click()   // 슬라이드에 초점을 둬야 키를 받음
+      await page.keyboard.press('ArrowLeft')
+      assert.deepEqual(await pages(2), ['/2', '/1'])
+    } finally { parent?.close(); await chrome.close(); await server.stop() }
   })
 
   test('Slidev가 뜨지 않으면 원인을 알려 줌', async () => {

@@ -84,7 +84,9 @@ A note with `theme` or `slidev: true` in its properties shows slides instead of 
 - Press **Show manuscript** at the top right to see the normal reading view, and **Show slides** to go back
 - Servers stay on for the last 2 notes seen in reading view. Coming back to the same note does not start a new one
 - The first open takes a few seconds, and each server uses a few hundred MB of memory
+- After switching to editing view and back, the slides open at the slide you were on, even if the server was restarted. This is forgotten when Obsidian closes
 - Turn off **Show slides in reading view** in the settings to stop this
+- In the file explorer, slide notes (`.nav-file-title`) get a `data-slidev-deck` attribute. Draw an icon with a CSS snippet, for example `.nav-file-title[data-slidev-deck]::before { content: "▶ "; }`
 
 ### Exporting
 
