@@ -6,8 +6,8 @@ import { DATA, findTheme, themeEntry, THEMES } from './env'
 import { t } from './i18n'
 import type OpenWithSlidev from './main'
 
-export interface Settings { defaultTheme: string; autoRefresh: boolean; stopOnClose: boolean; startPort: number; exportFolder: string }
-export const DEFAULTS: Settings = { defaultTheme: 'default', autoRefresh: true, stopOnClose: true, startPort: 3030, exportFolder: '' }
+export interface Settings { defaultTheme: string; autoRefresh: boolean; stopOnClose: boolean; readingSlides: boolean; startPort: number; exportFolder: string }
+export const DEFAULTS: Settings = { defaultTheme: 'default', autoRefresh: true, stopOnClose: true, readingSlides: true, startPort: 3030, exportFolder: '' }
 export type LocalKey = 'node' | 'slidev' | 'browser'
 
 export class SettingsTab extends PluginSettingTab {
@@ -28,6 +28,7 @@ export class SettingsTab extends PluginSettingTab {
     }) })
     new Setting(el).setName(t.autoRefresh).setDesc(t.autoRefreshText).addToggle(c => c.setValue(s.autoRefresh).onChange(v => { s.autoRefresh = v; save() }))
     new Setting(el).setName(t.stopOnClose).setDesc(t.stopOnCloseText).addToggle(c => c.setValue(s.stopOnClose).onChange(v => { s.stopOnClose = v; save() }))
+    new Setting(el).setName(t.readingSlides).setDesc(t.readingSlidesText).addToggle(c => c.setValue(s.readingSlides).onChange(v => { s.readingSlides = v; save(); plugin.reading.sync() }))
     new Setting(el).setName(t.startPort).setDesc(t.startPortText).addText(c => c.setValue(String(s.startPort)).onChange(v => {
       const n = Number(v)
       if (Number.isInteger(n) && n >= 1024 && n <= 65535) { s.startPort = n; save() }

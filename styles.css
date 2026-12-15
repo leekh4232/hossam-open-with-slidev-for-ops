@@ -32,6 +32,15 @@
 .ows-log { padding: var(--size-4-2) var(--size-4-3); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); background: var(--background-secondary); color: var(--text-muted); font-family: var(--font-monospace); font-size: var(--font-ui-smaller); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 .ows-status::before { content: ""; width: 7px; height: 7px; margin-right: var(--size-2-3); border-radius: 50%; background: var(--color-green); }
 
+/* 읽기 모드의 슬라이드. 원고를 보는 동안에는 오른쪽 위 단추만 남김 */
+.ows-reading-host { position: relative; }
+.ows-reading { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; background: var(--background-primary); container-type: inline-size; }
+.ows-reading.is-manuscript { inset: var(--size-4-2) var(--size-4-4) auto auto; background: none; }
+.ows-reading-bar { flex: none; display: flex; justify-content: flex-end; gap: var(--size-2-2); padding: var(--size-2-2) var(--size-4-2); }
+.ows-reading.is-manuscript .ows-reading-bar { padding: 0; background: var(--background-primary); border-radius: var(--radius-s); }
+.ows-reading iframe { flex: 1; width: 100%; border: 0; background: #000; }
+.ows-reading .ows-center { overflow: auto; }
+
 /* 창 */
 .ows-modal .modal-content { display: flex; flex-direction: column; gap: var(--size-4-3); }
 .ows-modal .setting-item { width: 100%; padding: var(--size-4-2) 0; }

@@ -77,6 +77,15 @@ What we grew from March to June
 
 If you want to close the preview while presenting, first turn off **Stop the server when the preview closes** in the settings. Otherwise the slides in the browser stop too.
 
+### Reading view
+
+A note with `theme` or `slidev: true` in its properties shows slides instead of the text in reading view. Switch to editing view to get the editor back.
+
+- Press **Show manuscript** at the top right to see the normal reading view, and **Show slides** to go back
+- Servers stay on for the last 2 notes seen in reading view. Coming back to the same note does not start a new one
+- The first open takes a few seconds, and each server uses a few hundred MB of memory
+- Turn off **Show slides in reading view** in the settings to stop this
+
 ### Exporting
 
 Click the export icon above the preview, or right-click the note and choose **Export slides**.
@@ -108,6 +117,7 @@ For a theme folder inside the vault, write a path relative to the note, such as 
 | Default theme | Default | Used when a note has no `theme` property |
 | Update on save | On | When off, slides change only when you press Refresh |
 | Stop the server when the preview closes | On | When off, the slides stay open in the browser after the preview closes |
+| Show slides in reading view | On | Shows notes with `theme` or `slidev: true` in the properties as slides in reading view |
 | First port | 3030 | The next free port from this number is used |
 | Save to | Folder of the note | Folder in the vault for exported files |
 | Browser, Node.js and Slidev paths | Automatic | Kept on this computer and not synced |

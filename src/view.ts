@@ -65,7 +65,7 @@ export class SlidesView extends ItemView {
   private leave() {
     if (!this.deck) return
     this.deck.onChange.delete(this.draw)
-    if (this.plugin.settings.stopOnClose) this.plugin.close(this.deck.file)
+    if (this.plugin.settings.stopOnClose && !this.plugin.reading.uses(this.deck.file)) this.plugin.close(this.deck.file)
     this.deck = null
   }
   private refresh() {

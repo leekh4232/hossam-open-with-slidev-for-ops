@@ -147,3 +147,6 @@ export const installCommand = (platform: string = process.platform) =>
 export const themeCommand = (t: Theme, dir = THEMES_DIR, platform: string = process.platform) =>
   `${npm(platform)} install --prefix "${dir}" --ignore-scripts --legacy-peer-deps "${t.pkg}@${t.version}" "vite@8.4.2"`
 export const chromiumCommand = (playwright: string) => `node "${path.join(playwright, 'cli.js')}" install chromium`
+
+/** 머리말에 theme이나 slidev: true가 있으면 슬라이드 원고로 봄 */
+export const isDeck = (fm: Record<string, unknown> | undefined) => Boolean(fm && ((typeof fm.theme === 'string' && fm.theme.trim()) || fm.slidev === true))

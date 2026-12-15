@@ -4,7 +4,7 @@ import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
 import { convert, frontmatterTheme } from '../src/convert'
-import { installCommand, nodePlaces, themeCommand, themeEntry, versionAtLeast } from '../src/env'
+import { installCommand, isDeck, nodePlaces, themeCommand, themeEntry, versionAtLeast } from '../src/env'
 import { helperFolder } from '../src/helpers'
 import { causeOf, cleanUp } from '../src/slidev'
 
@@ -143,4 +143,10 @@ test('작업 폴더 정리', async () => {
 
 test('오류 원인 한 줄', () => {
   assert.equal(causeOf('시작\nError: theme not found\n    at a (b.js:1)\n[x] Failed to patch FloatingVue'), 'Error: theme not found')
+})
+
+test('읽기 모드에서 슬라이드로 볼 노트', () => {
+  assert.equal(isDeck({ theme: '../_slidev-themes/jussam' }), true)
+  assert.equal(isDeck({ slidev: true }), true)
+  for (const fm of [undefined, {}, { theme: '' }, { theme: '  ' }, { slidev: false }, { slidev: 'true' }, { tags: ['여행'] }]) assert.equal(isDeck(fm), false, JSON.stringify(fm))
 })

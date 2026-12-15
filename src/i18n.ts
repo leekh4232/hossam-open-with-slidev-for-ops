@@ -12,6 +12,7 @@ const ko = {
   // 미리보기
   noNote: '슬라이드로 볼 노트가 없습니다', noNoteText: '마크다운 노트를 열고 다시 누르거나, 아래에서 노트를 고르세요.', pickNote: '노트 고르기',
   starting: '슬라이드를 띄우고 있습니다',
+  showManuscript: '원고 보기', showSlides: '슬라이드 보기', seeDetails: '자세히 보기',
   theme: '테마', change: '바꾸기', address: '주소', seeNote: '노트에서 보기',
   missing: '찾지 못함', unsupported: '지원 안 함', page: (n: number) => ` (${n}쪽)`,
   // 준비 안내
@@ -46,7 +47,7 @@ const ko = {
   browserPath: '브라우저 경로 지정', asHtml: 'HTML로 내보내기',
   // 설정
   defaultTheme: '기본 테마', defaultThemeText: '노트에 theme 속성이 없을 때 씀', autoRefresh: '저장하면 바로 반영', autoRefreshText: '끄면 새로 고침을 눌렀을 때만 슬라이드를 바꿈',
-  stopOnClose: '미리보기를 닫으면 서버 끄기', stopOnCloseText: '끄면 브라우저로 발표하는 동안 미리보기를 닫아도 됨', startPort: '시작 포트', startPortText: '노트마다 이 번호부터 빈 포트를 씀',
+  stopOnClose: '미리보기를 닫으면 서버 끄기', stopOnCloseText: '끄면 브라우저로 발표하는 동안 미리보기를 닫아도 됨', readingSlides: '읽기 모드에서 슬라이드로 보기', readingSlidesText: '머리말에 theme이나 slidev: true가 있는 노트. 최근에 본 2개까지 서버를 켜 둠', startPort: '시작 포트', startPortText: '노트마다 이 번호부터 빈 포트를 씀',
   exportFolderText: '보관함 안 폴더. 비우면 노트가 있는 폴더', noteFolder: '노트가 있는 폴더', browser: 'PDF를 만들 브라우저', auto: '자동',
   autoNow: (n: string) => `비우면 자동으로 찾음. 지금 쓰는 것: ${n}`, autoNone: '비우면 자동으로 찾음. 지금은 찾지 못함', now: (n: string) => `지금 쓰는 것: ${n}`, badPath: '이 경로에서 찾지 못함. 비우면 자동으로 찾음', finding: '찾는 중',
   nodeAndSlidev: 'Node.js와 Slidev', nodePath: 'Node.js 경로', slidevPath: 'Slidev 경로', dataFolder: '작업 폴더', dataFolderText: '받은 테마와 작업용 사본이 들어 있음', openFolder: '폴더 열기',
@@ -60,6 +61,7 @@ const en: typeof ko = {
   copyCommand: 'Copy command', copied: 'Copied', findAgain: 'Look again', cancel: 'Cancel', closeWindow: 'Close window', confirm: 'Use',
   noNote: 'No note to show as slides', noNoteText: 'Open a Markdown note and try again, or pick one below.', pickNote: 'Pick a note',
   starting: 'Starting the slides',
+  showManuscript: 'Show manuscript', showSlides: 'Show slides', seeDetails: 'Show details',
   theme: 'Theme', change: 'Change', address: 'Address', seeNote: 'Show in note',
   missing: 'Not found', unsupported: 'Not supported', page: n => ` (slide ${n})`,
   needSlidev: 'Slidev is not installed',
@@ -89,7 +91,7 @@ const en: typeof ko = {
   noPlaywright: 'The tool that captures the slides is missing. Run the command below in a terminal, then export again.',
   browserPath: 'Set browser path', asHtml: 'Export to HTML',
   defaultTheme: 'Default theme', defaultThemeText: 'Used when a note has no theme property', autoRefresh: 'Update on save', autoRefreshText: 'When off, slides change only when you press Refresh',
-  stopOnClose: 'Stop the server when the preview closes', stopOnCloseText: 'Turn off to close the preview while presenting in a browser', startPort: 'First port', startPortText: 'Each note uses the next free port from this number',
+  stopOnClose: 'Stop the server when the preview closes', stopOnCloseText: 'Turn off to close the preview while presenting in a browser', readingSlides: 'Show slides in reading view', readingSlidesText: 'For notes with theme or slidev: true in the properties. Keeps servers for the last 2 notes', startPort: 'First port', startPortText: 'Each note uses the next free port from this number',
   exportFolderText: 'Folder in the vault. Empty means the folder of the note', noteFolder: 'Folder of the note', browser: 'Browser for PDF', auto: 'Automatic',
   autoNow: n => `Found automatically when empty. Now using ${n}`, autoNone: 'Found automatically when empty. Nothing found yet', now: n => `Now using ${n}`, badPath: 'Nothing found at this path. Leave it empty to search automatically', finding: 'Searching',
   nodeAndSlidev: 'Node.js and Slidev', nodePath: 'Node.js path', slidevPath: 'Slidev path', dataFolder: 'Working folder', dataFolderText: 'Holds installed themes and working copies', openFolder: 'Open folder',

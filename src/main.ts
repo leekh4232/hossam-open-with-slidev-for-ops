@@ -4,6 +4,7 @@ import { Deck } from './deck'
 import { DATA, findBrowser, findSetup, type Browser, type Found } from './env'
 import { ExportModal } from './export'
 import { t } from './i18n'
+import { Reading } from './reading'
 import { DEFAULTS, SettingsTab, type LocalKey, type Settings } from './settings'
 import { cleanUp, type Exporter } from './slidev'
 import { ThemesModal } from './themes'
@@ -13,6 +14,7 @@ export default class OpenWithSlidev extends Plugin {
   settings: Settings = DEFAULTS
   /** 노트마다 끝나지 않은 내보내기 */
   exporting = new Map<string, Promise<void>>()
+  reading = new Reading(this)
   private decks = new Map<TFile, Deck>()
   private exporters = new Set<Exporter>()
   private found: Promise<Found> | null = null
@@ -59,6 +61,17 @@ export default class OpenWithSlidev extends Plugin {
     // 찾지 못했던 그림이 생겼을 수 있음. 시작할 때 파일마다 불리는 것은 빼려고 준비가 끝난 뒤에 들음
     this.app.workspace.onLayoutReady(() => this.registerEvent(vault.on('create', () => this.changed(d => d.hasMissing))))
 
+    // 읽기 모드의 슬라이드. 모드를 바꾸면 layout-change, 탭을 옮기면 active-leaf-change와 file-open, 머리말을 고치면 changed가 옴
+    const sync = () => this.reading.sync()
+    this.app.workspace.onLayoutReady(() => {
+      sync()
+      this.registerEvent(this.app.workspace.on('layout-change', sync))
+      this.registerEvent(this.app.workspace.on('active-leaf-change', sync))
+      this.registerEvent(this.app.workspace.on('file-open', sync))
+      this.registerEvent(this.app.metadataCache.on('changed', sync))
+    })
+    this.register(() => this.reading.detach())
+
     this.registerEvent(this.app.workspace.on('quit', tasks => { tasks.addPromise(this.stopProcesses()) }))
     this.registerDomEvent(window, 'beforeunload', () => void this.stopProcesses())
   }
@@ -76,6 +89,8 @@ export default class OpenWithSlidev extends Plugin {
   setLocal(key: LocalKey, value: string) { this.app.saveLocalStorage(`open-with-slidev-${key}`, value || null); this.forgetSetup() }
 
   // ---------- 화면 ----------
+  /** 미리보기 탭이 이 노트를 보여 주는가 */
+  inView(file: TFile) { return this.views().some(v => v.file === file) }
   private views() { return this.app.workspace.getLeavesOfType(VIEW).map(l => l.view).filter(v => v instanceof SlidesView) }
   /** 지금 노트. 미리보기를 보고 있으면 그 노트 */
   private note(): TFile | null {
@@ -126,6 +141,7 @@ export default class OpenWithSlidev extends Plugin {
   close(file: TFile) {
     const deck = this.decks.get(file)
     this.decks.delete(file)
+    this.reading.forget(file)
     void deck?.stop()
     this.showStatus()
   }
