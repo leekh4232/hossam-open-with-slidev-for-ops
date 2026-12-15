@@ -2,7 +2,7 @@
 import { FuzzySuggestModal, ItemView, setIcon, type TFile, type ViewStateResult, type WorkspaceLeaf } from 'obsidian'
 import { shell } from 'electron'
 import { themeEntry } from './env'
-import { button, copy, heading, row, setupGuide, themeGuide } from './guide'
+import { button, copy, heading, loading, row, setupGuide, themeGuide } from './guide'
 import { t } from './i18n'
 import type { Deck } from './deck'
 import type OpenWithSlidev from './main'
@@ -91,14 +91,13 @@ export class SlidesView extends ItemView {
       this.rows = box.createDiv({ cls: 'ows-rows' })
       return this.renderRows(this.rows)
     }
+    if (state?.kind === 'starting') return loading(el)
     const box = el.createDiv({ cls: 'ows-center' })
     const again = () => void this.deck?.update()
     if (!this.deck || !state) {
       heading(box, 'presentation', t.noNote)
       box.createEl('p', { text: t.noNoteText })
       button(box.createDiv({ cls: 'ows-buttons' }), t.pickNote, () => new NotePicker(this).open(), { cta: true })
-    } else if (state.kind === 'starting') {
-      heading(box, 'loader-circle', t.starting, 'ows-busy')
     } else if (state.kind === 'setup') {
       setupGuide(box, this.plugin, state.found, again)
     } else if (state.kind === 'theme' && themeEntry(state.name)) {

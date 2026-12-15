@@ -12,6 +12,11 @@ export function button(parent: HTMLElement, text: string, onClick: () => void, o
   b.addEventListener('click', onClick)
   return b
 }
+/** 서버를 띄우는 동안 가운데에 도는 아이콘만 둠. 화면 읽기 프로그램에는 글자로 알림 */
+export function loading(parent: HTMLElement): void {
+  const el = parent.createDiv({ cls: 'ows-loading', attr: { role: 'status', 'aria-label': t.starting } })
+  setIcon(el.createSpan({ cls: 'ows-icon ows-busy' }), 'loader-circle')
+}
 export function heading(parent: HTMLElement, icon: string, text: string, cls = ''): void {
   const h = parent.createDiv({ cls: `ows-heading ${cls}`, attr: { role: 'heading', 'aria-level': '3' } })
   setIcon(h.createSpan({ cls: 'ows-icon' }), icon)

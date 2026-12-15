@@ -2,7 +2,7 @@
 import { MarkdownView, setIcon, type TFile, type WorkspaceLeaf } from 'obsidian'
 import { shell } from 'electron'
 import { isDeck } from './env'
-import { heading } from './guide'
+import { heading, loading } from './guide'
 import { t } from './i18n'
 import type { Deck } from './deck'
 import type OpenWithSlidev from './main'
@@ -66,12 +66,7 @@ class Cover {
       this.frame = el.createEl('iframe', { attr: { src: this.url, title: t.viewOf(deck.file.basename), sandbox: 'allow-scripts allow-same-origin allow-popups allow-forms', allow: 'fullscreen' } })
       return
     }
-    if (deck.state.kind === 'starting') {
-      // 글자 없이 가운데에 도는 아이콘만 둠. 화면 읽기 프로그램에는 글자로 알림
-      const loading = el.createDiv({ cls: 'ows-reading-loading', attr: { role: 'status', 'aria-label': t.starting } })
-      setIcon(loading.createSpan({ cls: 'ows-icon ows-busy' }), 'loader-circle')
-      return
-    }
+    if (deck.state.kind === 'starting') return loading(el)
     const box = el.createDiv({ cls: 'ows-center' })
     // 준비 안내와 오류는 미리보기 탭이 자세히 보여 줌
     heading(box, 'circle-alert', t.failed, 'mod-error')
