@@ -7,7 +7,7 @@
 
 [한국어](README.md)
 
-Open with Slidev shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It converts Obsidian syntax such as `![[images]]`, `[[links]]` and callouts for you, and it works on a copy, so your note stays as it is. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets.
+Open with Slidev shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It converts Obsidian syntax such as `![[images]]`, `[[links]]` and callouts for you, and it works on a copy, so your note stays as it is. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets. This is the Obsidian plugin, separate from the VS Code extension [Open with Slidev](https://github.com/leekh4232/open-with-slidev).
 
 ![Slides next to a note](docs/preview.en.png)
 
@@ -47,11 +47,13 @@ npm.cmd install -g --ignore-scripts "@slidev/cli" "@slidev/theme-default" playwr
 
 ## Installing the plugin
 
-The plugin is not in the Obsidian community list yet. For now, build it from this repository.
+The plugin is not in the Obsidian community list yet. For now, install it from the release.
 
-1. Download this repository and run `npm ci` and `npm run build` in its folder.
-2. Copy `main.js`, `manifest.json` and `styles.css` to `.obsidian/plugins/open-with-slidev/` in your vault.
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/leekh4232/open-with-slidev-obsidian/releases/latest).
+2. Put the three files in `.obsidian/plugins/open-with-slidev/` in your vault. Create the folder if it does not exist.
 3. Turn on **Open with Slidev** under **Community plugins** in the Obsidian settings.
+
+To build it yourself, run `npm ci` and `npm run build` as shown in [Development](#development).
 
 ## Usage
 

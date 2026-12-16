@@ -7,7 +7,7 @@
 
 [English](README.en.md)
 
-옵시디언 노트를 [Slidev](https://sli.dev) 슬라이드로 바꿔 노트 옆에 띄우고, HTML · PDF · Markdown으로 내보내는 플러그인입니다. `![[그림]]`, `[[링크]]`, 콜아웃 같은 옵시디언 문법은 자동으로 바꿔 보여 주며, 원본 노트는 고치지 않습니다. macOS와 Windows의 옵시디언에서 씁니다. Node.js를 실행해야 해서 휴대폰과 태블릿에서는 쓸 수 없습니다.
+옵시디언 노트를 [Slidev](https://sli.dev) 슬라이드로 바꿔 노트 옆에 띄우고, HTML · PDF · Markdown으로 내보내는 플러그인입니다. `![[그림]]`, `[[링크]]`, 콜아웃 같은 옵시디언 문법은 자동으로 바꿔 보여 주며, 원본 노트는 고치지 않습니다. macOS와 Windows의 옵시디언에서 씁니다. Node.js를 실행해야 해서 휴대폰과 태블릿에서는 쓸 수 없습니다. VS Code 확장 [Open with Slidev](https://github.com/leekh4232/open-with-slidev)와는 다른, 옵시디언용 플러그인입니다.
 
 ![노트 옆에 띄운 슬라이드](docs/preview.png)
 
@@ -47,11 +47,13 @@ npm.cmd install -g --ignore-scripts "@slidev/cli" "@slidev/theme-default" playwr
 
 ## 플러그인 설치
 
-아직 옵시디언 공식 목록에 없습니다. 지금은 저장소에서 직접 만들어 넣습니다.
+아직 옵시디언 공식 목록에 없습니다. 지금은 릴리스에서 파일을 받아 직접 넣습니다.
 
-1. 이 저장소를 내려받은 폴더에서 `npm ci`와 `npm run build`를 실행합니다.
-2. 보관함의 `.obsidian/plugins/open-with-slidev/` 폴더에 `main.js`, `manifest.json`, `styles.css`를 복사합니다.
+1. [최신 릴리스](https://github.com/leekh4232/open-with-slidev-obsidian/releases/latest)에서 `main.js`, `manifest.json`, `styles.css`를 받습니다.
+2. 보관함의 `.obsidian/plugins/open-with-slidev/` 폴더에 세 파일을 넣습니다. 폴더가 없으면 만듭니다.
 3. 옵시디언 설정의 **커뮤니티 플러그인**에서 **Open with Slidev**를 켭니다.
+
+직접 빌드하려면 [개발](#개발) 절의 `npm ci`와 `npm run build`로 `main.js`를 만듭니다.
 
 ## 사용법
 
