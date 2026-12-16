@@ -2,7 +2,7 @@
 
 Open with Slidev shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets. Full English documentation: [README.en.md](README.en.md)
 
-![Obsidian ≥ 1.8.7](https://img.shields.io/badge/Obsidian-%E2%89%A5%201.8.7-7c3aed)
+![Obsidian ≥ 1.13.0](https://img.shields.io/badge/Obsidian-%E2%89%A5%201.13.0-7c3aed)
 ![Node.js ≥ 22.22](https://img.shields.io/badge/Node.js-%E2%89%A5%2022.22-339933)
 [![Slidev themes 32](https://img.shields.io/badge/Slidev-themes%2032-2b90b6)](https://sli.dev)
 [![License MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
@@ -47,7 +47,14 @@ npm.cmd install -g --ignore-scripts "@slidev/cli" "@slidev/theme-default" playwr
 
 ## 플러그인 설치
 
-아직 옵시디언 공식 목록에 없습니다. 지금은 릴리스에서 파일을 받아 직접 넣습니다.
+옵시디언 1.13.0 이상이 필요합니다.
+
+### 커뮤니티 목록에서 설치
+
+1. 옵시디언 커뮤니티 목록의 [Open with Slidev 페이지](https://community.obsidian.md/plugins/open-with-slidev)에서 **Add to Obsidian**을 누릅니다.
+2. 옵시디언이 열리고 플러그인 화면이 나오면 설치한 뒤 켭니다.
+
+### 릴리스 파일로 설치
 
 1. [최신 릴리스](https://github.com/leekh4232/open-with-slidev-obsidian/releases/latest)에서 `main.js`, `manifest.json`, `styles.css`를 받습니다.
 2. 보관함의 `.obsidian/plugins/open-with-slidev/` 폴더에 세 파일을 넣습니다. 폴더가 없으면 만듭니다.

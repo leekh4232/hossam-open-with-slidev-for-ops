@@ -1,6 +1,6 @@
 # Open with Slidev (Obsidian plugin)
 
-![Obsidian ≥ 1.8.7](https://img.shields.io/badge/Obsidian-%E2%89%A5%201.8.7-7c3aed)
+![Obsidian ≥ 1.13.0](https://img.shields.io/badge/Obsidian-%E2%89%A5%201.13.0-7c3aed)
 ![Node.js ≥ 22.22](https://img.shields.io/badge/Node.js-%E2%89%A5%2022.22-339933)
 [![Slidev themes 32](https://img.shields.io/badge/Slidev-themes%2032-2b90b6)](https://sli.dev)
 [![License MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
@@ -47,7 +47,14 @@ npm.cmd install -g --ignore-scripts "@slidev/cli" "@slidev/theme-default" playwr
 
 ## Installing the plugin
 
-The plugin is not in the Obsidian community list yet. For now, install it from the release.
+The plugin needs Obsidian 1.13.0 or later.
+
+### From the community directory
+
+1. Open the [Open with Slidev page](https://community.obsidian.md/plugins/open-with-slidev) in the Obsidian community directory and click **Add to Obsidian**.
+2. Obsidian opens the plugin page. Install the plugin, then turn it on.
+
+### From the release files
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/leekh4232/open-with-slidev-obsidian/releases/latest).
 2. Put the three files in `.obsidian/plugins/open-with-slidev/` in your vault. Create the folder if it does not exist.

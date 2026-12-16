@@ -10,7 +10,7 @@ import { findPlaywright, type Browser, type Setup } from './env'
 
 export interface Job { setup: Setup; data: string; /** slides.md가 든 작업 폴더 */ dir: string; /** 테마 폴더. 'none'이면 테마 없이 */ theme: string }
 
-const sleep = (ms: number) => new Promise<void>(r => { setTimeout(r, ms) })
+const sleep = (ms: number) => new Promise<void>(r => { window.setTimeout(r, ms) })
 /** 디스크에 적힌 그대로의 경로. macOS는 한글 이름을 두 가지로 열어 주는데 Vite는 디스크의 이름만 씀 */
 const diskPath = (p: string) => (fs.existsSync(p) ? fs.realpathSync.native(p) : p)
 /** Slidev에 넘기는 경로. `C:\테마`처럼 역슬래시만 있으면 Slidev가 경로가 아니라 잘못된 테마 이름으로 봄 */
@@ -36,8 +36,8 @@ function launch(job: Job, args: string[], env: Record<string, string>): Child {
 function stop(child: ChildProcess): Promise<void> {
   if (child.exitCode !== null || child.signalCode !== null || !child.pid) return Promise.resolve()
   return new Promise(resolve => {
-    const timer = setTimeout(() => forceKill(child.pid!), 2000)
-    child.once('exit', () => { clearTimeout(timer); resolve() })
+    const timer = window.setTimeout(() => forceKill(child.pid!), 2000)
+    child.once('exit', () => { window.clearTimeout(timer); resolve() })
     if (child.connected) child.disconnect()
   })
 }
