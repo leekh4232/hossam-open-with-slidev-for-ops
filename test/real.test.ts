@@ -16,6 +16,8 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR
 const THEME = process.env.OWS_THEME || 'default'
 const DECK = '---\nmcp: false\neditor: false\n---\n# 첫 쪽 글자\n\n<img src="./assets/a.png" alt="" width="300">\n\n---\n\n> [!TIP] 물 주기\n> 아침\n'
 
+// 플러그인은 옵시디언 창 안에서 돌아 window 타이머를 씀. Node에서는 전역 객체로 대신함
+if (!('window' in globalThis)) Object.assign(globalThis, { window: globalThis })
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 const get = (url: string) => fetch(url, { signal: AbortSignal.timeout(20000) })
 const gone = async (url: string) => { for (let i = 0; i < 50; i++, await sleep(200)) if (await get(url).then(() => false, () => true)) return true; return false }
