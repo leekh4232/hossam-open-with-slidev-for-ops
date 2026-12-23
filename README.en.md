@@ -1,4 +1,4 @@
-# Open with Slidev (Obsidian plugin)
+# Hossam Open with Slidev (Obsidian plugin)
 
 ![Obsidian ≥ 1.13.0](https://img.shields.io/badge/Obsidian-%E2%89%A5%201.13.0-7c3aed)
 ![Node.js ≥ 22.22](https://img.shields.io/badge/Node.js-%E2%89%A5%2022.22-339933)
@@ -7,7 +7,7 @@
 
 [한국어](README.md)
 
-Open with Slidev shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It converts Obsidian syntax such as `![[images]]`, `[[links]]` and callouts for you, and it works on a copy, so your note stays as it is. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets. This is the Obsidian plugin, separate from the VS Code extension [Open with Slidev](https://github.com/leekh4232/open-with-slidev).
+Hossam Open with Slidev shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It converts Obsidian syntax such as `![[images]]`, `[[links]]` and callouts for you, and it works on a copy, so your note stays as it is. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets. This is the Obsidian plugin, separate from the VS Code extension [Hossam Open with Slidev](https://github.com/leekh4232/open-with-slidev).
 
 ![Slides next to a note](docs/preview.en.png)
 
@@ -51,20 +51,20 @@ The plugin needs Obsidian 1.13.0 or later.
 
 ### From the community directory
 
-1. Open the [Open with Slidev page](https://community.obsidian.md/plugins/open-with-slidev) in the Obsidian community directory and click **Add to Obsidian**.
+1. Open the [Hossam Open with Slidev page](https://community.obsidian.md/plugins/open-with-slidev) in the Obsidian community directory and click **Add to Obsidian**.
 2. Obsidian opens the plugin page. Install the plugin, then turn it on.
 
 ### From the release files
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/leekh4232/open-with-slidev-obsidian/releases/latest).
 2. Put the three files in `.obsidian/plugins/open-with-slidev/` in your vault. Create the folder if it does not exist.
-3. Turn on **Open with Slidev** under **Community plugins** in the Obsidian settings.
+3. Turn on **Hossam Open with Slidev** under **Community plugins** in the Obsidian settings.
 
 To build it yourself, run `npm ci` and `npm run build` as shown in [Development](#development).
 
 ## Usage
 
-1. Open a note and click the slides icon in the left ribbon. You can also right-click the note and choose **Open with Slidev**, or use the command palette.
+1. Open a note and click the slides icon in the left ribbon. You can also right-click the note and choose **Hossam Open with Slidev**, or use the command palette.
 2. Separate slides with a line of `---`, with a blank line before and after it.
 3. Save the note to update the slides. To present in full screen, use **Open in browser**.
 
@@ -167,7 +167,7 @@ The `components`, `public` and `styles` folders next to a note and `<<< @/file` 
 | `.open-with-slidev/themes` in your home folder | Themes you installed with the command |
 | `node_modules/.vite` in the folder where Slidev is installed | Cache made by Slidev |
 
-The VS Code extension Open with Slidev uses the same `.open-with-slidev` folder. It stays after you remove the plugin, so delete it yourself when you no longer use either one.
+The VS Code extension Hossam Open with Slidev uses the same `.open-with-slidev` folder. It stays after you remove the plugin, so delete it yourself when you no longer use either one.
 
 ### Programs it runs
 
@@ -195,4 +195,4 @@ npm run test:real  # runs the Slidev and browser on this computer
 
 ## License
 
-[MIT](LICENSE). Parts are adapted from the VS Code extension [Open with Slidev](https://github.com/leekh4232/open-with-slidev), and qpdf is included. All notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). This is not an official Slidev or Obsidian product.
+[MIT](LICENSE). Parts are adapted from the VS Code extension [Hossam Open with Slidev](https://github.com/leekh4232/open-with-slidev), and qpdf is included. All notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). This is not an official Slidev or Obsidian product.

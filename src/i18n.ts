@@ -5,7 +5,7 @@ const ko = {
   view: '슬라이드',
   viewOf: (n: string) => `슬라이드: ${n}`,
   // 명령과 메뉴
-  open: '슬라이드로 열기', openMenu: 'Slidev로 열기', openBrowser: '브라우저에서 열기', exportCommand: '내보내기', exportMenu: '슬라이드 내보내기...',
+  open: '슬라이드로 열기', openMenu: 'Hossam Open with Slidev', openBrowser: '브라우저에서 열기', exportCommand: '내보내기', exportMenu: '슬라이드 내보내기...',
   pickTheme: '테마 고르기', stopAll: '미리보기 모두 끄기', refresh: '새로 고침',
   // 공통 버튼
   copyCommand: '명령 복사', copied: '복사했습니다', findAgain: '다시 찾기', cancel: '취소', closeWindow: '창 닫기', confirm: '확인',
@@ -56,7 +56,7 @@ const ko = {
 const en: typeof ko = {
   view: 'Slides',
   viewOf: n => `Slides: ${n}`,
-  open: 'Open as slides', openMenu: 'Open with Slidev', openBrowser: 'Open in browser', exportCommand: 'Export', exportMenu: 'Export slides...',
+  open: 'Open as slides', openMenu: 'Hossam Open with Slidev', openBrowser: 'Open in browser', exportCommand: 'Export', exportMenu: 'Export slides...',
   pickTheme: 'Choose theme', stopAll: 'Stop all previews', refresh: 'Refresh',
   copyCommand: 'Copy command', copied: 'Copied', findAgain: 'Look again', cancel: 'Cancel', closeWindow: 'Close window', confirm: 'Use',
   noNote: 'No note to show as slides', noNoteText: 'Open a Markdown note and try again, or pick one below.', pickNote: 'Pick a note',

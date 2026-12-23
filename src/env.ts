@@ -5,7 +5,7 @@ import * as path from 'node:path'
 import { execFile } from 'node:child_process'
 import catalog from './helpers/themes.json'
 
-/** 원본 Open with Slidev와 같은 폴더. 받은 테마를 함께 씀 */
+/** 원본 Hossam Open with Slidev와 같은 폴더. 받은 테마를 함께 씀 */
 export const DATA = path.join(os.homedir(), '.open-with-slidev')
 export const THEMES_DIR = path.join(DATA, 'themes')
 /** Slidev를 아직 찾지 못했을 때 보여 줄 값. 53.3.1이 요구하는 버전임 */

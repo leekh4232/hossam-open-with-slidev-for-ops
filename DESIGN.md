@@ -1,4 +1,4 @@
-# Open with Slidev 옵시디언 플러그인 설계
+# Hossam Open with Slidev 옵시디언 플러그인 설계
 
 옵시디언 노트를 Slidev 슬라이드로 보고 HTML, PDF, Markdown으로 내보내는 컴퓨터용 플러그인의 설계임. 0.1.0은 이 설계대로 구현함. 화면은 `mockup/index.html`의 S1~S19에 있음(S4는 뺌). 주인이 정한 것은 아래 「결정한 것」에 있음
 
@@ -11,7 +11,7 @@
 | 항목 | 결정 | 이유 |
 |:--|:--|:--|
 | 방식 | 새 플러그인 | 주인 결정. 변환과 내보내기를 원본 코드로 이어 감 |
-| 이름과 id | Open with Slidev, `open-with-slidev` | 원본과 같은 이름. 공식 규칙에 맞고 겹치는 것이 없음(확인) |
+| 이름과 id | Hossam Open with Slidev, `open-with-slidev` | 원본과 같은 이름. 0.2.0에서 원본을 따라 Open with Slidev에서 바꿈. id는 그대로 둠. 공식 규칙에 맞고 겹치는 것이 없음(확인) |
 | 기술 | TypeScript와 esbuild, 보조 파일은 원본 JavaScript | 공식 예제와 같은 구성이고 시험된 코드를 다시 씀 |
 | 미리보기 | iframe으로 로컬 서버 화면을 엶 | 가장 단순하고 저장 즉시 바뀌는 것을 확인함 |
 | Node.js | 사용자가 설치한 것을 찾아 씀 | 옵시디언 실행 파일로는 Node를 돌릴 수 없음 |
@@ -81,7 +81,7 @@ VS Code API를 부르는 코드는 `extension.js`에만 있음(확인). `cli.js`
 
 ### 작업 폴더
 
-- 기본 위치는 사용자 홈의 `.open-with-slidev`. 원본 Open with Slidev의 기본 폴더와 같아 받은 테마를 함께 씀
+- 기본 위치는 사용자 홈의 `.open-with-slidev`. 원본 Hossam Open with Slidev의 기본 폴더와 같아 받은 테마를 함께 씀
 - 노트마다 `.open-with-slidev/obsidian/<보관함과 노트 경로로 만든 짧은 값>-<옵시디언 프로세스 번호>/`를 씀. 프로세스가 사라진 폴더만 지우려고 번호를 붙임
 - 노트에 나온 그림만 복사함. 서버에 보관함 전체를 열지 않기 위함
 - 변환본은 임시 이름으로 쓴 뒤 이름을 바꿔 덮음. 반쯤 쓴 파일을 Slidev가 읽지 않음
@@ -151,7 +151,7 @@ PATH 문제도 사실임(확인). 실행 중인 옵시디언의 PATH는 `/usr/bi
 ### 이름 규칙
 
 - id는 소문자와 하이픈만 쓰고 `obsidian`을 넣을 수 없으며 `plugin`으로 끝날 수 없음. `open-with-slidev`는 맞음
-- 이름에 Obsidian과 Plugin을 쓸 수 없음. Open with Slidev는 맞음
+- 이름에 Obsidian과 Plugin을 쓸 수 없음. Hossam Open with Slidev는 맞음
 - 2026-12-15 공식 목록 11,670개에 같은 이름과 id가 없음. 비슷한 것으로 `open-with`(Open with)가 있음
 - 소개 문장은 영어 250자 이내이고 마침표로 끝냄. 검사 도구가 여기서도 obsidian과 plugin을 막음
 - id는 출시한 뒤 바꿀 수 없음
