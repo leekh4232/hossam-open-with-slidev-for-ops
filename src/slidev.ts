@@ -57,7 +57,7 @@ export class SlidevError extends Error {
 }
 
 // ---------- 다른 창, 원본 플러그인과 겹치지 않게 ----------
-// data/claims/<이름>.json을 배타적으로 만든 쪽이 그 포트나 캐시를 씀. 형식은 원본 Hossam Open with Slidev와 같음
+// data/claims/<이름>.json을 배타적으로 만든 쪽이 그 포트나 캐시를 씀. 형식은 원본 Hossam Open with Slidev for VSCode와 같음
 interface Claim { pid: number; port?: number; file?: string; ready?: boolean; owner?: number }
 const claimFile = (data: string, name: string) => path.join(data, 'claims', `${name}.json`)
 const readClaim = (file: string): Claim | null => { try { return JSON.parse(fs.readFileSync(file, 'utf8')) as Claim } catch { return null } }
