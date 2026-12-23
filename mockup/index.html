@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hossam Open with Slidev 옵시디언 플러그인 시안</title>
+<title>Hossam Open with Slidev for Ops 옵시디언 플러그인 시안</title>
 <!-- 시안 하나 = 파일 하나. 외부 주소를 부르지 않음. 화면은 아래 SCREENS 목록에서 번호 순서로 그림.
      색 값은 옵시디언 1.15.1 기본 테마의 CSS 변수에서 옮김. 아이콘은 Lucide(ISC License, Copyright (c) 2026 Lucide Icons and Contributors) -->
 <style>
@@ -151,7 +151,7 @@ mark{background:#ffe58a;color:#222;border-radius:2px;padding:0 2px}
 </style>
 </head>
 <body>
-<h1>Hossam Open with Slidev 옵시디언 플러그인 시안</h1>
+<h1>Hossam Open with Slidev for Ops 옵시디언 플러그인 시안</h1>
 <p class="intro">확정한 화면입니다. S4는 쓰지 않기로 해서 뺐고, 다른 화면의 번호는 그대로 둡니다. 왼쪽이 밝은 모드, 오른쪽이 어두운 모드입니다. 노트와 파일 이름, 숫자는 모두 꾸며 낸 예시이고 버튼은 움직이지 않습니다.</p>
 <nav></nav>
 <main></main>
@@ -200,7 +200,7 @@ const themes = (busy) => modal('테마 고르기', `<div class="in ph" style="he
   busy ? '' : themeRow('Nord', '', 'Nord 색상 팔레트', get, 0, '갤러리')].join('')}</div>${busy ? `<p style="margin:0">Bricks 테마를 받는 명령입니다. 터미널에서 실행한 뒤 다시 찾기를 누르세요.</p><div class="log">npm install --prefix "/Users/example/.open-with-slidev/themes" --ignore-scripts --legacy-peer-deps @slidev/theme-bricks@0.25.0</div><div class="btns">${btn('명령 복사', 1, 'copy')}${btn('다시 찾기', 0, 'refresh-cw')}</div>` : ''}<div class="foot"><span>${busy ? '받아야 쓸 수 있음' : '내장 테마 32개 가운데 5개 표시'}</span>${btn('기본 테마로 쓰기')}${btn('이 노트에 쓰기', !busy)}</div>`);
 
 // ---------- 설정 ----------
-const settings = () => `<div class="main">${editor()}</div><div class="cover"><div class="modal settings"><div class="x">${ic('x')}</div><div class="snv"><small>옵션</small><div>일반</div><div>편집기</div><div>파일 및 링크</div><div>모양</div><div>단축키</div><div>코어 플러그인</div><div>커뮤니티 플러그인</div><small style="margin-top:14px">커뮤니티 플러그인</small><div class="on">Hossam Open with Slidev</div></div><div class="sbd">
+const settings = () => `<div class="main">${editor()}</div><div class="cover"><div class="modal settings"><div class="x">${ic('x')}</div><div class="snv"><small>옵션</small><div>일반</div><div>편집기</div><div>파일 및 링크</div><div>모양</div><div>단축키</div><div>코어 플러그인</div><div>커뮤니티 플러그인</div><small style="margin-top:14px">커뮤니티 플러그인</small><div class="on">Hossam Open with Slidev for Ops</div></div><div class="sbd">
 <div class="grp">${set('기본 테마', '노트에 theme 속성이 없을 때 씀', field('Default', 180, 'chevron-down'))}${set('저장하면 바로 반영', '끄면 새로 고침을 눌렀을 때만 슬라이드를 바꿈', '<span class="tg on"></span>')}${set('미리보기를 닫으면 서버 끄기', '끄면 브라우저로 발표하는 동안 미리보기를 닫아도 됨', '<span class="tg on"></span>')}${set('시작 포트', '노트마다 이 번호부터 빈 포트를 씀', field('3030', 90))}</div>
 <h5>내보내기</h5><div class="grp">${set('저장 위치', '보관함 안 폴더. 비우면 노트가 있는 폴더', field('노트가 있는 폴더', 200, '', 1))}${set('PDF를 만들 브라우저', '비우면 자동으로 찾음. 지금은 Google Chrome을 씀', field('자동', 200, '', 1))}</div>
 <h5>Node.js와 Slidev</h5><div class="grp">${set('Node.js 경로', '비우면 자동으로 찾음. 지금은 v24.4.0을 씀', field('자동', 200, '', 1))}${set('Slidev 경로', '비우면 자동으로 찾음. 지금은 53.3.1을 씀', field('자동', 200, '', 1))}${set('작업 폴더', '받은 테마와 작업용 사본이 들어 있음', btn('폴더 열기'))}</div></div></div></div>`;
@@ -238,7 +238,7 @@ const SCREENS = [
  ['오류', 'Slidev가 뜨지 않았을 때 원인 한 줄과 할 일을 보여 줍니다. 노트의 문법 오류는 Slidev가 슬라이드 자리에 직접 보여 줍니다.', () => pane(`<div class="center"><h4 class="err">${I('circle-alert')}슬라이드를 띄우지 못했습니다</h4><p>테마 <b>garden-note</b>를 찾지 못했습니다. 내장 테마에 없는 이름입니다.</p><div class="btns">${btn('다른 테마 고르기', 1)}${btn('노트 속성 보기')}${btn('다시 시작', 0, 'refresh-cw')}</div><div class="log" style="margin-top:8px">텃밭 발표.md<br>theme: garden-note<br>내장 테마 32개와 보관함 안 테마 폴더에서 찾음</div><div class="btns">${btn('기록 복사', 0, 'copy')}</div></div>`)],
  ['리본으로 열기', '왼쪽 리본의 발표 아이콘을 누르면 지금 노트가 열립니다.', () => narrow('<div class="tip" style="left:50px;top:212px">Hossam Open with Slidev</div>', true)],
  ['우클릭으로 열기', '파일 목록, 탭, 편집기에서 같은 메뉴가 나옵니다.', () => narrow(menuAt(150, 196, [['plus', '새 탭에서 열기'], ['columns-2', '오른쪽에 열기'], '-', ['presentation', 'Hossam Open with Slidev', 'on'], ['download', '슬라이드 내보내기...'], '-', ['copy', '사본 만들기'], ['folder-open', '폴더에서 보기'], '-', ['pencil', '이름 바꾸기...'], ['trash-2', '삭제', 'red']]))],
- ['명령 팔레트로 열기', '단축키는 미리 정해 두지 않습니다. 설정의 단축키에서 직접 지정합니다.', () => modal('', `<div class="q">slidev</div><div class="r"><div class="on">Hossam Open with Slidev: 슬라이드로 열기</div><div>Hossam Open with Slidev: 브라우저에서 열기</div><div>Hossam Open with Slidev: 내보내기</div><div>Hossam Open with Slidev: 테마 고르기</div><div>Hossam Open with Slidev: 미리보기 모두 끄기</div></div><div class="f"><span>↑↓ 이동</span><span>↵ 실행</span><span>esc 닫기</span></div>`, 'prompt')],
+ ['명령 팔레트로 열기', '단축키는 미리 정해 두지 않습니다. 설정의 단축키에서 직접 지정합니다.', () => modal('', `<div class="q">slidev</div><div class="r"><div class="on">Hossam Open with Slidev for Ops: 슬라이드로 열기</div><div>Hossam Open with Slidev for Ops: 브라우저에서 열기</div><div>Hossam Open with Slidev for Ops: 내보내기</div><div>Hossam Open with Slidev for Ops: 테마 고르기</div><div>Hossam Open with Slidev for Ops: 미리보기 모두 끄기</div></div><div class="f"><span>↑↓ 이동</span><span>↵ 실행</span><span>esc 닫기</span></div>`, 'prompt')],
  ['내보내기 PDF', '비밀번호는 저장하지 않고 내보낼 때마다 묻습니다.', () => exportModal('PDF', where + set('파일 이름', '', field('텃밭 발표.pdf', 190)) + set('비밀번호 걸기', '열 때 비밀번호를 묻는 AES-256 암호화', '<span class="tg on"></span>') + set('비밀번호', '잊으면 파일을 열 수 없음', field('••••••••', 190, 'eye')) + set('비밀번호 다시 입력', '', field('••••••••', 190, 'eye')), '')],
  ['내보내기 HTML', '같은 이름의 다른 파일이 있으면 덮어쓰기 전에 알립니다.', () => exportModal('HTML', where + set('파일 이름', `<span class="warn">같은 이름의 파일이 있음. 내보내면 바뀜</span>`, field('텃밭 발표.html', 190)), '더블 클릭하면 브라우저에서 열림')],
  ['내보내기 Markdown', '쪽마다 그림으로 찍고 그 그림을 잇는 md 파일을 만듭니다. 글자를 고칠 수 있는 파일이 아님을 창에서 밝힙니다.', () => exportModal('Markdown', where + set('폴더 이름', '쪽 그림과 md 파일이 들어감', field('텃밭 발표-slides', 190)) + set('md 파일 이름', '원본 노트와 겹치지 않게 다른 이름을 씀', field('텃밭 발표-slides.md', 190)), '슬라이드가 그림으로 들어감')],

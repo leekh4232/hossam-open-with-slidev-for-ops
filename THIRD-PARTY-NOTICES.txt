@@ -1,11 +1,11 @@
-Hossam Open with Slidev for Obsidian
+Hossam Open with Slidev for Ops
 Third-party notices
 
 This plugin is licensed under the MIT License (see LICENSE, Copyright (c) 2026 이광호).
 main.js also contains the software below.
 
 ==============================================================================
-1. Hossam Open with Slidev (VS Code extension, formerly Open with Slidev) 0.15.0
+1. Hossam Open with Slidev for VSCode (VS Code extension, formerly Open with Slidev) 0.15.0
 ==============================================================================
 
 https://github.com/leekh4232/open-with-slidev

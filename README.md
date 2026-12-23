@@ -1,13 +1,13 @@
-# Hossam Open with Slidev (옵시디언 플러그인)
+# Hossam Open with Slidev for Ops (옵시디언 플러그인)
 
-Hossam Open with Slidev shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets. Full English documentation: [README.en.md](README.en.md)
+Hossam Open with Slidev for Ops shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets. Full English documentation: [README.en.md](README.en.md)
 
 ![Obsidian ≥ 1.13.0](https://img.shields.io/badge/Obsidian-%E2%89%A5%201.13.0-7c3aed)
 ![Node.js ≥ 22.22](https://img.shields.io/badge/Node.js-%E2%89%A5%2022.22-339933)
 [![Slidev themes 32](https://img.shields.io/badge/Slidev-themes%2032-2b90b6)](https://sli.dev)
 [![License MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
-옵시디언 노트를 [Slidev](https://sli.dev) 슬라이드로 바꿔 노트 옆에 띄우고, HTML · PDF · Markdown으로 내보내는 플러그인입니다. `![[그림]]`, `[[링크]]`, 콜아웃 같은 옵시디언 문법은 자동으로 바꿔 보여 주며, 원본 노트는 고치지 않습니다. macOS와 Windows의 옵시디언에서 씁니다. Node.js를 실행해야 해서 휴대폰과 태블릿에서는 쓸 수 없습니다. VS Code 확장 [Hossam Open with Slidev](https://github.com/leekh4232/open-with-slidev)와는 다른, 옵시디언용 플러그인입니다.
+옵시디언 노트를 [Slidev](https://sli.dev) 슬라이드로 바꿔 노트 옆에 띄우고, HTML · PDF · Markdown으로 내보내는 플러그인입니다. `![[그림]]`, `[[링크]]`, 콜아웃 같은 옵시디언 문법은 자동으로 바꿔 보여 주며, 원본 노트는 고치지 않습니다. macOS와 Windows의 옵시디언에서 씁니다. Node.js를 실행해야 해서 휴대폰과 태블릿에서는 쓸 수 없습니다. VS Code 확장 [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/open-with-slidev)와는 다른, 옵시디언용 플러그인입니다.
 
 ![노트 옆에 띄운 슬라이드](docs/preview.png)
 
@@ -51,14 +51,14 @@ npm.cmd install -g --ignore-scripts "@slidev/cli" "@slidev/theme-default" playwr
 
 ### 커뮤니티 목록에서 설치
 
-1. 옵시디언 커뮤니티 목록의 [Hossam Open with Slidev 페이지](https://community.obsidian.md/plugins/open-with-slidev)에서 **Add to Obsidian**을 누릅니다.
+1. 옵시디언 커뮤니티 목록의 [Hossam Open with Slidev for Ops 페이지](https://community.obsidian.md/plugins/open-with-slidev)에서 **Add to Obsidian**을 누릅니다.
 2. 옵시디언이 열리고 플러그인 화면이 나오면 설치한 뒤 켭니다.
 
 ### 릴리스 파일로 설치
 
 1. [최신 릴리스](https://github.com/leekh4232/open-with-slidev-obsidian/releases/latest)에서 `main.js`, `manifest.json`, `styles.css`를 받습니다.
 2. 보관함의 `.obsidian/plugins/open-with-slidev/` 폴더에 세 파일을 넣습니다. 폴더가 없으면 만듭니다.
-3. 옵시디언 설정의 **커뮤니티 플러그인**에서 **Hossam Open with Slidev**를 켭니다.
+3. 옵시디언 설정의 **커뮤니티 플러그인**에서 **Hossam Open with Slidev for Ops**를 켭니다.
 
 직접 빌드하려면 [개발](#개발) 절의 `npm ci`와 `npm run build`로 `main.js`를 만듭니다.
 
@@ -167,7 +167,7 @@ title: 텃밭 발표
 | 홈의 `.open-with-slidev/themes` | 사용자가 명령으로 받은 테마 |
 | Slidev를 설치한 폴더의 `node_modules/.vite` | Slidev가 만드는 캐시 |
 
-`.open-with-slidev`는 VS Code용 Hossam Open with Slidev와 함께 쓰는 폴더입니다. 플러그인을 지워도 남으므로, 둘 다 쓰지 않을 때 직접 지우세요.
+`.open-with-slidev`는 Hossam Open with Slidev for VSCode와 함께 쓰는 폴더입니다. 플러그인을 지워도 남으므로, 둘 다 쓰지 않을 때 직접 지우세요.
 
 ### 실행하는 프로그램
 
@@ -195,4 +195,4 @@ npm run test:real  # 이 컴퓨터의 Slidev와 브라우저로 실제 실행
 
 ## 라이선스
 
-[MIT](LICENSE). VS Code 확장 [Hossam Open with Slidev](https://github.com/leekh4232/open-with-slidev)의 코드를 고쳐 썼고 qpdf를 함께 담았습니다. 전체 고지는 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)에 있습니다. Slidev와 Obsidian의 공식 제품이 아닙니다.
+[MIT](LICENSE). VS Code 확장 [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/open-with-slidev)의 코드를 고쳐 썼고 qpdf를 함께 담았습니다. 전체 고지는 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)에 있습니다. Slidev와 Obsidian의 공식 제품이 아닙니다.
