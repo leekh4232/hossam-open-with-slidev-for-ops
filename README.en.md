@@ -9,6 +9,8 @@
 
 Hossam Open with Slidev for Ops shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It converts Obsidian syntax such as `![[images]]`, `[[links]]` and callouts for you, and it works on a copy, so your note stays as it is. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets. This is the Obsidian plugin, separate from the VS Code extension [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/open-with-slidev).
 
+Website (Korean): https://leekh4232.github.io/open-with-slidev-obsidian/
+
 ![Slides next to a note](docs/preview.en.png)
 
 ## What it does
