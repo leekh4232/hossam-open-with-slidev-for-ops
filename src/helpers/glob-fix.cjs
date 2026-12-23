@@ -1,4 +1,4 @@
-// Open with Slidev — bracket-path fix, preloaded into the Slidev process (`node -r glob-fix.js …` or require).
+// Hossam Open with Slidev — bracket-path fix, preloaded into the Slidev process (`node -r glob-fix.js …` or require).
 // Slidev finds the components of the project and its theme with a glob built from the folder path, and the plugin that
 // runs it (unplugin-vue-components) escapes only parentheses. A folder such as "[01] course" is then read as a character
 // class, no component is found, and <Callout> and the like stay unrendered in the preview, the HTML and the PDF.
