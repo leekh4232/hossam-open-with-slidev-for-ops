@@ -17,6 +17,6 @@ export default defineConfig(
   },
   ...obsidianmd.configs.recommended,
   // 옵시디언 밖(Node.js)에서도 시험하는 파일이라 window가 없음
-  { files: ['src/slidev.ts'], rules: { 'obsidianmd/prefer-window-timers': 'off' } },
+  { files: ['src/slidev.ts', 'src/feedback.ts'], rules: { 'obsidianmd/prefer-window-timers': 'off' } },
   { files: ['test/**'], rules: { '@typescript-eslint/no-floating-promises': 'off', 'no-restricted-globals': 'off' } },
 )

@@ -51,6 +51,32 @@ const ko = {
   exportFolderText: '보관함 안 폴더. 비우면 노트가 있는 폴더', noteFolder: '노트가 있는 폴더', browser: 'PDF를 만들 브라우저', auto: '자동',
   autoNow: (n: string) => `비우면 자동으로 찾음. 지금 쓰는 것: ${n}`, autoNone: '비우면 자동으로 찾음. 지금은 찾지 못함', now: (n: string) => `지금 쓰는 것: ${n}`, badPath: '이 경로에서 찾지 못함. 비우면 자동으로 찾음', finding: '찾는 중',
   nodeAndSlidev: 'Node.js와 Slidev', nodePath: 'Node.js 경로', slidevPath: 'Slidev 경로', dataFolder: '작업 폴더', dataFolderText: '받은 테마와 작업용 사본이 들어 있음', openFolder: '폴더 열기',
+  // 불편한 점 보내기. 문구는 모든 Hossam 앱의 공통 규격(src/feedback.ts)을 따름
+  feedback: '불편한 점 보내기', feedbackText: '이 앱의 GitHub 저장소에 공개 이슈로 등록함',
+  feedbackNotice: '이 앱의 GitHub 저장소에 공개 이슈로 등록됩니다. 제목과 내용, 보낸 GitHub 계정은 누구나 볼 수 있으니 비밀번호나 개인 정보는 적지 마세요.',
+  feedbackTitle: '제목', feedbackTitleHint: '한 줄로 줄인 제목', feedbackBody: '내용', feedbackBodyHint: '무엇을 하다가 어떤 점이 불편했는지 적어 주세요.',
+  feedbackAbout: (about: string) => `함께 보내는 정보(이것뿐입니다): ${about}`,
+  feedbackLogin: 'GitHub 로그인이 필요합니다. 브라우저에서 열린 페이지에 이 코드를 입력하고 허용하면 이어서 보냅니다.', copyCode: '코드 복사', openAgain: '브라우저 다시 열기',
+  signedIn: 'GitHub 로그인됨', signedOut: 'GitHub 로그인 안 됨 (전송할 때 로그인)', signedInForNow: 'GitHub 로그인됨 (앱을 끄면 로그아웃)',
+  send: '전송', close: '닫기', signOut: '로그아웃', signedOutDone: '이 컴퓨터의 로그인 정보를 지웠습니다. ', signOutFailed: '이 컴퓨터에서 로그인 정보를 지우지 못했습니다. ',
+  feedbackRevoke: (url: string) => ['앱에 준 허용까지 거두려면 ', { text: 'GitHub 설정', url }, '에서 해제하세요.'],
+  feedbackChecking: 'GitHub 로그인을 확인하는 중…', feedbackWaiting: '브라우저에서 로그인을 마치기를 기다리는 중…', feedbackSending: 'GitHub에 보내는 중…',
+  feedbackWait: '이미 GitHub에 보내는 중입니다. 결과를 받은 뒤에 닫을 수 있습니다.', feedbackCancelled: '취소했습니다. 쓴 글은 그대로 있습니다.',
+  feedbackSent: '보냈습니다. ', feedbackIssue: (n: number) => `이슈 #${n} 보기`, feedbackKept: '쓴 글은 그대로 있습니다.', feedbackAnswer: (m: string) => `GitHub의 답: ${m}`,
+  feedbackLast: '지난번에 보낸 글의 결과를 받지 못했습니다. ', feedbackNoAnswer: 'GitHub의 응답을 받지 못해 등록됐는지 알 수 없습니다. ',
+  feedbackMaybe: (url: string) => ['이미 등록됐을 수 있습니다. 다시 보내면 같은 이슈가 두 개 생길 수 있으니 먼저 ', { text: '이슈 목록', url }, '을 확인하세요.'],
+  feedbackAgainText: '앞서 보낸 글이 이미 등록됐을 수 있습니다. 다시 보내면 같은 이슈가 두 개 생길 수 있습니다. 이슈 목록에서 먼저 확인하세요.',
+  seeIssues: '이슈 목록 보기', sendAgain: '다시 보내기', clearDraft: '등록됐으니 글 지우기',
+  // 뒤에 (HTTP 403) 같은 덧붙임과 마침표가 붙음
+  feedbackErrors: {
+    offline: 'GitHub에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 보내세요', loginBusy: 'GitHub 로그인이 잠시 되지 않습니다. 조금 뒤에 다시 보내세요', loginFailed: 'GitHub 로그인에 실패했습니다',
+    expired: '로그인 코드의 시간이 지났습니다. 다시 보내면 새 코드를 받습니다', denied: 'GitHub에서 로그인을 취소했습니다. 다시 보내면 새 코드를 받습니다',
+    flowOff: '이 앱의 GitHub 로그인이 꺼져 있습니다. 앱을 만든 사람이 설정을 고쳐야 합니다', badClient: '이 앱의 GitHub 로그인 설정(Client ID)이 맞지 않습니다. 앱을 만든 사람이 고쳐야 합니다',
+    unsent: 'GitHub에 연결하지 못해 보내지 못했습니다. 인터넷 연결을 확인한 뒤 다시 보내세요', unauthorized: 'GitHub이 로그인을 받지 않았습니다. 로그아웃한 뒤 다시 보내세요',
+    forbidden: '이 계정으로는 이슈를 등록할 수 없다고 GitHub이 답했습니다. 앱의 권한이나 저장소·계정의 제한 때문일 수 있습니다', notFound: '저장소를 찾지 못했거나, 이 로그인으로는 그 저장소에 이슈를 등록할 수 없습니다. 앱의 권한이나 저장소 설정 때문일 수 있습니다',
+    closed: '이 저장소는 지금 이슈를 받지 않습니다', invalid: 'GitHub이 제목이나 내용을 받지 않았습니다', limited: '짧은 시간에 요청이 많아 GitHub이 잠시 막았습니다. 조금 뒤에 다시 보내세요',
+    refused: 'GitHub이 요청을 받지 않았습니다', unexpected: '예상하지 못한 오류로 보내지 못했습니다',
+  },
 }
 
 const en: typeof ko = {
@@ -95,6 +121,30 @@ const en: typeof ko = {
   exportFolderText: 'Folder in the vault. Empty means the folder of the note', noteFolder: 'Folder of the note', browser: 'Browser for PDF', auto: 'Automatic',
   autoNow: n => `Found automatically when empty. Now using ${n}`, autoNone: 'Found automatically when empty. Nothing found yet', now: n => `Now using ${n}`, badPath: 'Nothing found at this path. Leave it empty to search automatically', finding: 'Searching',
   nodeAndSlidev: 'Node.js and Slidev', nodePath: 'Node.js path', slidevPath: 'Slidev path', dataFolder: 'Working folder', dataFolderText: 'Holds installed themes and working copies', openFolder: 'Open folder',
+  feedback: 'Send feedback', feedbackText: 'Creates a public issue in the GitHub repository of this app',
+  feedbackNotice: 'This creates a public issue in the GitHub repository of this app. Anyone can see the title, the text and the GitHub account that sent it, so do not include passwords or personal information.',
+  feedbackTitle: 'Title', feedbackTitleHint: 'A one-line summary', feedbackBody: 'Details', feedbackBodyHint: 'What were you doing, and what went wrong?',
+  feedbackAbout: about => `Also sent (nothing else): ${about}`,
+  feedbackLogin: 'You need to sign in to GitHub. Enter this code on the page that opened in your browser and allow access. Your feedback is then sent.', copyCode: 'Copy code', openAgain: 'Open the browser again',
+  signedIn: 'Signed in to GitHub', signedOut: 'Not signed in to GitHub (you sign in when sending)', signedInForNow: 'Signed in to GitHub (until you quit the app)',
+  send: 'Send', close: 'Close', signOut: 'Sign out', signedOutDone: 'The sign-in was removed from this computer. ', signOutFailed: 'The sign-in could not be removed from this computer. ',
+  feedbackRevoke: url => ['To withdraw the access you gave the app as well, open the ', { text: 'GitHub settings', url }, '.'],
+  feedbackChecking: 'Checking the GitHub sign-in…', feedbackWaiting: 'Waiting for you to sign in in the browser…', feedbackSending: 'Sending to GitHub…',
+  feedbackWait: 'Already sending to GitHub. You can close this window when the result arrives.', feedbackCancelled: 'Cancelled. Your text is still here.',
+  feedbackSent: 'Sent. ', feedbackIssue: n => `View issue #${n}`, feedbackKept: 'Your text is still here.', feedbackAnswer: m => `GitHub answered: ${m}`,
+  feedbackLast: 'The result of the last feedback never arrived. ', feedbackNoAnswer: 'GitHub did not answer, so it is not known whether the issue was created. ',
+  feedbackMaybe: url => ['It may already be there. Sending again can create the same issue twice, so check the ', { text: 'issue list', url }, ' first.'],
+  feedbackAgainText: 'The last feedback may already be there. Sending again can create the same issue twice. Check the issue list first.',
+  seeIssues: 'View the issue list', sendAgain: 'Send again', clearDraft: 'It is there, clear the text',
+  feedbackErrors: {
+    offline: 'GitHub could not be reached. Check your internet connection and send again', loginBusy: 'GitHub sign-in is not available right now. Send again in a little while', loginFailed: 'The GitHub sign-in failed',
+    expired: 'The sign-in code has expired. Send again to get a new code', denied: 'The sign-in was cancelled on GitHub. Send again to get a new code',
+    flowOff: 'GitHub sign-in is turned off for this app. The author of the app has to fix it', badClient: 'The GitHub sign-in settings (Client ID) of this app are wrong. The author of the app has to fix them',
+    unsent: 'GitHub could not be reached, so nothing was sent. Check your internet connection and send again', unauthorized: 'GitHub did not accept the sign-in. Sign out and send again',
+    forbidden: 'GitHub says this account cannot create the issue. The permissions of the app or a limit on the repository or account may be the reason', notFound: 'The repository was not found, or this sign-in cannot create issues there. The permissions of the app or the repository settings may be the reason',
+    closed: 'This repository does not accept issues right now', invalid: 'GitHub did not accept the title or the text', limited: 'GitHub has paused requests because there were too many. Send again in a little while',
+    refused: 'GitHub did not accept the request', unexpected: 'Nothing was sent because of an unexpected error',
+  },
 }
 
 export const korean = getLanguage() === 'ko'

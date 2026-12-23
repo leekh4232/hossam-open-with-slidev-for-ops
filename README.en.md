@@ -19,6 +19,7 @@ Website (Korean): https://leekh4232.github.io/hossam-open-with-slidev-for-ops/
 - **Several notes at once**: Each note uses its own port (3030, 3031, 3032 …). Ports used by other programs are skipped.
 - **Export to HTML, PDF and Markdown**: HTML is one file that opens without a server. A PDF can have a password.
 - **32 built-in themes**: Pick one from the list and write it to the note's `theme` property, or make it the default.
+- **Send feedback**: Write down what bothers you inside Obsidian and send it as a GitHub issue to this repository.
 - **Cleans up after itself**: Closing the preview or quitting Obsidian stops the Slidev server. If Obsidian crashes, the server ends on its own.
 
 ## Requirements
@@ -135,6 +136,15 @@ For a theme folder inside the vault, write a path relative to the note, such as 
 | Save to | Folder of the note | Folder in the vault for exported files |
 | Browser, Node.js and Slidev paths | Automatic | Kept on this computer and not synced |
 
+### Send feedback
+
+Open it with **Send feedback** in the command palette or the button at the bottom of the settings. Enter a title and details and press **Send** to create an [issue in this repository](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/issues).
+
+- The issue is public, so do not include passwords or personal information.
+- You need a GitHub account. The first time, you sign in by entering a code in your browser.
+- Besides your text, only the app name and version and the name and version of your operating system are sent. The window shows exactly what is sent.
+- The sign-in is kept in Obsidian's SecretStorage, encrypted on this computer only, and never in the vault folder or `data.json`. On systems other than macOS and Windows it is remembered only until you quit Obsidian.
+
 ## Supported syntax
 
 | Obsidian syntax | On the slide |
@@ -167,6 +177,7 @@ The `components`, `public` and `styles` folders next to a note and `<<< @/file` 
 | `.open-with-slidev/helpers` in your home folder | Files that help run Slidev. Their source is in `src/helpers` in this repository |
 | `.open-with-slidev/claims` in your home folder | Which ports are in use |
 | `.open-with-slidev/themes` in your home folder | Themes you installed with the command |
+| `.open-with-slidev/feedback` in your home folder | The feedback you are writing. Deleted when it is sent |
 | `node_modules/.vite` in the folder where Slidev is installed | Cache made by Slidev |
 
 The VS Code extension Hossam Open with Slidev for VSCode uses the same `.open-with-slidev` folder. It stays after you remove the plugin, so delete it yourself when you no longer use either one.
@@ -180,7 +191,8 @@ The VS Code extension Hossam Open with Slidev for VSCode uses the same `.open-wi
 
 ### Network
 
-- The plugin connects only to the Slidev server on this computer (`localhost`). It does not collect or send usage data.
+- The plugin connects to the Slidev server on this computer (`localhost`). It does not collect or send usage data.
+- Only when you press Send in **Send feedback**, it connects to `github.com` (sign-in) and `api.github.com` (creating the issue).
 - Slides can load fonts from the internet. Many themes use Google Fonts. Images that a note links by web address are loaded from that address.
 
 ## Development
@@ -193,7 +205,7 @@ npm test           # unit tests
 npm run test:real  # runs the Slidev and browser on this computer
 ```
 
-`main.js` contains the helper files from `src/helpers` and the PDF encryption tool qpdf as text. They are unpacked to the `helpers` folder above when needed. The design is in [DESIGN.md](DESIGN.md) (Korean).
+`main.js` contains the helper files from `src/helpers` and the PDF encryption tool qpdf as text. They are unpacked to the `helpers` folder above when needed. The design is in [DESIGN.md](DESIGN.md) (Korean), and the changes in each version are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
