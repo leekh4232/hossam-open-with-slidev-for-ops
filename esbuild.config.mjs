@@ -20,7 +20,7 @@ const options = {
     },
   }],
   ...(test
-    ? { entryPoints: ['test/unit.test.ts', 'test/real.test.ts', 'test/commands.ts'], outdir: '.test', outExtension: { '.js': '.cjs' } }
+    ? { entryPoints: ['test/unit.test.ts', 'test/feedback.test.ts', 'test/real.test.ts', 'test/commands.ts'], outdir: '.test', outExtension: { '.js': '.cjs' } }
     : { entryPoints: ['src/main.ts'], outfile: 'main.js', external: ['obsidian', 'electron'],
         // 설치하는 사람은 main.js만 받으므로 라이선스 고지를 함께 넣음
         banner: { js: `/*!\n${readFileSync('THIRD-PARTY-NOTICES.txt', 'utf8')}*/` } }),

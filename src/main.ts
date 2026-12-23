@@ -3,6 +3,7 @@ import { shell } from 'electron'
 import { Deck } from './deck'
 import { DATA, findBrowser, findSetup, type Browser, type Found } from './env'
 import { ExportModal } from './export'
+import { FeedbackModal, newAccount } from './feedback-modal'
 import { t } from './i18n'
 import { Reading } from './reading'
 import { DEFAULTS, SettingsTab, type LocalKey, type Settings } from './settings'
@@ -22,6 +23,8 @@ export default class OpenWithSlidev extends Plugin {
   private found: Promise<Found> | null = null
   private status!: HTMLElement
   private timers = new Map<Deck, number>()
+  private account = newAccount(this.app)
+  private feedback: FeedbackModal | null = null
 
   async onload() {
     this.settings = { ...DEFAULTS, ...(await this.loadData() as Partial<Settings> | null) }
@@ -41,6 +44,8 @@ export default class OpenWithSlidev extends Plugin {
     command('export', t.exportCommand, f => this.openExport(f))
     command('choose-theme', t.pickTheme, f => this.openThemes(f))
     this.addCommand({ id: 'stop-all', name: t.stopAll, checkCallback: checking => { if (this.decks.size && !checking) this.stopAll(); return this.decks.size > 0 } })
+    this.addCommand({ id: 'send-feedback', name: t.feedback, callback: () => this.openFeedback() })
+    this.register(() => this.feedback?.stop())
 
     const items = (menu: Menu, file: TAbstractFile | null | undefined) => {
       if (!(file instanceof TFile) || file.extension !== 'md') return
@@ -128,6 +133,11 @@ export default class OpenWithSlidev extends Plugin {
   }
   openExport(file: TFile) { new ExportModal(this, file).open() }
   openThemes(file: TFile | null) { new ThemesModal(this, file).open() }
+  openFeedback() {
+    if (this.feedback?.containerEl.isConnected) return
+    this.feedback = new FeedbackModal(this, this.account)
+    this.feedback.open()
+  }
   openSettings() {
     const { setting } = this.app as unknown as { setting: { open(): void; openTabById(id: string): void } }
     setting.open()

@@ -19,6 +19,7 @@ Hossam Open with Slidev for Ops shows an Obsidian note as [Slidev](https://sli.d
 - **여러 노트를 동시에**: 노트마다 포트를 하나씩 써서(3030, 3031, 3032 …) 함께 띄웁니다. 다른 프로그램이 쓰는 포트는 건너뜁니다.
 - **HTML · PDF · Markdown으로 내보내기**: HTML은 서버 없이 열리는 파일 하나로 만듭니다. PDF에는 비밀번호를 걸 수 있습니다.
 - **내장 테마 32종**: 목록에서 골라 노트의 `theme` 속성에 적거나 기본 테마로 정합니다.
+- **불편한 점 보내기**: 쓰다가 불편한 점을 옵시디언 안에서 적어 이 저장소의 GitHub 이슈로 보냅니다.
 - **자동 정리**: 미리보기를 닫거나 옵시디언을 끝내면 Slidev 서버도 꺼집니다. 옵시디언이 갑자기 꺼져도 서버가 스스로 끝납니다.
 
 ## 준비물
@@ -135,6 +136,15 @@ title: 텃밭 발표
 | 저장 위치 | 노트가 있는 폴더 | 내보낸 파일을 둘 보관함 안 폴더 |
 | 브라우저 · Node.js · Slidev 경로 | 자동 | 이 컴퓨터에만 저장하고 동기화하지 않음 |
 
+### 불편한 점 보내기
+
+명령 팔레트의 **불편한 점 보내기**나 설정 맨 아래의 단추로 엽니다. 제목과 내용을 적고 **전송**을 누르면 [이 저장소의 이슈](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/issues)로 등록됩니다.
+
+- 누구나 볼 수 있는 공개 이슈이므로 비밀번호나 개인 정보는 적지 마세요.
+- GitHub 계정이 필요합니다. 처음 보낼 때 브라우저에서 코드를 입력해 로그인합니다.
+- 적은 글과 함께 보내는 정보는 앱 이름과 버전, 운영체제 이름과 버전뿐이고 창에 그대로 보여 줍니다.
+- 로그인 정보는 옵시디언의 SecretStorage에 보관합니다. 이 컴퓨터에만 암호화해 두며 보관함 폴더나 `data.json`에는 넣지 않습니다. macOS와 Windows가 아니면 옵시디언을 끌 때까지만 기억합니다.
+
 ## 지원하는 문법
 
 | 옵시디언 문법 | 슬라이드에서 |
@@ -167,6 +177,7 @@ title: 텃밭 발표
 | 홈의 `.open-with-slidev/helpers` | Slidev 실행을 돕는 파일. 원문은 이 저장소의 `src/helpers`에 있음 |
 | 홈의 `.open-with-slidev/claims` | 쓰고 있는 포트 기록 |
 | 홈의 `.open-with-slidev/themes` | 사용자가 명령으로 받은 테마 |
+| 홈의 `.open-with-slidev/feedback` | 「불편한 점 보내기」에 쓰던 글. 보내면 지움 |
 | Slidev를 설치한 폴더의 `node_modules/.vite` | Slidev가 만드는 캐시 |
 
 `.open-with-slidev`는 Hossam Open with Slidev for VSCode와 함께 쓰는 폴더입니다. 플러그인을 지워도 남으므로, 둘 다 쓰지 않을 때 직접 지우세요.
@@ -180,7 +191,8 @@ title: 텃밭 발표
 
 ### 네트워크
 
-- 플러그인은 이 컴퓨터 안의 Slidev 서버(`localhost`)에만 접속합니다. 사용 기록을 모으거나 보내지 않습니다.
+- 플러그인은 이 컴퓨터 안의 Slidev 서버(`localhost`)에 접속합니다. 사용 기록을 모으거나 보내지 않습니다.
+- **불편한 점 보내기**에서 전송을 누를 때만 `github.com`(로그인)과 `api.github.com`(이슈 등록)에 접속합니다.
 - 슬라이드는 인터넷에서 글꼴을 받을 수 있습니다. 많은 테마가 Google Fonts를 씁니다. 노트에 인터넷 주소로 넣은 그림도 그 주소에서 받습니다.
 
 ## 개발
@@ -193,7 +205,7 @@ npm test           # 단위 시험
 npm run test:real  # 이 컴퓨터의 Slidev와 브라우저로 실제 실행
 ```
 
-`main.js`에는 `src/helpers`의 보조 파일과 PDF 암호화 도구 qpdf가 글자로 들어 있습니다. 실행할 때 위의 `helpers` 폴더에 풀어 씁니다. 설계는 [DESIGN.md](DESIGN.md)에 있습니다.
+`main.js`에는 `src/helpers`의 보조 파일과 PDF 암호화 도구 qpdf가 글자로 들어 있습니다. 실행할 때 위의 `helpers` 폴더에 풀어 씁니다. 설계는 [DESIGN.md](DESIGN.md)에, 버전별로 바뀐 것은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 
 ## 라이선스
 

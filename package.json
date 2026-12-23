@@ -1,6 +1,6 @@
 {
   "name": "open-with-slidev-obsidian",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Preview notes as Slidev slides and export them to HTML, PDF and Markdown.",
   "license": "MIT",
@@ -10,7 +10,7 @@
     "dev": "node esbuild.config.mjs --watch",
     "build": "tsc -noEmit && node esbuild.config.mjs",
     "lint": "eslint .",
-    "test": "node esbuild.config.mjs --test && node --test .test/unit.test.cjs",
+    "test": "node esbuild.config.mjs --test && node --test .test/unit.test.cjs .test/feedback.test.cjs",
     "test:real": "node esbuild.config.mjs --test && node --test .test/real.test.cjs"
   },
   "devDependencies": {

@@ -9,7 +9,7 @@ import { PAGE_SETUP, Server, SlidevError } from './slidev'
 import type OpenWithSlidev from './main'
 
 export const fullPath = (app: App, p: string) => (app.vault.adapter as FileSystemAdapter).getFullPath(p)
-const hash = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 12)
+export const hash = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 12)
 const MIME: Record<string, string> = { jpg: 'jpeg', svg: 'svg+xml' }
 
 /** 끝의 pid로 어느 옵시디언 창이 만든 것인지 앎 (slidev.ts의 cleanUp) */

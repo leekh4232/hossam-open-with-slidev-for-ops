@@ -55,6 +55,7 @@ export class SettingsTab extends PluginSettingTab {
         { name: t.slidevPath, render: x => { slidev = this.local(x, 'slidev', showSetup); showSetup() } },
         { name: t.dataFolder, desc: t.dataFolderText, render: x => { x.addButton(b => b.setButtonText(t.openFolder).onClick(() => { fs.mkdirSync(DATA, { recursive: true }); void shell.openPath(DATA) })) } },
       ] },
+      { name: t.feedback, desc: t.feedbackText, render: x => { x.addButton(b => b.setButtonText(t.feedback).onClick(() => plugin.openFeedback())) } },
     ]
   }
   private status(key: LocalKey, now: string) {

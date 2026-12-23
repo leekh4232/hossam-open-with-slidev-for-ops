@@ -56,6 +56,11 @@
 .ows-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--size-4-2); margin-top: var(--size-4-1); }
 .ows-foot > span:first-child { margin-inline-end: auto; color: var(--text-muted); font-size: var(--font-ui-smaller); }
 .ows-foot > span.mod-error { color: var(--text-error); }
+/* 불편한 점 보내기 */
+.ows-field { display: flex; flex-direction: column; gap: var(--size-2-3); }
+.ows-field textarea { resize: vertical; }
+.ows-feedback-status { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ows-feedback-status:empty { display: none; }
 .ows-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--size-4-2); }
 .ows-steps li { display: flex; align-items: center; gap: var(--size-4-2); }
 .ows-steps small { margin-inline-start: auto; }
