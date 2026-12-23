@@ -7,9 +7,9 @@ Hossam Open with Slidev for Ops shows an Obsidian note as [Slidev](https://sli.d
 [![Slidev themes 32](https://img.shields.io/badge/Slidev-themes%2032-2b90b6)](https://sli.dev)
 [![License MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
-옵시디언 노트를 [Slidev](https://sli.dev) 슬라이드로 바꿔 노트 옆에 띄우고, HTML · PDF · Markdown으로 내보내는 플러그인입니다. `![[그림]]`, `[[링크]]`, 콜아웃 같은 옵시디언 문법은 자동으로 바꿔 보여 주며, 원본 노트는 고치지 않습니다. macOS와 Windows의 옵시디언에서 씁니다. Node.js를 실행해야 해서 휴대폰과 태블릿에서는 쓸 수 없습니다. VS Code 확장 [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/open-with-slidev)와는 다른, 옵시디언용 플러그인입니다.
+옵시디언 노트를 [Slidev](https://sli.dev) 슬라이드로 바꿔 노트 옆에 띄우고, HTML · PDF · Markdown으로 내보내는 플러그인입니다. `![[그림]]`, `[[링크]]`, 콜아웃 같은 옵시디언 문법은 자동으로 바꿔 보여 주며, 원본 노트는 고치지 않습니다. macOS와 Windows의 옵시디언에서 씁니다. Node.js를 실행해야 해서 휴대폰과 태블릿에서는 쓸 수 없습니다. VS Code 확장 [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/hossam-open-with-slidev-for-vscode)와는 다른, 옵시디언용 플러그인입니다.
 
-소개 페이지: https://leekh4232.github.io/open-with-slidev-obsidian/
+소개 페이지: https://leekh4232.github.io/hossam-open-with-slidev-for-ops/
 
 ![노트 옆에 띄운 슬라이드](docs/preview.png)
 
@@ -58,7 +58,7 @@ npm.cmd install -g --ignore-scripts "@slidev/cli" "@slidev/theme-default" playwr
 
 ### 릴리스 파일로 설치
 
-1. [최신 릴리스](https://github.com/leekh4232/open-with-slidev-obsidian/releases/latest)에서 `main.js`, `manifest.json`, `styles.css`를 받습니다.
+1. [최신 릴리스](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/releases/latest)에서 `main.js`, `manifest.json`, `styles.css`를 받습니다.
 2. 보관함의 `.obsidian/plugins/open-with-slidev/` 폴더에 세 파일을 넣습니다. 폴더가 없으면 만듭니다.
 3. 옵시디언 설정의 **커뮤니티 플러그인**에서 **Hossam Open with Slidev for Ops**를 켭니다.
 
@@ -197,4 +197,4 @@ npm run test:real  # 이 컴퓨터의 Slidev와 브라우저로 실제 실행
 
 ## 라이선스
 
-[MIT](LICENSE). VS Code 확장 [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/open-with-slidev)의 코드를 고쳐 썼고 qpdf를 함께 담았습니다. 전체 고지는 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)에 있습니다. Slidev와 Obsidian의 공식 제품이 아닙니다.
+[MIT](LICENSE). VS Code 확장 [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/hossam-open-with-slidev-for-vscode)의 코드를 고쳐 썼고 qpdf를 함께 담았습니다. 전체 고지는 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)에 있습니다. Slidev와 Obsidian의 공식 제품이 아닙니다.

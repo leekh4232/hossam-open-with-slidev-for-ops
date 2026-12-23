@@ -7,9 +7,9 @@
 
 [한국어](README.md)
 
-Hossam Open with Slidev for Ops shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It converts Obsidian syntax such as `![[images]]`, `[[links]]` and callouts for you, and it works on a copy, so your note stays as it is. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets. This is the Obsidian plugin, separate from the VS Code extension [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/open-with-slidev).
+Hossam Open with Slidev for Ops shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It converts Obsidian syntax such as `![[images]]`, `[[links]]` and callouts for you, and it works on a copy, so your note stays as it is. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets. This is the Obsidian plugin, separate from the VS Code extension [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/hossam-open-with-slidev-for-vscode).
 
-Website (Korean): https://leekh4232.github.io/open-with-slidev-obsidian/
+Website (Korean): https://leekh4232.github.io/hossam-open-with-slidev-for-ops/
 
 ![Slides next to a note](docs/preview.en.png)
 
@@ -58,7 +58,7 @@ The plugin needs Obsidian 1.13.0 or later.
 
 ### From the release files
 
-1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/leekh4232/open-with-slidev-obsidian/releases/latest).
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/releases/latest).
 2. Put the three files in `.obsidian/plugins/open-with-slidev/` in your vault. Create the folder if it does not exist.
 3. Turn on **Hossam Open with Slidev for Ops** under **Community plugins** in the Obsidian settings.
 
@@ -197,4 +197,4 @@ npm run test:real  # runs the Slidev and browser on this computer
 
 ## License
 
-[MIT](LICENSE). Parts are adapted from the VS Code extension [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/open-with-slidev), and qpdf is included. All notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). This is not an official Slidev or Obsidian product.
+[MIT](LICENSE). Parts are adapted from the VS Code extension [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/hossam-open-with-slidev-for-vscode), and qpdf is included. All notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). This is not an official Slidev or Obsidian product.

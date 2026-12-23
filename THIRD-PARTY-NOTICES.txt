@@ -8,7 +8,7 @@ main.js also contains the software below.
 1. Hossam Open with Slidev for VSCode (VS Code extension, formerly Open with Slidev) 0.15.0
 ==============================================================================
 
-https://github.com/leekh4232/open-with-slidev
+https://github.com/leekh4232/hossam-open-with-slidev-for-vscode
 Commit 44cc75d424c0ad21086644ddd8f1248c7b32abdc
 Used in: src/helpers/{build-html,encrypt,glob-fix,vite-cache}.cjs, src/helpers/themes.json,
 and, rewritten in TypeScript, src/env.ts and src/slidev.ts
