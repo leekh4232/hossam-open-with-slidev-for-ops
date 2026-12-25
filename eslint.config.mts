@@ -4,7 +4,7 @@ import { globalIgnores, defineConfig } from 'eslint/config'
 
 export default defineConfig(
   // src/helpers는 Node.js에서 따로 실행하는 파일임
-  globalIgnores(['node_modules', '.test', 'main.js', 'mockup', 'src/helpers', 'esbuild.config.mjs', 'package.json', 'package-lock.json', 'versions.json', 'tsconfig.json']),
+  globalIgnores(['node_modules', '.test', 'main.js', 'mockup', 'docs', 'src/helpers', 'esbuild.config.mjs', 'package.json', 'package-lock.json', 'versions.json', 'tsconfig.json']),
   {
     languageOptions: {
       globals: { ...globals.browser },
