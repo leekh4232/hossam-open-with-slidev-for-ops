@@ -79,6 +79,39 @@ if (process.env.OWS_HOST) {
     assert.ok(!/<(script|link)[^>]+(src|href)="\.\//.test(html), '바깥 파일을 부르지 않음')
   })
 
+  test('작업 폴더의 public 그림을 / 경로로 쓴 덱도 HTML 한 파일로 만듦', async () => {
+    const dir = path.join(root, 'public 그림')
+    const put = (name: string, text: string) => { const f = path.join(dir, name); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text) }
+    // 테마가 그림을 직접 읽는 경우: / 로 시작하는 경로를 디스크의 절대 경로로 읽음
+    put('theme/package.json', '{"name":"slidev-theme-t","version":"1.0.0"}')
+    put('theme/vite.config.mjs', `import { readFileSync } from 'node:fs'
+export default { plugins: [{ name: 't', apply: 'build', enforce: 'pre', load(id) { if (id.endsWith('.svg')) return 'export default ' + JSON.stringify('data:image/svg+xml;base64,' + readFileSync(id, 'base64')) } }] }`)
+    const svg = (name: string) => `<svg xmlns="http://www.w3.org/2000/svg"><title>${name}</title></svg>`
+    const names = ['img', 'md', 'css', 'cover', 'icon']
+    for (const name of names) put(`public/art/${name}.svg`, svg(name))
+    put('slides.md', `---
+favicon: /art/icon.svg
+background: /art/cover.svg
+---
+
+<img src="/art/img.svg" />
+
+![](/art/md.svg)
+
+<style>
+h1 { background: url(/art/css.svg) }
+</style>
+`)
+    const make = () => new Exporter({ ...job, dir, theme: path.join(dir, 'theme') }).run('html', null, '', () => {})
+    const html = fs.readFileSync(await make(), 'utf8')
+    for (const name of names) assert.ok(html.includes(Buffer.from(svg(name)).toString('base64')), name)
+    fs.writeFileSync(path.join(root, 'secret.svg'), svg('secret'))
+    for (const src of ['/art/none.svg', '/../../secret.svg']) {
+      put('slides.md', `# q\n\n<img src="${src}" />\n`)
+      await assert.rejects(make(), (e: unknown) => e instanceof SlidevError && e.log.includes(`파일을 찾지 못했습니다: ${src}`))
+    }
+  })
+
   const browser = findBrowser(process.env.OWS_BROWSER ?? '')
   test('PDF와 비밀번호', async () => {
     assert.ok(browser, '브라우저가 없음')
