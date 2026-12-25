@@ -2,6 +2,20 @@
 
 버전별로 바뀐 것을 적음. 0.2.1까지는 [릴리스 목록](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/releases)에 있음
 
+## 0.4.0
+
+### English
+
+- The `public` folder next to a note now works. An image in it, used by a path starting with `/` such as `/art/a.svg`, appears in the preview and in the HTML, PDF and Markdown exports.
+- HTML export puts these images into the single file. If the file is missing, or the path leaves the `public` folder, the export now stops and names the path. Some themes used to leave the image out instead.
+- The whole `public` folder is copied to the working folder. The vault itself is only read.
+
+### 한국어
+
+- 노트 옆의 `public` 폴더를 지원합니다. 이 폴더의 그림을 `/art/a.svg`처럼 `/`로 시작하는 경로로 쓰면 미리보기와 HTML, PDF, Markdown 내보내기에 모두 나옵니다.
+- HTML로 내보낼 때 이런 그림을 한 파일에 넣습니다. 파일이 없거나 `public` 폴더 밖을 가리키면 이제 그 경로를 알리고 멈춥니다. 전에는 일부 테마에서 그림만 빠졌습니다.
+- `public` 폴더 전체를 작업 폴더로 복사합니다. 보관함은 읽기만 합니다.
+
 ## 0.3.0
 
 ### English

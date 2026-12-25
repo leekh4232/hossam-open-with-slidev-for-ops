@@ -161,7 +161,9 @@ title: 텃밭 발표
 | 할 일 목록, 각주, 수식, Mermaid, 코드 블록 | Slidev가 처리함. 옵시디언과 모양이 다를 수 있음 |
 | `![[노트]]`, 영상, 음성, PDF, 캔버스, Bases | 지원하지 않음. 이름만 보이고 미리보기 아래에 알림 |
 
-노트 옆의 `components` · `public` · `styles` 폴더와 `<<< @/파일` 가져오기는 지원하지 않습니다.
+노트 옆 `public` 폴더의 파일은 `/art/a.svg`처럼 `/`로 시작하는 경로로 씁니다. 미리보기와 모든 내보내기에 나옵니다. HTML로 내보낼 때 그 파일이 없으면 경로를 알리고 멈춥니다. `src:`로 끼운 노트에서도 처음 연 노트 옆의 `public` 폴더를 씁니다.
+
+노트 옆의 `components` · `styles` 폴더와 `<<< @/파일` 가져오기는 지원하지 않습니다.
 
 ## 알아 둘 점
 
@@ -173,7 +175,7 @@ title: 텃밭 발표
 
 | 폴더 | 들어가는 것 |
 |:--|:--|
-| 홈의 `.open-with-slidev/obsidian` | 바꾼 노트와 노트에 나온 그림의 사본. 미리보기를 닫으면 지움 |
+| 홈의 `.open-with-slidev/obsidian` | 바꾼 노트와 노트에 나온 그림, 노트 옆 `public` 폴더 전체의 사본. 미리보기를 닫으면 지움 |
 | 홈의 `.open-with-slidev/helpers` | Slidev 실행을 돕는 파일. 원문은 이 저장소의 `src/helpers`에 있음 |
 | 홈의 `.open-with-slidev/claims` | 쓰고 있는 포트 기록 |
 | 홈의 `.open-with-slidev/themes` | 사용자가 명령으로 받은 테마 |

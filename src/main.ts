@@ -65,8 +65,8 @@ export default class OpenWithSlidev extends Plugin {
       for (const v of this.views()) if (v.file === f) v.show(v.file)
       this.changed(d => d.uses(old) || d.uses(f.path) || d.hasMissing)
     }))
-    // 찾지 못했던 그림이 생겼을 수 있음. 시작할 때 파일마다 불리는 것은 빼려고 준비가 끝난 뒤에 들음
-    this.app.workspace.onLayoutReady(() => this.registerEvent(vault.on('create', () => this.changed(d => d.hasMissing))))
+    // 찾지 못했던 그림이나 public 폴더의 파일이 생겼을 수 있음. 시작할 때 파일마다 불리는 것은 빼려고 준비가 끝난 뒤에 들음
+    this.app.workspace.onLayoutReady(() => this.registerEvent(vault.on('create', f => this.changed(d => d.hasMissing || d.uses(f.path)))))
 
     // 읽기 모드의 슬라이드. 모드를 바꾸면 layout-change, 탭을 옮기면 active-leaf-change와 file-open, 머리말을 고치면 changed가 옴
     const sync = () => this.reading.sync()
