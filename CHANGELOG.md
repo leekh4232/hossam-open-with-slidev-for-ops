@@ -2,7 +2,7 @@
 
 버전별로 바뀐 것을 적음. 0.2.1까지는 [릴리스 목록](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/releases)에 있음
 
-## 다음 버전
+## 0.4.0
 
 ### English
 
