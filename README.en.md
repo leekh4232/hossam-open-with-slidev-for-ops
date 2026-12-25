@@ -161,7 +161,9 @@ Open it with **Send feedback** in the command palette or the button at the botto
 | Task lists, footnotes, math, Mermaid, code blocks | Handled by Slidev. They can look different from Obsidian |
 | `![[Note]]`, video, audio, PDF, Canvas, Bases | Not supported. Only the name is shown, with a notice below the preview |
 
-The `components`, `public` and `styles` folders next to a note and `<<< @/file` imports are not supported.
+Use files in the `public` folder next to a note by a path starting with `/`, such as `/art/a.svg`. They appear in the preview and in every export. If the file is missing, the HTML export stops and names the path. Notes inserted with `src:` also use the `public` folder next to the note you opened.
+
+The `components` and `styles` folders next to a note and `<<< @/file` imports are not supported.
 
 ## Good to know
 
@@ -173,7 +175,7 @@ The `components`, `public` and `styles` folders next to a note and `<<< @/file` 
 
 | Folder | Contents |
 |:--|:--|
-| `.open-with-slidev/obsidian` in your home folder | Converted copies of notes and the images they use. Deleted when the preview closes |
+| `.open-with-slidev/obsidian` in your home folder | Converted copies of notes, the images they use and the whole `public` folder next to the note. Deleted when the preview closes |
 | `.open-with-slidev/helpers` in your home folder | Files that help run Slidev. Their source is in `src/helpers` in this repository |
 | `.open-with-slidev/claims` in your home folder | Which ports are in use |
 | `.open-with-slidev/themes` in your home folder | Themes you installed with the command |

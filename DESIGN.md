@@ -68,7 +68,7 @@ VS Code API를 부르는 코드는 `extension.js`에만 있음(확인). `cli.js`
 | 새로 씀 | 화면(미리보기, 내보내기, 테마, 설정), 문법 변환, Node 찾기, 작업 폴더, 설치 명령 안내 | TypeScript |
 
 - 원본 커밋은 `44cc75d424c0ad21086644ddd8f1248c7b32abdc`임. 고지는 `THIRD-PARTY-NOTICES.txt`에 모으고 `main.js` 앞에도 넣음
-- 그대로 쓴 파일은 `src/helpers`에 확장자만 `.cjs`로 바꿔 둠. `build-html.cjs`는 불러오는 파일 이름 한 줄을 고침
+- 그대로 쓴 파일은 `src/helpers`에 확장자만 `.cjs`로 바꿔 둠. `build-html.cjs`는 불러오는 파일 이름 한 줄을 고치고, hossam-open-with-slidev-for-ai의 public 그림 처리(`b9fa4df`)를 옮겨 넣음
 - `process.execPath`를 Node로 쓰는 곳은 `preview.js` 한 곳, `export.js` 세 곳임(확인)
 
 ## 실행 구조
@@ -83,7 +83,8 @@ VS Code API를 부르는 코드는 `extension.js`에만 있음(확인). `cli.js`
 
 - 기본 위치는 사용자 홈의 `.open-with-slidev`. 원본 Hossam Open with Slidev for VSCode의 기본 폴더와 같아 받은 테마를 함께 씀
 - 노트마다 `.open-with-slidev/obsidian/<보관함과 노트 경로로 만든 짧은 값>-<옵시디언 프로세스 번호>/`를 씀. 프로세스가 사라진 폴더만 지우려고 번호를 붙임
-- 노트에 나온 그림만 복사함. 서버에 보관함 전체를 열지 않기 위함
+- 노트에 나온 그림과 노트 옆 `public` 폴더만 복사함. 서버에 보관함 전체를 열지 않기 위함
+- `public` 폴더는 쓰인 파일을 가리지 않고 모두 복사함. 크기와 수정 시각이 같은 파일은 다시 복사하지 않고, 보관함에서 없어진 파일은 사본도 지움
 - 변환본은 임시 이름으로 쓴 뒤 이름을 바꿔 덮음. 반쯤 쓴 파일을 Slidev가 읽지 않음
 - 미리보기를 닫으면 그 노트의 작업 폴더를 지움. 강제 종료로 남은 것은 다음 실행 때 지움
 - 변환본에는 `editor: false`도 넣음. Slidev 편집 화면에서 고치면 노트가 아니라 사본이 바뀌기 때문임
@@ -241,7 +242,8 @@ PATH 문제도 사실임(확인). 실행 중인 옵시디언의 PATH는 `/usr/bi
 - `theme: ./폴더`는 보관함 안 절대 경로로 바꿔 넘김
 - 쪽 속성의 `background`, `image`, `cover` 그림은 상대 경로가 듣지 않아 변환본에 data URI로 넣음
 - `src: ./다른.md`는 그 파일도 변환해 함께 둠
-- 노트 옆의 `components`, `public`, `styles` 폴더와 `<<< @/파일` 가져오기는 첫 판에서 지원하지 않음. 테마 안의 컴포넌트는 그대로 됨
+- 노트 옆의 `public` 폴더는 작업 폴더의 `public`으로 복사해 `/그림.png` 경로가 그대로 듣게 함. `src:`로 끼운 노트의 `public`은 쓰지 않음. Slidev는 덱 하나에 `public` 폴더를 하나만 보기 때문임
+- 노트 옆의 `components`, `styles` 폴더와 `<<< @/파일` 가져오기는 첫 판에서 지원하지 않음. 테마 안의 컴포넌트는 그대로 됨
 - 노트의 `{{ }}`와 `<글자>`는 Slidev가 코드로 읽음. 깨지면 슬라이드 자리에 Slidev 오류가 보임
 
 ## 내보내기

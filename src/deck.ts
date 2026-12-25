@@ -15,10 +15,13 @@ const MIME: Record<string, string> = { jpg: 'jpeg', svg: 'svg+xml' }
 /** 끝의 pid로 어느 옵시디언 창이 만든 것인지 앎 (slidev.ts의 cleanUp) */
 export const workFolder = (app: App, file: TFile, use: 'p' | 'e') => path.join(DATA, 'obsidian', `${hash(fullPath(app, file.path))}${use}-${process.pid}`)
 
+/** 노트 옆 public 폴더의 보관함 경로. `/`로 끝남. Slidev는 이 폴더의 파일을 `/그림.png`처럼 씀 */
+const publicFolder = (file: TFile) => `${normalizePath(`${file.parent?.path ?? ''}/public`)}/`
+
 export interface Notice { issue: Issue; path: string }
 export interface Built { notices: Notice[]; /** 쓰인 파일의 보관함 경로 */ used: Set<string>; pictures: number }
 
-/** 노트와 노트에 쓰인 그림만 작업 폴더에 둠. 보관함은 읽기만 함 */
+/** 노트와 노트에 쓰인 그림, 노트 옆 public 폴더만 작업 폴더에 둠. 보관함은 읽기만 함 */
 export async function build(app: App, file: TFile, dir: string): Promise<Built> {
   const notices: Notice[] = []
   const pictures = new Set<string>()
@@ -26,8 +29,8 @@ export async function build(app: App, file: TFile, dir: string): Promise<Built> 
   const assets = path.join(dir, 'assets')
   fs.mkdirSync(assets, { recursive: true })
 
-  const copy = async (from: string, name: string) => {
-    const [source, target] = [fullPath(app, from), path.join(assets, name)]
+  const copy = async (from: string, target: string) => {
+    const source = fullPath(app, from)
     const s = await fs.promises.stat(source)
     const old = await fs.promises.stat(target).catch(() => null)
     if (old && old.size === s.size && old.mtimeMs === s.mtimeMs) return
@@ -49,7 +52,7 @@ export async function build(app: App, file: TFile, dir: string): Promise<Built> 
     let text = r.text
     for (const [from, to] of r.assets) {
       pictures.add(from)
-      await copy(from, to)
+      await copy(from, path.join(assets, to))
       if (!text.includes(dataSlot(to))) continue
       const ext = path.extname(to).slice(1)
       const data = await fs.promises.readFile(path.join(assets, to), 'base64')
@@ -65,6 +68,20 @@ export async function build(app: App, file: TFile, dir: string): Promise<Built> 
     await fs.promises.writeFile(`${target}.tmp`, text)
     await fs.promises.rename(`${target}.tmp`, target)
   }
+  const copyPublic = async () => {
+    const [folder, target] = [publicFolder(file), path.join(dir, 'public')]
+    const files = new Map(app.vault.getFiles().filter(f => f.path.startsWith(folder)).map(f => [f.path.slice(folder.length), f.path]))
+    // 보관함에서 없어진 것을 먼저 지움. 나중에 지우면 이름의 대소문자만 바뀐 파일은 새 사본이 지워짐
+    for (const name of await fs.promises.readdir(target, { recursive: true }).catch(() => [])) {
+      const old = path.join(target, name)
+      if (!files.has(name.replaceAll(path.sep, '/')) && (await fs.promises.stat(old)).isFile()) await fs.promises.rm(old)
+    }
+    for (const [name, from] of files) {
+      await fs.promises.mkdir(path.dirname(path.join(target, name)), { recursive: true })
+      await copy(from, path.join(target, name))
+    }
+  }
+  await copyPublic()
   await add(file, 'slides.md')
   return { notices, used: new Set([...done.keys(), ...pictures]), pictures: pictures.size }
 }
@@ -97,7 +114,7 @@ export class Deck {
 
   get url() { return this.server?.url ?? '' }
   get port() { return this.server?.port ?? 0 }
-  uses(p: string) { return this.used.has(p) || p === this.file.path }
+  uses(p: string) { return this.used.has(p) || p === this.file.path || p.startsWith(publicFolder(this.file)) }
   get hasMissing() { return this.notices.some(n => n.issue.kind === 'missing') }
 
   /** 노트를 다시 변환함. 서버가 없거나 테마가 바뀌었으면 서버도 다시 띄움. 겹쳐 부르면 차례로 함 */

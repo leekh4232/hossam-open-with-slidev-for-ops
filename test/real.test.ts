@@ -7,6 +7,8 @@ import * as os from 'node:os'
 import * as path from 'node:path'
 import * as http from 'node:http'
 import { spawn } from 'node:child_process'
+import type { App, TFile } from 'obsidian'
+import { build } from '../src/deck'
 import { findBrowser, findSetup, findTheme, type Setup } from '../src/env'
 import { helperFolder } from '../src/helpers'
 import { Exporter, PAGE_SETUP, Server, SlidevError, type Job } from '../src/slidev'
@@ -79,17 +81,18 @@ if (process.env.OWS_HOST) {
     assert.ok(!/<(script|link)[^>]+(src|href)="\.\//.test(html), '바깥 파일을 부르지 않음')
   })
 
-  test('작업 폴더의 public 그림을 / 경로로 쓴 덱도 HTML 한 파일로 만듦', async () => {
-    const dir = path.join(root, 'public 그림')
-    const put = (name: string, text: string) => { const f = path.join(dir, name); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text) }
+  test('노트 옆 public 그림을 / 경로로 쓴 노트도 HTML 한 파일로 만듦', async () => {
+    const vault = path.join(root, 'public 그림')
+    const put = (name: string, text: string) => { const f = path.join(vault, name); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text) }
     // 테마가 그림을 직접 읽는 경우: / 로 시작하는 경로를 디스크의 절대 경로로 읽음
     put('theme/package.json', '{"name":"slidev-theme-t","version":"1.0.0"}')
     put('theme/vite.config.mjs', `import { readFileSync } from 'node:fs'
 export default { plugins: [{ name: 't', apply: 'build', enforce: 'pre', load(id) { if (id.endsWith('.svg')) return 'export default ' + JSON.stringify('data:image/svg+xml;base64,' + readFileSync(id, 'base64')) } }] }`)
     const svg = (name: string) => `<svg xmlns="http://www.w3.org/2000/svg"><title>${name}</title></svg>`
     const names = ['img', 'md', 'css', 'cover', 'icon']
-    for (const name of names) put(`public/art/${name}.svg`, svg(name))
-    put('slides.md', `---
+    for (const name of names) put(`발표/public/art/${name}.svg`, svg(name))
+    const write = (text: string) => put('발표/노트.md', text)
+    write(`---
 favicon: /art/icon.svg
 background: /art/cover.svg
 ---
@@ -102,12 +105,25 @@ background: /art/cover.svg
 h1 { background: url(/art/css.svg) }
 </style>
 `)
-    const make = () => new Exporter({ ...job, dir, theme: path.join(dir, 'theme') }).run('html', null, '', () => {})
+    // 노트를 작업 폴더로 옮기는 데 쓰는 것만 흉내 낸 보관함
+    const app = {
+      vault: {
+        adapter: { getFullPath: (p: string) => path.join(vault, p) },
+        read: (f: TFile) => fs.promises.readFile(path.join(vault, f.path), 'utf8'),
+        getFiles: () => names.map(name => ({ path: `발표/public/art/${name}.svg` })),
+      },
+    } as unknown as App
+    const note = { path: '발표/노트.md', parent: { path: '발표' } } as unknown as TFile
+    const dir = path.join(root, 'public 작업 폴더')
+    const make = async () => {
+      await build(app, note, dir)
+      return new Exporter({ ...job, dir, theme: path.join(vault, 'theme') }).run('html', null, '', () => {})
+    }
     const html = fs.readFileSync(await make(), 'utf8')
     for (const name of names) assert.ok(html.includes(Buffer.from(svg(name)).toString('base64')), name)
     fs.writeFileSync(path.join(root, 'secret.svg'), svg('secret'))
     for (const src of ['/art/none.svg', '/../../secret.svg']) {
-      put('slides.md', `# q\n\n<img src="${src}" />\n`)
+      write(`# q\n\n<img src="${src}" />\n`)
       await assert.rejects(make(), (e: unknown) => e instanceof SlidevError && e.log.includes(`파일을 찾지 못했습니다: ${src}`))
     }
   })
