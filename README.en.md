@@ -9,9 +9,9 @@
 
 Hossam Open with Slidev for Ops shows an Obsidian note as [Slidev](https://sli.dev) slides next to the editor and exports it to HTML, PDF and Markdown. It converts Obsidian syntax such as `![[images]]`, `[[links]]` and callouts for you, and it works on a copy, so your note stays as it is. It runs in Obsidian on macOS and Windows. It needs Node.js, so it does not work on phones and tablets. This is the Obsidian plugin, separate from the VS Code extension [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/hossam-open-with-slidev-for-vscode).
 
-Website (Korean): https://leekh4232.github.io/hossam-open-with-slidev-for-ops/
+Website (Korean): https://hossam.kr/apps/hossam-open-with-slidev-for-ops/
 
-Step-by-step manual with screenshots (Korean): https://leekh4232.github.io/hossam-open-with-slidev-for-ops/manual.html
+Step-by-step manual with screenshots (Korean): https://hossam.kr/apps/hossam-open-with-slidev-for-ops/manual.html
 
 ![Slides next to a note](docs/preview.en.png)
 
@@ -140,7 +140,7 @@ For a theme folder inside the vault, write a path relative to the note, such as 
 
 ### Help
 
-Choose **Help** in the command palette, or press **Open guide** in the **Help** row near the bottom of the settings. The [illustrated guide](https://leekh4232.github.io/hossam-open-with-slidev-for-ops/manual.html) (in Korean) opens in your default browser.
+Choose **Help** in the command palette, or press **Open guide** in the **Help** row near the bottom of the settings. The [illustrated guide](https://hossam.kr/apps/hossam-open-with-slidev-for-ops/manual.html) (in Korean) opens in your default browser.
 
 ### Send feedback
 
