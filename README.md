@@ -138,6 +138,10 @@ title: 텃밭 발표
 | 저장 위치 | 노트가 있는 폴더 | 내보낸 파일을 둘 보관함 안 폴더 |
 | 브라우저 · Node.js · Slidev 경로 | 자동 | 이 컴퓨터에만 저장하고 동기화하지 않음 |
 
+### 도움말
+
+명령 팔레트의 **도움말**이나 설정 아래쪽 **도움말** 줄의 **사용법 보기**를 누르면 [그림으로 따라 하는 사용법](https://leekh4232.github.io/hossam-open-with-slidev-for-ops/manual.html)이 기본 브라우저에서 열립니다.
+
 ### 불편한 점 보내기
 
 명령 팔레트의 **불편한 점 보내기**나 설정 맨 아래의 단추로 엽니다. 제목과 내용을 적고 **전송**을 누르면 [이 저장소의 이슈](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/issues)로 등록됩니다.

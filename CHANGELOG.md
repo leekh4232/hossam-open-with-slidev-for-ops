@@ -2,6 +2,16 @@
 
 버전별로 바뀐 것을 적음. 0.2.1까지는 [릴리스 목록](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/releases)에 있음
 
+## 0.5.0
+
+### English
+
+- New **Help** command, also a button near the bottom of the settings. It opens the illustrated guide (in Korean) in your default browser.
+
+### 한국어
+
+- **도움말** 명령을 넣었습니다. 설정 아래쪽의 **사용법 보기** 단추로도 열 수 있습니다. 그림으로 따라 하는 사용법이 기본 브라우저에서 열립니다.
+
 ## 0.4.0
 
 ### English

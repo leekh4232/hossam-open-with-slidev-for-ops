@@ -138,6 +138,10 @@ For a theme folder inside the vault, write a path relative to the note, such as 
 | Save to | Folder of the note | Folder in the vault for exported files |
 | Browser, Node.js and Slidev paths | Automatic | Kept on this computer and not synced |
 
+### Help
+
+Choose **Help** in the command palette, or press **Open guide** in the **Help** row near the bottom of the settings. The [illustrated guide](https://leekh4232.github.io/hossam-open-with-slidev-for-ops/manual.html) (in Korean) opens in your default browser.
+
 ### Send feedback
 
 Open it with **Send feedback** in the command palette or the button at the bottom of the settings. Enter a title and details and press **Send** to create an [issue in this repository](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/issues).

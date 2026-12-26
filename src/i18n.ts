@@ -51,6 +51,7 @@ const ko = {
   exportFolderText: '보관함 안 폴더. 비우면 노트가 있는 폴더', noteFolder: '노트가 있는 폴더', browser: 'PDF를 만들 브라우저', auto: '자동',
   autoNow: (n: string) => `비우면 자동으로 찾음. 지금 쓰는 것: ${n}`, autoNone: '비우면 자동으로 찾음. 지금은 찾지 못함', now: (n: string) => `지금 쓰는 것: ${n}`, badPath: '이 경로에서 찾지 못함. 비우면 자동으로 찾음', finding: '찾는 중',
   nodeAndSlidev: 'Node.js와 Slidev', nodePath: 'Node.js 경로', slidevPath: 'Slidev 경로', dataFolder: '작업 폴더', dataFolderText: '받은 테마와 작업용 사본이 들어 있음', openFolder: '폴더 열기',
+  help: '도움말', helpText: '그림으로 따라 하는 사용법을 브라우저에서 엶', openHelp: '사용법 보기',
   // 불편한 점 보내기. 문구는 모든 Hossam 앱의 공통 규격(src/feedback.ts)을 따름
   feedback: '불편한 점 보내기', feedbackText: '이 앱의 GitHub 저장소에 공개 이슈로 등록함',
   feedbackNotice: '이 앱의 GitHub 저장소에 공개 이슈로 등록됩니다. 제목과 내용, 보낸 GitHub 계정은 누구나 볼 수 있으니 비밀번호나 개인 정보는 적지 마세요.',
@@ -121,6 +122,7 @@ const en: typeof ko = {
   exportFolderText: 'Folder in the vault. Empty means the folder of the note', noteFolder: 'Folder of the note', browser: 'Browser for PDF', auto: 'Automatic',
   autoNow: n => `Found automatically when empty. Now using ${n}`, autoNone: 'Found automatically when empty. Nothing found yet', now: n => `Now using ${n}`, badPath: 'Nothing found at this path. Leave it empty to search automatically', finding: 'Searching',
   nodeAndSlidev: 'Node.js and Slidev', nodePath: 'Node.js path', slidevPath: 'Slidev path', dataFolder: 'Working folder', dataFolderText: 'Holds installed themes and working copies', openFolder: 'Open folder',
+  help: 'Help', helpText: 'Opens the illustrated guide in your browser. The guide is in Korean', openHelp: 'Open guide',
   feedback: 'Send feedback', feedbackText: 'Creates a public issue in the GitHub repository of this app',
   feedbackNotice: 'This creates a public issue in the GitHub repository of this app. Anyone can see the title, the text and the GitHub account that sent it, so do not include passwords or personal information.',
   feedbackTitle: 'Title', feedbackTitleHint: 'A one-line summary', feedbackBody: 'Details', feedbackBodyHint: 'What were you doing, and what went wrong?',

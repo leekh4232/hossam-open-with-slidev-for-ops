@@ -267,6 +267,10 @@ PATH 문제도 사실임(확인). 실행 중인 옵시디언의 PATH는 `/usr/bi
 - 쓰는 순서는 노트의 `theme` 속성, 설정의 기본 테마, Slidev 기본 테마임
 - 「이 노트에 쓰기」는 노트의 `theme` 속성을 바꿈. 사용자가 눌렀을 때만 하며, 노트 파일을 고치는 유일한 동작임
 
+## 도움말
+
+- 명령 「도움말」과 설정의 「사용법 보기」가 매뉴얼 페이지(`docs/manual.html`)의 주소 하나를 기본 브라우저로 엶. 플러그인이 직접 접속하지는 않음
+
 ## 불편한 점 보내기
 
 순서, 문구, 오류 처리는 모든 Hossam 앱의 [공통 규격](https://github.com/leekh4232/hossam-repo-sync/blob/main/docs/feedback-spec.md)을 따름. 로그인과 등록은 `src/feedback.ts`, 화면과 통신은 `src/feedback-modal.ts`에 있음. 아래는 이 플러그인에서 정한 것임

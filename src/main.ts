@@ -12,6 +12,8 @@ import { ThemesModal } from './themes'
 import { Tree } from './tree'
 import { SlidesView, VIEW } from './view'
 
+const MANUAL = 'https://leekh4232.github.io/hossam-open-with-slidev-for-ops/manual.html'
+
 export default class OpenWithSlidev extends Plugin {
   settings: Settings = DEFAULTS
   /** 노트마다 끝나지 않은 내보내기 */
@@ -44,6 +46,7 @@ export default class OpenWithSlidev extends Plugin {
     command('export', t.exportCommand, f => this.openExport(f))
     command('choose-theme', t.pickTheme, f => this.openThemes(f))
     this.addCommand({ id: 'stop-all', name: t.stopAll, checkCallback: checking => { if (this.decks.size && !checking) this.stopAll(); return this.decks.size > 0 } })
+    this.addCommand({ id: 'open-help', name: t.help, callback: () => this.openHelp() })
     this.addCommand({ id: 'send-feedback', name: t.feedback, callback: () => this.openFeedback() })
     this.register(() => this.feedback?.stop())
 
@@ -133,6 +136,7 @@ export default class OpenWithSlidev extends Plugin {
   }
   openExport(file: TFile) { new ExportModal(this, file).open() }
   openThemes(file: TFile | null) { new ThemesModal(this, file).open() }
+  openHelp() { void shell.openExternal(MANUAL) }
   openFeedback() {
     if (this.feedback?.containerEl.isConnected) return
     this.feedback = new FeedbackModal(this, this.account)
