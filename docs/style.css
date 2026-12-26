@@ -77,9 +77,53 @@ figure img { width: 100%; border-radius: var(--radius); border: 1px solid var(--
   .grid article:nth-child(n) { grid-column: 1 / -1; }
 }
 @media (max-width: 44rem) {
-  .top nav a:not(:last-child) { display: none; }
+  .top nav a:nth-last-child(n+3) { display: none; }
   .hero img { margin-block-start: 40px; border-radius: 10px 10px 0 0; }
   figure img { border-radius: 10px; }
   .grid article { padding: 24px; }
   .cmd { flex-direction: column; align-items: stretch; padding: 16px; }
+}
+
+/* 사용법 (manual.html) */
+.intro { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.intro p { max-width: 46rem; color: var(--on-field-2); }
+.book { display: grid; grid-template-columns: 13rem minmax(0, 52rem); justify-content: center; gap: 72px; padding-block: 56px var(--section); }
+.toc { align-self: start; position: sticky; top: 24px; font-size: 0.9375rem; }
+.toc ol { margin: 0; padding: 0; list-style: none; }
+.toc ol ol { padding-inline-start: 14px; border-inline-start: 1px solid var(--rule); }
+.toc a { display: block; padding-block: 6px; text-decoration: none; }
+.toc > ol > li > a { font-weight: 700; }
+.toc a:hover { text-decoration: underline; }
+.chapter + .chapter { margin-block-start: var(--section); }
+.chapter > * + * { margin-block-start: 20px; }
+.chapter h3 { margin-block-start: 64px; }
+.chapter ul { padding-inline-start: 1.25em; }
+.chapter li + li { margin-block-start: 8px; }
+.chapter figure a { display: block; }
+.chapter figure img { border-radius: 10px; }
+.chapter figure.small { max-width: 40rem; }
+.chapter figcaption { margin-block-start: 8px; font-size: 0.9375rem; color: oklch(42% 0.03 170); }
+.chapter figure + figure { margin-block-start: 28px; }
+.do { counter-reset: do; padding: 0; list-style: none; }
+.chapter .do > li { counter-increment: do; position: relative; padding-inline-start: 44px; }
+.chapter .do > li + li { margin-block-start: 28px; }
+.do > li::before { content: counter(do); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 14px; background: var(--field); color: var(--on-field); font-size: 0.9375rem; font-weight: 700; line-height: 28px; text-align: center; }
+.do figure { margin-block-start: 14px; }
+.goal { padding: 16px 24px; border-radius: 10px; background: var(--paper-2); }
+.goal div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); }
+.goal dt { font-size: 1em; line-height: inherit; }
+.note { padding: 16px 24px; border-radius: 10px; background: var(--paper-3); }
+.note.warn { background: var(--accent-2); }
+.chapter pre { overflow-x: auto; padding: 16px 24px; border-radius: 10px; background: var(--paper-2); }
+.chapter tbody th { width: auto; }
+.chapter td code { overflow-wrap: normal; word-break: keep-all; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+@media (max-width: 60rem) {
+  .book { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .toc { position: static; }
+}
+@media (max-width: 44rem) {
+  .chapter .do > li { padding-inline-start: 0; }
+  .chapter .do > li > p { min-height: 28px; padding-inline-start: 40px; }
+  .chapter th, .chapter td { padding: 12px 12px 12px 0; }
 }

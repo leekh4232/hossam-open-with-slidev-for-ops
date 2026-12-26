@@ -11,6 +11,8 @@ Hossam Open with Slidev for Ops shows an Obsidian note as [Slidev](https://sli.d
 
 Website (Korean): https://leekh4232.github.io/hossam-open-with-slidev-for-ops/
 
+Step-by-step manual with screenshots (Korean): https://leekh4232.github.io/hossam-open-with-slidev-for-ops/manual.html
+
 ![Slides next to a note](docs/preview.en.png)
 
 ## What it does
