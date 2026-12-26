@@ -178,7 +178,8 @@ h1 { background: url(/art/css.svg) }
     } finally { server.closeAllConnections(); server.close() }
   }
 
-  test('40초 걸리는 그림이 있어도 내보냄', () => slowPicture('', async change => {
+  // Slidev가 읽지 않는 표기는 기본 제한 120초를 줄이지 않음
+  test('40초 걸리는 그림이 있어도 내보냄', () => slowPicture('\nexport.timeout: 5000', async change => {
     for (const ms of await exportBoth('느린 그림', change)) assert.ok(ms > 40000, `그림을 기다리지 않음: ${ms}ms`)
   }))
 

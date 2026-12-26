@@ -96,7 +96,9 @@ test('노트의 테마', () => {
 
 test('노트에 적은 내보내기 시간 제한', () => {
   assert.ok(hasTimeout(run('---\ntitle: x\nexport:\n  timeout: 60000\n---\n# 글', true).text))
-  assert.ok(hasTimeout('---\nexport: { timeout: 60000 }\n---\n'))
+  const has = (front: string) => [front, front.replace(/\n/g, '\r\n')].map(f => hasTimeout(`---\n${f}\n---\n`))
+  for (const front of ['export:\n  format: pdf\n  timeout: 60000', 'export: # 설명\n\n# 설명\n    timeout: 6e4 # 1분', 'export: { timeout: 60000 }', 'export: {\n  a: { b: 1 },\n  timeout: 60000, # 1분\n}', 'export: {"timeout":60000}', '"export":\n  "timeout": 0']) assert.deepEqual(has(front), [true, true], front)
+  for (const front of ['title: x', 'export.timeout: 5000', 'timeout: 5000', 'monaco:\n  timeout: 5000', 'export:\n  format: pdf\nmonaco: { timeout: 5000 }', 'export:\n  a:\n    timeout: 5000', 'export: { a: { timeout: 5000 } }', 'export:\n  # timeout: 5000\n  format: pdf', 'export: { load-timeout: 5000 }', 'export:\n  timeout:', 'export:\n  timeout: \'5000\'', 'info: |\n  export:\n    timeout: 5000']) assert.deepEqual(has(front), [false, false], front)
   assert.ok(!hasTimeout('---\ntitle: x\n---\ntimeout: 1'))
   assert.ok(!hasTimeout('# timeout: 1'))
 })

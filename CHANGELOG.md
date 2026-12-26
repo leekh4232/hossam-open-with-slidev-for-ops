@@ -2,6 +2,16 @@
 
 버전별로 바뀐 것을 적음. 0.2.1까지는 [릴리스 목록](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/releases)에 있음
 
+## 0.5.4
+
+### English
+
+- Fixed: the export limit fell back to 30 seconds when the first properties had a `timeout` that Slidev does not read, such as `export.timeout: 5000` on one line or the `timeout` of another property. Only a number set as `timeout` directly under `export:` now replaces the 120-second limit.
+
+### 한국어
+
+- 첫 속성에 `export.timeout: 5000`처럼 Slidev가 읽지 않는 표기나 다른 속성의 `timeout`이 있으면 내보내기 제한이 30초로 돌아가던 문제를 고쳤습니다. 이제 `export:` 바로 아래에 숫자로 적은 `timeout`만 120초 대신 씁니다.
+
 ## 0.5.3
 
 ### English

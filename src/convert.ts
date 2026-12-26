@@ -239,8 +239,17 @@ export function convert(source: string, o: Options): Converted {
 }
 
 const frontmatter = (source: string) => /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/.exec(source)?.[1] ?? ''
-/** 첫 속성에 내보내기 시간 제한(export.timeout)을 적었는가 */
-export const hasTimeout = (source: string) => /\btimeout\s*:/.test(frontmatter(source))
+/** 첫 속성에 Slidev가 읽는 내보내기 시간 제한을 숫자로 적었는가. export: 바로 아래의 timeout만 봄 (들여쓴 꼴과 { } 꼴) */
+export function hasTimeout(source: string): boolean {
+  const entry = frontmatter(source).split(/^(?=[^\s#])/m).find(e => /^(['"]?)export\1\s*:\s/.test(e))
+  if (!entry) return false
+  const value = entry.slice(entry.indexOf(':') + 1).replace(/(^|\s)#.*$/gm, '')
+  const flow = /^\s*\{/.test(value)
+  const indent = /^\s*\n( +)/.exec(value)?.[1]
+  if (!flow && !indent) return false
+  const own = flow ? value.replace('{', '').replace(/\{[^{}]*\}/g, '') : value   // 안쪽 { }는 다른 속성의 값
+  return new RegExp(`${flow ? '(?:^|,)\\s*' : `^${indent}`}(?:timeout\\s*:\\s|(['"])timeout\\1\\s*:)\\s*\\+?\\d[\\d.e]*\\s*(?:[,}]|$)`, 'm').test(own)
+}
 /** 첫 속성의 theme 값. 없으면 빈 글자 */
 export function frontmatterTheme(source: string): string {
   const t = /^theme\s*:\s*(.+?)\s*$/m.exec(frontmatter(source))
