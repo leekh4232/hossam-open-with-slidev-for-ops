@@ -69,7 +69,7 @@ To build it yourself, run `npm ci` and `npm run build` as shown in [Development]
 
 ## Usage
 
-1. Open a note and click the slides icon in the left ribbon. You can also right-click the note and choose **Hossam Open with Slidev**, or use the command palette.
+1. Open a note and click the slides icon in the left ribbon. You can also right-click the note and choose **Hossam Open with Slidev**, or use the command palette. The ribbon may be turned off in a new vault. If you do not see it on the left, turn on **Show ribbon** under **Interface** in the Obsidian settings.
 2. Separate slides with a line of `---`, with a blank line before and after it.
 3. Save the note to update the slides. To present in full screen, use **Open in browser**.
 
