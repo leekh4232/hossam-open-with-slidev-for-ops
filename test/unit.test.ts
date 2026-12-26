@@ -1,10 +1,11 @@
+import './home'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
-import { convert, frontmatterTheme, hasTimeout } from '../src/convert'
-import { installCommand, isDeck, nodePlaces, themeCommand, themeEntry, versionAtLeast } from '../src/env'
+import { convert, frontmatterTheme } from '../src/convert'
+import { clearBroken, findTheme, installCommand, isDeck, nodePlaces, themeCommand, themeEntry, THEMES_DIR, versionAtLeast } from '../src/env'
 import { helperFolder } from '../src/helpers'
 import { causeOf, cleanUp } from '../src/slidev'
 
@@ -92,15 +93,27 @@ test('Slidev 설정을 첫 속성에 넣음', () => {
 test('노트의 테마', () => {
   assert.equal(frontmatterTheme('---\ntitle: x\ntheme: "seriph" # 설명\n---\n'), 'seriph')
   assert.equal(frontmatterTheme('# theme: a'), '')
+  for (const front of ['theme:\ntitle: x', 'theme: # 설명\ntitle: x', 'theme: ""', 'theme: ~', 'theme: null', 'themeConfig:\n  theme: x']) assert.equal(frontmatterTheme(`---\n${front}\n---\n`), '', front)
+  assert.equal(frontmatterTheme('---  \r\n"theme": "./a #1"\r\n---\r\n'), './a #1')
 })
 
-test('노트에 적은 내보내기 시간 제한', () => {
-  assert.ok(hasTimeout(run('---\ntitle: x\nexport:\n  timeout: 60000\n---\n# 글', true).text))
-  const has = (front: string) => [front, front.replace(/\n/g, '\r\n')].map(f => hasTimeout(`---\n${f}\n---\n`))
-  for (const front of ['export:\n  format: pdf\n  timeout: 60000', 'export: # 설명\n\n# 설명\n    timeout: 6e4 # 1분', 'export: { timeout: 60000 }', 'export: {\n  a: { b: 1 },\n  timeout: 60000, # 1분\n}', 'export: {"timeout":60000}', '"export":\n  "timeout": 0']) assert.deepEqual(has(front), [true, true], front)
-  for (const front of ['title: x', 'export.timeout: 5000', 'timeout: 5000', 'monaco:\n  timeout: 5000', 'export:\n  format: pdf\nmonaco: { timeout: 5000 }', 'export:\n  a:\n    timeout: 5000', 'export: { a: { timeout: 5000 } }', 'export:\n  # timeout: 5000\n  format: pdf', 'export: { load-timeout: 5000 }', 'export:\n  timeout:', 'export:\n  timeout: \'5000\'', 'info: |\n  export:\n    timeout: 5000']) assert.deepEqual(has(front), [false, false], front)
-  assert.ok(!hasTimeout('---\ntitle: x\n---\ntimeout: 1'))
-  assert.ok(!hasTimeout('# timeout: 1'))
+test('폴더로 적은 테마와 받다가 끊긴 테마', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), '테마 시험-'))
+  fs.mkdirSync(path.join(base, 'themes/x'), { recursive: true })
+  for (const name of ['./themes/x', 'themes/x', '@/themes/x']) assert.equal(findTheme(name, base, ''), path.join(base, 'themes/x'), name)
+  assert.equal(findTheme('themes/y', base, ''), '')
+  assert.ok(THEMES_DIR.includes('ows-home-'), THEMES_DIR)
+  const theme = themeEntry('bricks')!, dir = path.join(THEMES_DIR, 'node_modules', theme.pkg)
+  fs.mkdirSync(dir, { recursive: true })
+  fs.writeFileSync(path.join(dir, 'package.json'), '{}')
+  assert.equal(findTheme('bricks', '', ''), '')
+  fs.writeFileSync(path.join(THEMES_DIR, 'package.json'), JSON.stringify({ dependencies: { [theme.pkg]: '1' } }))
+  clearBroken(theme)
+  assert.equal(findTheme('bricks', '', ''), dir)
+  fs.writeFileSync(path.join(THEMES_DIR, 'package.json'), '{}')
+  clearBroken(theme)
+  assert.ok(!fs.existsSync(dir))
+  fs.rmSync(base, { recursive: true })
 })
 
 const places = (platform: string, env: Record<string, string>, dirs: Record<string, string[]>, setting = '', shell = '') =>

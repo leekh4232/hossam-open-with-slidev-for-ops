@@ -1,23 +1,22 @@
 // 내보내기 (시안 S10~S15): 형식과 이름을 고르는 창, 진행 창, 끝난 뒤 알림, 실패 창
 import * as fs from 'node:fs'
-import * as path from 'node:path'
-import { Modal, normalizePath, Notice, Setting, setIcon, type App, type TFile } from 'obsidian'
+import { Modal, Notice, Setting, setIcon, type App, type TFile } from 'obsidian'
 import { shell } from 'electron'
 import { build, chooseTheme, fullPath, workFolder } from './deck'
 import { chromiumCommand, DATA, findPlaywright, installCommand, themeEntry, type Found } from './env'
 import { button, commandBox, copy, heading, row, setupGuide, themeGuide } from './guide'
 import { t } from './i18n'
+import { isTaken, placeProblem, save, type Place } from './save'
 import { Cancelled, Exporter, SlidevError, type Format } from './slidev'
 import type OpenWithSlidev from './main'
 
 const NAMES: Record<Format, string> = { html: 'HTML', pdf: 'PDF', md: 'Markdown' }
-interface Choice { format: Format; folder: string; /** html, pdf의 파일 이름. md면 폴더 이름 */ name: string; mdName: string; password: string }
+interface Choice extends Place { password: string }
 /** 다시 해 볼 수 있게 이유를 나눔 */
 type Problem = { kind: 'setup'; found: Found & { ok: false } } | { kind: 'theme'; name: string } | { kind: 'browser' } | { kind: 'playwright' }
 class Blocked extends Error { constructor(readonly problem: Problem) { super(problem.kind) } }
 
-const join = (folder: string, name: string) => normalizePath(`${folder}/${name}`)
-const withExt = (name: string, ext: string) => (name.toLowerCase().endsWith(`.${ext}`) ? name : `${name}.${ext}`)
+const withExt = (name: string, ext: string) => (!name || name.toLowerCase().endsWith(`.${ext}`) ? name : `${name}.${ext}`)
 
 export class ExportModal extends Modal {
   private folder: string
@@ -47,15 +46,18 @@ export class ExportModal extends Modal {
       b.addEventListener('click', () => { this.format = f; this.render() })
     }
     const name = new Setting(el)
-    const showExists = () => {
-      const there = this.app.vault.getAbstractFileByPath(join(this.folder, format === 'md' ? this.names.md : withExt(this.names[format], format)))
+    let shown = 0
+    const showExists = async () => {
+      const turn = ++shown
+      const there = await isTaken(this.app, this.choice())
+      if (turn !== shown) return   // 그사이 이름을 더 고침
       name.setDesc(there ? t.exists : format === 'md' ? t.mdFolderText : '')
       name.descEl.toggleClass('mod-warning', Boolean(there))
     }
-    const folder = new Setting(el).setName(t.folder).setDesc(t.folderText).addText(c => c.setValue(this.folder).onChange(v => { this.folder = v.trim(); showExists() }))
+    const folder = new Setting(el).setName(t.folder).setDesc(t.folderText).addText(c => c.setValue(this.folder).onChange(v => { this.folder = v.trim(); void showExists() }))
     el.insertBefore(folder.settingEl, name.settingEl)
-    name.setName(format === 'md' ? t.mdFolder : t.fileName).addText(c => c.setValue(this.names[format]).onChange(v => { this.names[format] = v.trim(); showExists() }))
-    showExists()
+    name.setName(format === 'md' ? t.mdFolder : t.fileName).addText(c => c.setValue(this.names[format]).onChange(v => { this.names[format] = v.trim(); void showExists() }))
+    void showExists()
     if (format === 'md') new Setting(el).setName(t.mdName).setDesc(t.mdNameText).addText(c => c.setValue(this.mdName).onChange(v => { this.mdName = v.trim() }))
     if (format === 'pdf') {
       new Setting(el).setName(t.usePassword).setDesc(t.usePasswordText).addToggle(c => c.setValue(this.locked).onChange(v => { this.locked = v; this.render() }))
@@ -75,20 +77,24 @@ export class ExportModal extends Modal {
     const foot = el.createDiv({ cls: 'ows-foot' })
     const note = foot.createSpan({ text: format === 'html' ? t.htmlFoot : format === 'md' ? t.mdFoot : '', attr: { role: 'status' } })
     button(foot, t.cancel, () => this.close())
-    button(foot, t.doExport, () => {
-      const problem = this.check()
+    const start = button(foot, t.doExport, () => void (async () => {
+      start.disabled = true   // 자리를 확인하는 동안 두 번 눌러도 한 번만 내보냄
+      const choice = this.choice()
+      const problem = await placeProblem(this.app, this.file, choice) || this.passwordProblem()
+      start.disabled = false
       if (problem) { note.setText(problem); note.addClass('mod-error'); return }
       this.close()
-      startExport(this.plugin, this.file, {
-        format, folder: this.folder, name: format === 'md' ? this.names.md : withExt(this.names[format], format), mdName: withExt(this.mdName, 'md'),
-        password: format === 'pdf' && this.locked ? this.passwords[0]! : '',
-      })
-    }, { cta: true })
+      startExport(this.plugin, this.file, choice)
+    })(), { cta: true })
   }
-  private check(): string {
-    const names = this.format === 'md' ? [this.names.md, this.mdName] : [this.names[this.format]]
-    if (names.some(n => !n)) return t.nameEmpty
-    if (names.some(n => /[\\/:*?"<>|]/.test(n))) return t.badName
+  private choice(): Choice {
+    const { format } = this
+    return {
+      format, folder: this.folder, name: format === 'md' ? this.names.md : withExt(this.names[format], format), mdName: withExt(this.mdName, 'md'),
+      password: format === 'pdf' && this.locked ? this.passwords[0]! : '',
+    }
+  }
+  private passwordProblem(): string {
     if (this.format === 'pdf' && this.locked) {
       if (!this.passwords[0]) return t.passwordEmpty
       if (this.passwords[0] !== this.passwords[1]) return t.passwordDiffers
@@ -157,7 +163,7 @@ function startExport(plugin: OpenWithSlidev, file: TFile, c: Choice): void {
     exporter = plugin.track(new Exporter({ setup: found.setup, data: DATA, dir, theme: theme.dir }))
     const made = await exporter.run(c.format, browser, c.password, () => progress.to(2))
     progress.to(steps.length - 1)
-    return save(app, made, c)
+    return save(app, file, made, c, () => cancelled)
   }
   const job = plugin.exporting.get(file.path) ?? Promise.resolve()
   // 같은 노트를 겹쳐 내보내면 작업 폴더가 같으므로 차례로 함
@@ -175,25 +181,6 @@ function startExport(plugin: OpenWithSlidev, file: TFile, c: Choice): void {
   plugin.exporting.set(file.path, next)
 }
 
-/** 다 만든 파일을 보관함에 넣음. 열어 볼 파일의 보관함 경로를 돌려줌 */
-async function save(app: App, made: string, c: Choice): Promise<string> {
-  const { vault } = app
-  const folder = async (p: string) => { if (p && p !== '/' && !vault.getFolderByPath(p)) await vault.createFolder(p) }
-  const put = async (p: string, from: string) => {
-    const b = await fs.promises.readFile(from)
-    const data = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)
-    const old = vault.getFileByPath(p)
-    if (old) await vault.modifyBinary(old, data)
-    else await vault.createBinary(p, data)
-  }
-  await folder(normalizePath(c.folder))
-  const target = join(c.folder, c.name)
-  if (c.format !== 'md') { await put(target, made); return target }
-  await folder(target)
-  for (const n of await fs.promises.readdir(made)) await put(join(target, n === 'slides.md' ? c.mdName : n), path.join(made, n))
-  return join(target, c.mdName)
-}
-
 function doneNotice(app: App, name: string, saved: string, locked: boolean): void {
   const full = fullPath(app, saved)
   const size = fs.statSync(full).size
@@ -206,7 +193,11 @@ function doneNotice(app: App, name: string, saved: string, locked: boolean): voi
     body.createDiv({ text: saved })
     if (!saved.endsWith('.md')) body.createDiv({ text: (locked ? t.locked : '') + text })
     const b = f.createDiv({ cls: 'ows-buttons' })
-    button(b, t.openFile, () => void (saved.endsWith('.md') ? app.workspace.openLinkText(saved, '', 'tab') : shell.openPath(full)))
+    button(b, t.openFile, () => {
+      // 이름에 #이 있으면 링크로는 열 수 없어 파일로 엶
+      const md = saved.endsWith('.md') ? app.vault.getFileByPath(saved) : null
+      void (md ? app.workspace.getLeaf('tab').openFile(md) : shell.openPath(full))
+    })
     button(b, t.showInFolder, () => shell.showItemInFolder(full))
   }), 15000)
   notice.messageEl.addClass('ows-notice')

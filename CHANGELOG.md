@@ -2,6 +2,34 @@
 
 버전별로 바뀐 것을 적음. 0.2.1까지는 [릴리스 목록](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/releases)에 있음
 
+## [미배포]
+
+### English
+
+- Fixed: slides stayed blank when Slidev was installed with administrator rights (`sudo npm install -g`).
+- Fixed: a Markdown export with the same name as the note replaced the note. The export window now stops it.
+- Fixed: an export failed when a file whose name differs only in upper and lower case, or one Obsidian had not listed yet, was already there. The warning about replacing a file now covers these too.
+- Fixed: **Stop** was ignored when pressed in the last step. The note and the earlier result now stay as they were.
+- Fixed: **Open** did not open a Markdown result with `#` in its name.
+- The export window now checks **Save to**: folders outside the vault and names Windows does not accept are refused, and a file or folder in the way is named.
+- `theme` is now read the way Slidev reads it: an empty `theme:` counts as not set, and the paths `themes/x` and `@/themes/x` work. An export limit written under `config:` is used too.
+- Fixed: a theme whose download was interrupted was shown as installed. Copying the command again removes the leftover folder.
+- Fixed: slides stayed blank and exports hung when a theme path had `%` in it.
+- Feedback text is limited to the 60,000 characters GitHub accepts.
+
+### 한국어
+
+- 관리자 권한(`sudo npm install -g`)으로 설치한 Slidev에서 슬라이드가 빈 화면으로 나오던 문제를 고쳤습니다.
+- Markdown 결과의 이름을 원본 노트와 같게 적으면 노트를 덮어쓰던 문제를 고쳤습니다. 이제 내보내기 창에서 막습니다.
+- 대소문자만 다른 파일이나 옵시디언 목록에 아직 없는 파일이 그 자리에 있으면 내보내기가 실패하던 문제를 고쳤습니다. 덮어쓴다는 안내도 이런 파일까지 보고 띄웁니다.
+- 마지막 단계에서 누른 **중단**이 무시되던 문제를 고쳤습니다. 중단하면 노트와 이전 결과가 그대로 있습니다.
+- 이름에 `#`이 든 Markdown 결과가 **열기**로 열리지 않던 문제를 고쳤습니다.
+- 내보내기 창이 **저장 위치**를 확인합니다. 보관함 밖의 폴더와 윈도우가 받지 않는 이름을 막고, 자리를 막고 있는 파일이나 폴더가 있으면 이름을 알려 줍니다.
+- `theme`를 Slidev와 같게 읽습니다. 값이 빈 `theme:`은 없는 것으로 보고, 경로 `themes/x`와 `@/themes/x`도 씁니다. `config:` 아래에 적은 내보내기 시간 제한도 따릅니다.
+- 받다가 끊긴 테마가 받은 것으로 보이던 문제를 고쳤습니다. 명령을 다시 복사하면 남은 폴더를 지웁니다.
+- 테마 경로에 `%`가 있으면 슬라이드가 비고 내보내기가 멈추던 문제를 고쳤습니다.
+- 「불편한 점 보내기」의 내용은 GitHub가 받는 60,000자까지만 적힙니다.
+
 ## 0.5.4
 
 ### English

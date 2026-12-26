@@ -188,9 +188,11 @@ h1 { background: url(/art/css.svg) }
     for (const ms of await exportBoth('늦은 화면', dir => fs.writeFileSync(path.join(dir, 'style.css'), css))) assert.ok(ms > 34000, `슬라이드를 기다리지 않음: ${ms}ms`)
   })
 
-  test('노트에 적은 시간 제한을 먼저 씀', () => slowPicture('\nexport:\n  timeout: 5000', async change => {
-    await assert.rejects(exportBoth('짧은 제한', change), (e: unknown) => e instanceof SlidevError && e.log.includes('Timeout 5000ms exceeded'))
-  }))
+  test('노트에 적은 시간 제한을 먼저 씀', async () => {
+    for (const front of ['\nexport:\n  timeout: 5000', '\nconfig:\n  export:\n    timeout: 5000']) await slowPicture(front, async change => {
+      await assert.rejects(exportBoth('짧은 제한', change), (e: unknown) => e instanceof SlidevError && e.log.includes('Timeout 5000ms exceeded'), front)
+    })
+  })
 
   test('보던 쪽을 옵시디언에 알림', async () => {
     assert.ok(browser, '브라우저가 없음')

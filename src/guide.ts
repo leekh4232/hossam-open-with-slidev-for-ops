@@ -1,7 +1,7 @@
 // 미리보기와 창이 함께 쓰는 조각: 버튼, 명령 상자, 준비 안내(S3, S5), 테마 안내
 import { Notice, setIcon } from 'obsidian'
 import { shell } from 'electron'
-import { installCommand, themeCommand, type Found, type Theme } from './env'
+import { clearBroken, installCommand, themeCommand, type Found, type Theme } from './env'
 import { t } from './i18n'
 import type OpenWithSlidev from './main'
 
@@ -34,7 +34,7 @@ export async function copy(text: string): Promise<void> {
 }
 /** 터미널에서 실행할 명령. 플러그인이 대신 실행하지 않음 */
 export const commandBox = (parent: HTMLElement, command: string) => parent.createDiv({ cls: 'ows-log', text: command })
-const copyButton = (parent: HTMLElement, command: string) => button(parent, t.copyCommand, () => void copy(command), { cta: true, icon: 'copy' })
+const copyButton = (parent: HTMLElement, command: string, before = () => {}) => button(parent, t.copyCommand, () => { before(); void copy(command) }, { cta: true, icon: 'copy' })
 
 export function setupGuide(el: HTMLElement, plugin: OpenWithSlidev, found: Found & { ok: false }, again: () => void): void {
   const retry = () => { plugin.forgetSetup(); again() }
@@ -70,7 +70,7 @@ export function themeGuide(el: HTMLElement, plugin: OpenWithSlidev, theme: Theme
   el.createEl('p', { text: t.themeCommandText(theme.name) })
   commandBox(el, themeCommand(theme))
   const b = el.createDiv({ cls: 'ows-buttons' })
-  copyButton(b, themeCommand(theme))
+  copyButton(b, themeCommand(theme), () => clearBroken(theme))
   button(b, t.findAgain, again, { icon: 'refresh-cw' })
   return b
 }

@@ -115,7 +115,7 @@ Click the export icon above the preview, or right-click the note and choose **Ex
 | Markdown | A `note-slides` folder with one image per slide and an md file that links them |
 
 - Markdown stores the slides as **images**, not as text.
-- Files are saved in the folder of the note. If a file with the same name exists, the window tells you first, and exporting replaces it.
+- Files are saved in the folder of the note. If a file with the same name exists, the window tells you first, and exporting replaces it. The note itself cannot be replaced. If you stop an export or it fails, the earlier file stays as it was.
 - PDF passwords are not stored. If you forget one, the file cannot be opened.
 
 ### Themes
@@ -186,9 +186,9 @@ The `components` and `styles` folders next to a note and `<<< @/file` imports ar
 | `.open-with-slidev/claims` in your home folder | Which ports are in use |
 | `.open-with-slidev/themes` in your home folder | Themes you installed with the command |
 | `.open-with-slidev/feedback` in your home folder | The feedback you are writing. Deleted when it is sent |
-| `node_modules/.vite` in the folder where Slidev is installed | Cache made by Slidev |
+| `node_modules/.vite` in the folder where Slidev is installed | Cache made by Slidev. If Slidev was installed with administrator rights and this folder is read-only, `.open-with-slidev/vite` in your home folder is used |
 
-The VS Code extension Hossam Open with Slidev for VSCode uses the same `.open-with-slidev` folder. It stays after you remove the plugin, so delete it yourself when you no longer use either one.
+The `.open-with-slidev` folder stays after you remove the plugin, so delete it yourself when you no longer need it. The VS Code extension Hossam Open with Slidev for VSCode also uses `vite` in it when the Slidev folder is read-only, and creates it again if you delete it.
 
 ### Programs it runs
 

@@ -5,7 +5,7 @@ import * as path from 'node:path'
 import { execFile } from 'node:child_process'
 import catalog from './helpers/themes.json'
 
-/** 원본 Hossam Open with Slidev for VSCode와 같은 폴더. 받은 테마를 함께 씀 */
+/** 받은 테마와 작업용 사본을 두는 폴더 */
 export const DATA = path.join(os.homedir(), '.open-with-slidev')
 export const THEMES_DIR = path.join(DATA, 'themes')
 /** Slidev를 아직 찾지 못했을 때 보여 줄 값. 53.3.1이 요구하는 버전임 */
@@ -107,13 +107,22 @@ const packagesOf = (name: string) => (name.startsWith('@') || name.startsWith('s
 export const themeEntry = (name: string) => THEMES.find(t => t.id === name || packagesOf(name).includes(t.pkg))
 /** 설치된 테마 폴더. 없으면 빈 글자. name이 경로면 base(노트 폴더) 기준으로 봄 */
 export function findTheme(name: string, base: string, slidev: string): string {
-  if (/^(\.{1,2}[\\/]|[\\/]|[A-Za-z]:[\\/])/.test(name)) {
-    const dir = path.resolve(base, name)
+  if (/^(\.|@[\\/])/.test(name) || (name[0] !== '@' && /[\\/]/.test(name))) {   // Slidev처럼 themes/내테마와 @/themes/내테마도 폴더로 봄
+    const dir = path.resolve(base, name.replace(/^@[\\/]/, ''))
     return fs.existsSync(dir) ? dir : ''
   }
-  const roots = [path.join(THEMES_DIR, 'node_modules'), ...(slidev ? [path.resolve(slidev, '..', '..'), path.join(slidev, 'node_modules')] : [])]
+  const roots = slidev ? [path.resolve(slidev, '..', '..'), path.join(slidev, 'node_modules')] : []
   const names = themeEntry(name) ? [themeEntry(name)!.pkg] : packagesOf(name)
-  return roots.flatMap(r => names.map(n => path.join(r, n))).find(d => isFile(path.join(d, 'package.json'))) ?? ''
+  return [...names.filter(downloaded).map(themeFolder), ...roots.flatMap(r => names.map(n => path.join(r, n)))].find(d => isFile(path.join(d, 'package.json'))) ?? ''
+}
+const themeFolder = (pkg: string) => path.join(THEMES_DIR, 'node_modules', pkg)
+/** npm은 파일을 다 푼 뒤에 package.json에 적음. 테마 폴더는 받는 중에도, 받다가 끊긴 뒤에도 있음 */
+function downloaded(pkg: string): boolean {
+  try { return pkg in (JSON.parse(fs.readFileSync(path.join(THEMES_DIR, 'package.json'), 'utf8')) as { dependencies: object }).dependencies } catch { return false }
+}
+/** 받다가 끊긴 폴더를 지움. 남아 있으면 npm이 이미 받은 것으로 보고 다시 받지 않음 */
+export function clearBroken(theme: Theme): void {
+  if (!downloaded(theme.pkg)) fs.rmSync(themeFolder(theme.pkg), { recursive: true, force: true })
 }
 
 // ---------- 브라우저 ----------

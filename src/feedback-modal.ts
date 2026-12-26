@@ -68,7 +68,7 @@ export class FeedbackModal extends Modal {
     this.uncertain = draft.uncertain
     el.createEl('p', { text: t.feedbackNotice })
     this.subject = el.createEl('label', { cls: 'ows-field', text: t.feedbackTitle }).createEl('input', { type: 'text', value: draft.title, placeholder: t.feedbackTitleHint, attr: { maxlength: TITLE_MAX } })
-    this.message = el.createEl('label', { cls: 'ows-field', text: t.feedbackBody }).createEl('textarea', { placeholder: t.feedbackBodyHint, attr: { rows: 8 } })
+    this.message = el.createEl('label', { cls: 'ows-field', text: t.feedbackBody }).createEl('textarea', { placeholder: t.feedbackBodyHint, attr: { rows: 8, maxlength: 60000 } })
     this.message.value = draft.body
     for (const input of [this.subject, this.message]) input.addEventListener('input', () => { this.save(); this.sync() })
     el.createEl('p', { cls: 'ows-muted', text: t.feedbackAbout(this.about) })

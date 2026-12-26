@@ -115,7 +115,7 @@ title: 텃밭 발표
 | Markdown | `노트-slides` 폴더. 쪽마다 그림 한 장과, 그 그림을 잇는 md 파일 |
 
 - Markdown은 슬라이드를 글이 아니라 **그림**으로 담습니다.
-- 파일은 노트가 있는 폴더에 만듭니다. 같은 이름의 파일이 있으면 창에서 먼저 알리고, 그대로 내보내면 덮어씁니다.
+- 파일은 노트가 있는 폴더에 만듭니다. 같은 이름의 파일이 있으면 창에서 먼저 알리고, 그대로 내보내면 덮어씁니다. 원본 노트는 덮어쓰지 못하게 막습니다. 중단하거나 실패하면 이전 파일이 그대로 있습니다.
 - PDF 비밀번호는 저장하지 않습니다. 잊으면 파일을 열 수 없습니다.
 
 ### 테마
@@ -186,9 +186,9 @@ title: 텃밭 발표
 | 홈의 `.open-with-slidev/claims` | 쓰고 있는 포트 기록 |
 | 홈의 `.open-with-slidev/themes` | 사용자가 명령으로 받은 테마 |
 | 홈의 `.open-with-slidev/feedback` | 「불편한 점 보내기」에 쓰던 글. 보내면 지움 |
-| Slidev를 설치한 폴더의 `node_modules/.vite` | Slidev가 만드는 캐시 |
+| Slidev를 설치한 폴더의 `node_modules/.vite` | Slidev가 만드는 캐시. 관리자 권한으로 설치해 이 폴더에 쓸 수 없으면 홈의 `.open-with-slidev/vite`를 씀 |
 
-`.open-with-slidev`는 Hossam Open with Slidev for VSCode와 함께 쓰는 폴더입니다. 플러그인을 지워도 남으므로, 둘 다 쓰지 않을 때 직접 지우세요.
+`.open-with-slidev`는 플러그인을 지워도 남으므로, 더 쓰지 않을 때 직접 지우세요. VS Code 확장 Hossam Open with Slidev for VSCode도 Slidev를 설치한 폴더에 쓸 수 없으면 이 폴더의 `vite`를 함께 쓰지만, 지워도 다시 만들어집니다.
 
 ### 실행하는 프로그램
 
