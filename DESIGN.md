@@ -69,6 +69,7 @@ VS Code API를 부르는 코드는 `extension.js`에만 있음(확인). `cli.js`
 
 - 원본 커밋은 `44cc75d424c0ad21086644ddd8f1248c7b32abdc`임. 고지는 `THIRD-PARTY-NOTICES.txt`에 모으고 `main.js` 앞에도 넣음
 - 그대로 쓴 파일은 `src/helpers`에 확장자만 `.cjs`로 바꿔 둠. `build-html.cjs`는 불러오는 파일 이름 한 줄을 고치고, hossam-open-with-slidev-for-ai의 public 그림 처리(`b9fa4df`)를 옮겨 넣음
+- `export-timeout.cjs`는 hossam-open-with-slidev-for-ai의 `export-timeout.js`(`652ad7d`)를 그대로 옮긴 것임. `slidev export`의 `--timeout`은 쪽을 여는 데에만 들어, 그 뒤의 기다림에도 같은 값을 쓰게 함. 내보낼 때만 먼저 읽힘
 - `process.execPath`를 Node로 쓰는 곳은 `preview.js` 한 곳, `export.js` 세 곳임(확인)
 
 ## 실행 구조

@@ -2,6 +2,16 @@
 
 버전별로 바뀐 것을 적음. 0.2.1까지는 [릴리스 목록](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/releases)에 있음
 
+## 0.5.3
+
+### English
+
+- Fixed: exporting a slow deck to PDF or Markdown failed after 30 seconds. The limit is now 120 seconds, for opening the slides and for every wait after that. If the note sets `export.timeout` in its first properties, that value is used instead.
+
+### 한국어
+
+- 느린 덱을 PDF나 Markdown으로 내보낼 때 30초 제한으로 실패하던 문제를 고쳤습니다. 이제 슬라이드를 열 때와 그 뒤에 기다릴 때 모두 120초까지 기다립니다. 노트의 첫 속성에 `export.timeout`을 적었으면 그 값을 씁니다.
+
 ## 0.5.2
 
 ### English

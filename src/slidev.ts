@@ -5,6 +5,7 @@ import * as http from 'node:http'
 import * as net from 'node:net'
 import * as path from 'node:path'
 import { execFile, spawn, type ChildProcess } from 'node:child_process'
+import { hasTimeout } from './convert'
 import { helperFolder } from './helpers'
 import { findPlaywright, type Browser, type Setup } from './env'
 
@@ -157,6 +158,8 @@ export class Server {
 // ---------- 내보내기 ----------
 export type Format = 'html' | 'pdf' | 'md'
 export class Cancelled extends Error {}
+/** Slidev의 기본값은 30초. 느린 컴퓨터나 늦게 오는 그림은 그보다 오래 걸림 */
+const EXPORT_TIMEOUT = 120000
 
 export class Exporter {
   private child: ChildProcess | null = null
@@ -184,8 +187,10 @@ export class Exporter {
     try {
       const made = format === 'pdf' ? path.join(outDir, password ? 'plain.pdf' : 'slides.pdf') : path.join(outDir, 'md', 'slides.md')
       if (format === 'md') fs.mkdirSync(path.dirname(made))
-      await this.step([...slidevArgs(job), 'export', 'slides.md', '--format', format, '--output', made, '--theme', slidevPath(job.theme),
-        ...(browser?.path ? ['--executable-path', browser.path] : [])], { OWS_PORT: `export-${slot}` })
+      // 명령의 값이 노트의 export.timeout을 덮으므로, 노트에 적었으면 넘기지 않음
+      const ownTimeout = hasTimeout(fs.readFileSync(path.join(job.dir, 'slides.md'), 'utf8'))
+      await this.step(['-r', path.join(helpers, 'export-timeout.cjs'), ...slidevArgs(job), 'export', 'slides.md', '--format', format, '--output', made, '--theme', slidevPath(job.theme),
+        ...(ownTimeout ? [] : ['--timeout', String(EXPORT_TIMEOUT)]), ...(browser?.path ? ['--executable-path', browser.path] : [])], { OWS_PORT: `export-${slot}` })
       if (format === 'md') return path.dirname(made)
       if (!password) return made
       onEncrypt()

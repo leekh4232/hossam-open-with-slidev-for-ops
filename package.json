@@ -1,6 +1,6 @@
 {
   "name": "open-with-slidev-obsidian",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "private": true,
   "description": "Preview notes as Slidev slides and export them to HTML, PDF and Markdown.",
   "license": "MIT",

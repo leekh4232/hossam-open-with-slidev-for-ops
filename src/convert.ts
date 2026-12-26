@@ -238,9 +238,11 @@ export function convert(source: string, o: Options): Converted {
   return { text: out.join('\n'), issues, assets, notes }
 }
 
+const frontmatter = (source: string) => /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/.exec(source)?.[1] ?? ''
+/** 첫 속성에 내보내기 시간 제한(export.timeout)을 적었는가 */
+export const hasTimeout = (source: string) => /\btimeout\s*:/.test(frontmatter(source))
 /** 첫 속성의 theme 값. 없으면 빈 글자 */
 export function frontmatterTheme(source: string): string {
-  const m = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/.exec(source)
-  const t = m && /^theme\s*:\s*(.+?)\s*$/m.exec(m[1]!)
+  const t = /^theme\s*:\s*(.+?)\s*$/m.exec(frontmatter(source))
   return t ? t[1]!.replace(/\s+#.*$/, '').replace(/^['"]|['"]$/g, '') : ''
 }

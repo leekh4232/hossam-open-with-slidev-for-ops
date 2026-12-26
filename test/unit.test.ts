@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
-import { convert, frontmatterTheme } from '../src/convert'
+import { convert, frontmatterTheme, hasTimeout } from '../src/convert'
 import { installCommand, isDeck, nodePlaces, themeCommand, themeEntry, versionAtLeast } from '../src/env'
 import { helperFolder } from '../src/helpers'
 import { causeOf, cleanUp } from '../src/slidev'
@@ -92,6 +92,13 @@ test('Slidev 설정을 첫 속성에 넣음', () => {
 test('노트의 테마', () => {
   assert.equal(frontmatterTheme('---\ntitle: x\ntheme: "seriph" # 설명\n---\n'), 'seriph')
   assert.equal(frontmatterTheme('# theme: a'), '')
+})
+
+test('노트에 적은 내보내기 시간 제한', () => {
+  assert.ok(hasTimeout(run('---\ntitle: x\nexport:\n  timeout: 60000\n---\n# 글', true).text))
+  assert.ok(hasTimeout('---\nexport: { timeout: 60000 }\n---\n'))
+  assert.ok(!hasTimeout('---\ntitle: x\n---\ntimeout: 1'))
+  assert.ok(!hasTimeout('# timeout: 1'))
 })
 
 const places = (platform: string, env: Record<string, string>, dirs: Record<string, string[]>, setting = '', shell = '') =>

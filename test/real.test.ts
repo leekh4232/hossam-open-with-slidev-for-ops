@@ -157,6 +157,40 @@ h1 { background: url(/art/css.svg) }
     assert.equal((fs.readFileSync(path.join(dir, 'slides.md'), 'utf8').match(/!\[/g) ?? []).length, 2)
   })
 
+  // 덱을 다른 폴더에 복사해 PDF와 Markdown으로 함께 내보냄
+  const exportBoth = (name: string, change: (dir: string) => void) => Promise.all((['pdf', 'md'] as const).map(async format => {
+    const dir = path.join(root, `${name} ${format}`)
+    fs.cpSync(job.dir, dir, { recursive: true })
+    change(dir)
+    const started = Date.now()
+    const made = await new Exporter({ ...job, dir }).run(format, browser, '', () => {})
+    const files = format === 'md' ? fs.readdirSync(made).map(n => path.join(made, n)) : [made]
+    assert.ok(files.length === (format === 'md' ? 3 : 1) && files.every(f => fs.statSync(f).size > 0))
+    return Date.now() - started
+  }))
+  // 40초 뒤 응답하는 그림이 든 덱. front는 첫 속성에 더할 글
+  const slowPicture = async (front: string, use: (change: (dir: string) => void) => Promise<void>) => {
+    const server = http.createServer((_, res) => { setTimeout(() => { res.setHeader('content-type', 'image/png'); res.end(PNG) }, 40000) })
+    await new Promise<void>(r => server.listen(0, '127.0.0.1', r))
+    const url = `http://127.0.0.1:${(server.address() as { port: number }).port}/a.png`
+    try {
+      await use(dir => fs.writeFileSync(path.join(dir, 'slides.md'), DECK.replace('mcp: false', `mcp: false${front}`).replace('./assets/a.png', url)))
+    } finally { server.closeAllConnections(); server.close() }
+  }
+
+  test('40초 걸리는 그림이 있어도 내보냄', () => slowPicture('', async change => {
+    for (const ms of await exportBoth('느린 그림', change)) assert.ok(ms > 40000, `그림을 기다리지 않음: ${ms}ms`)
+  }))
+
+  test('슬라이드가 34초 늦게 보여도 내보냄', async () => {
+    const css = 'body { animation: late 34s step-end } @keyframes late { from { visibility: hidden } to { visibility: visible } }'
+    for (const ms of await exportBoth('늦은 화면', dir => fs.writeFileSync(path.join(dir, 'style.css'), css))) assert.ok(ms > 34000, `슬라이드를 기다리지 않음: ${ms}ms`)
+  })
+
+  test('노트에 적은 시간 제한을 먼저 씀', () => slowPicture('\nexport:\n  timeout: 5000', async change => {
+    await assert.rejects(exportBoth('짧은 제한', change), (e: unknown) => e instanceof SlidevError && e.log.includes('Timeout 5000ms exceeded'))
+  }))
+
   test('보던 쪽을 옵시디언에 알림', async () => {
     assert.ok(browser, '브라우저가 없음')
     const dir = path.join(root, '쪽 알림')

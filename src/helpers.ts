@@ -4,6 +4,7 @@ import * as path from 'node:path'
 import { createHash } from 'node:crypto'
 import buildHtml from './helpers/build-html.cjs'
 import encrypt from './helpers/encrypt.cjs'
+import exportTimeout from './helpers/export-timeout.cjs'
 import globFix from './helpers/glob-fix.cjs'
 import guard from './helpers/guard.cjs'
 import viteCache from './helpers/vite-cache.cjs'
@@ -13,6 +14,7 @@ import qpdfWasm from '@neslinesli93/qpdf-wasm/dist/qpdf.wasm'
 const FILES: Record<string, Buffer> = {
   'build-html.cjs': Buffer.from(buildHtml),
   'encrypt.cjs': Buffer.from(encrypt),
+  'export-timeout.cjs': Buffer.from(exportTimeout),
   'glob-fix.cjs': Buffer.from(globFix),
   'guard.cjs': Buffer.from(guard),
   'vite-cache.cjs': Buffer.from(viteCache),
