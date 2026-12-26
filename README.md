@@ -9,9 +9,9 @@ Hossam Open with Slidev for Ops shows an Obsidian note as [Slidev](https://sli.d
 
 옵시디언 노트를 [Slidev](https://sli.dev) 슬라이드로 바꿔 노트 옆에 띄우고, HTML · PDF · Markdown으로 내보내는 플러그인입니다. `![[그림]]`, `[[링크]]`, 콜아웃 같은 옵시디언 문법은 자동으로 바꿔 보여 주며, 원본 노트는 고치지 않습니다. macOS와 Windows의 옵시디언에서 씁니다. Node.js를 실행해야 해서 휴대폰과 태블릿에서는 쓸 수 없습니다. VS Code 확장 [Hossam Open with Slidev for VSCode](https://github.com/leekh4232/hossam-open-with-slidev-for-vscode)와는 다른, 옵시디언용 플러그인입니다.
 
-소개 페이지: https://leekh4232.github.io/hossam-open-with-slidev-for-ops/
+소개 페이지: https://hossam.kr/apps/hossam-open-with-slidev-for-ops/
 
-그림으로 따라 하는 사용법: https://leekh4232.github.io/hossam-open-with-slidev-for-ops/manual.html
+그림으로 따라 하는 사용법: https://hossam.kr/apps/hossam-open-with-slidev-for-ops/manual.html
 
 ![노트 옆에 띄운 슬라이드](docs/preview.png)
 
@@ -140,7 +140,7 @@ title: 텃밭 발표
 
 ### 도움말
 
-명령 팔레트의 **도움말**이나 설정 아래쪽 **도움말** 줄의 **사용법 보기**를 누르면 [그림으로 따라 하는 사용법](https://leekh4232.github.io/hossam-open-with-slidev-for-ops/manual.html)이 기본 브라우저에서 열립니다.
+명령 팔레트의 **도움말**이나 설정 아래쪽 **도움말** 줄의 **사용법 보기**를 누르면 [그림으로 따라 하는 사용법](https://hossam.kr/apps/hossam-open-with-slidev-for-ops/manual.html)이 기본 브라우저에서 열립니다.
 
 ### 불편한 점 보내기
 
