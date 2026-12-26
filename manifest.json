@@ -1,7 +1,7 @@
 {
   "id": "open-with-slidev",
   "name": "Hossam Open with Slidev for Ops",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "minAppVersion": "1.13.0",
   "description": "Preview a note as Slidev slides next to the editor and export it to HTML, PDF and Markdown.",
   "author": "이광호",

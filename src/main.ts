@@ -12,7 +12,7 @@ import { ThemesModal } from './themes'
 import { Tree } from './tree'
 import { SlidesView, VIEW } from './view'
 
-const MANUAL = 'https://leekh4232.github.io/hossam-open-with-slidev-for-ops/manual.html'
+const MANUAL = 'https://hossam.kr/apps/hossam-open-with-slidev-for-ops/manual.html'
 
 export default class OpenWithSlidev extends Plugin {
   settings: Settings = DEFAULTS

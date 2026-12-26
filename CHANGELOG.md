@@ -2,6 +2,16 @@
 
 버전별로 바뀐 것을 적음. 0.2.1까지는 [릴리스 목록](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/releases)에 있음
 
+## 0.5.2
+
+### English
+
+- **Help** now opens the guide at its new address, `https://hossam.kr/apps/hossam-open-with-slidev-for-ops/manual.html`.
+
+### 한국어
+
+- **도움말**이 새 주소 `https://hossam.kr/apps/hossam-open-with-slidev-for-ops/manual.html`의 사용법을 엽니다.
+
 ## 0.5.1
 
 ### English
