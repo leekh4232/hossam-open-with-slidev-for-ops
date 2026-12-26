@@ -2,6 +2,16 @@
 
 버전별로 바뀐 것을 적음. 0.2.1까지는 [릴리스 목록](https://github.com/leekh4232/hossam-open-with-slidev-for-ops/releases)에 있음
 
+## 0.5.1
+
+### English
+
+- Fixed: the "Starting the slides" tooltip could stay on the screen after the slides had opened.
+
+### 한국어
+
+- 슬라이드가 뜬 뒤에도 「슬라이드를 띄우고 있습니다」 말풍선이 화면에 남던 문제를 고쳤습니다.
+
 ## 0.5.0
 
 ### English
