@@ -7,6 +7,7 @@ import encrypt from './helpers/encrypt.cjs'
 import exportTimeout from './helpers/export-timeout.cjs'
 import globFix from './helpers/glob-fix.cjs'
 import guard from './helpers/guard.cjs'
+import hashFix from './helpers/hash-fix.cjs'
 import percentFix from './helpers/percent-fix.cjs'
 import viteCache from './helpers/vite-cache.cjs'
 import qpdfJs from '@neslinesli93/qpdf-wasm/dist/qpdf.js'
@@ -18,6 +19,7 @@ const FILES: Record<string, Buffer> = {
   'export-timeout.cjs': Buffer.from(exportTimeout),
   'glob-fix.cjs': Buffer.from(globFix),
   'guard.cjs': Buffer.from(guard),
+  'hash-fix.cjs': Buffer.from(hashFix),
   'percent-fix.cjs': Buffer.from(percentFix),
   'vite-cache.cjs': Buffer.from(viteCache),
   'qpdf/dist/qpdf.js': Buffer.from(qpdfJs),

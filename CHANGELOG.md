@@ -14,7 +14,7 @@
 - The export window now checks **Save to**: folders outside the vault and names Windows does not accept are refused, and a file or folder in the way is named.
 - `theme` is now read the way Slidev reads it: an empty `theme:` counts as not set, and the paths `themes/x` and `@/themes/x` work. An export limit written under `config:` is used too.
 - Fixed: a theme whose download was interrupted was shown as installed. Copying the command again removes the leftover folder.
-- Fixed: slides stayed blank and exports hung when a theme path had `%` in it.
+- Fixed: slides stayed blank and exports hung when a theme path had `%` or `#` in it.
 - Feedback text is limited to the 60,000 characters GitHub accepts.
 
 ### 한국어
@@ -27,7 +27,7 @@
 - 내보내기 창이 **저장 위치**를 확인합니다. 보관함 밖의 폴더와 윈도우가 받지 않는 이름을 막고, 자리를 막고 있는 파일이나 폴더가 있으면 이름을 알려 줍니다.
 - `theme`를 Slidev와 같게 읽습니다. 값이 빈 `theme:`은 없는 것으로 보고, 경로 `themes/x`와 `@/themes/x`도 씁니다. `config:` 아래에 적은 내보내기 시간 제한도 따릅니다.
 - 받다가 끊긴 테마가 받은 것으로 보이던 문제를 고쳤습니다. 명령을 다시 복사하면 남은 폴더를 지웁니다.
-- 테마 경로에 `%`가 있으면 슬라이드가 비고 내보내기가 멈추던 문제를 고쳤습니다.
+- 테마 경로에 `%`나 `#`이 있으면 슬라이드가 비고 내보내기가 멈추던 문제를 고쳤습니다.
 - 「불편한 점 보내기」의 내용은 GitHub가 받는 60,000자까지만 적힙니다.
 
 ## 0.5.4

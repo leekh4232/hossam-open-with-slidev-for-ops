@@ -157,6 +157,19 @@ h1 { background: url(/art/css.svg) }
     assert.equal((fs.readFileSync(path.join(dir, 'slides.md'), 'utf8').match(/!\[/g) ?? []).length, 2)
   })
 
+  test('이름에 #이 든 폴더의 테마도 씀', async () => {
+    const first = async (name: string) => {
+      const theme = path.join(root, name, '테마')
+      fs.mkdirSync(path.join(theme, 'layouts'), { recursive: true })
+      fs.writeFileSync(path.join(theme, 'package.json'), '{"name":"slidev-theme-t","version":"1.0.0"}')
+      fs.writeFileSync(path.join(theme, 'layouts', 'cover.vue'), '<template><div class="theme-cover" style="border: 20px solid blue"><slot /></div></template>')
+      const html = await new Exporter({ ...job, theme }).run('html', null, '', () => {})
+      assert.ok(fs.readFileSync(html, 'utf8').includes('theme-cover'))
+      return fs.readFileSync(path.join(await new Exporter({ ...job, theme }).run('md', browser, '', () => {}), '1.png'))
+    }
+    assert.ok((await first('C# 수업')).equals(await first('수업')))
+  })
+
   // 덱을 다른 폴더에 복사해 PDF와 Markdown으로 함께 내보냄
   const exportBoth = (name: string, change: (dir: string) => void) => Promise.all((['pdf', 'md'] as const).map(async format => {
     const dir = path.join(root, `${name} ${format}`)

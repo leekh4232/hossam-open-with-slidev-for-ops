@@ -96,8 +96,8 @@ const answers = (port: number) => new Promise<boolean>(resolve => {
 
 function slidevArgs(job: Job): string[] {
   const helpers = helperFolder(job.data)
-  // glob-fix: "[01] 과목" 같은 대괄호 경로에서 컴포넌트를 찾게 함. percent-fix: 경로에 %가 있어도 슬라이드가 열리게 함
-  return [...['guard.cjs', 'vite-cache.cjs', 'glob-fix.cjs', 'percent-fix.cjs'].flatMap(f => ['-r', path.join(helpers, f)]), path.join(job.setup.slidev, 'bin', 'slidev.mjs')]
+  // glob-fix: "[01] 과목" 같은 대괄호 경로에서 컴포넌트를 찾게 함. percent-fix: 경로에 %가 있어도 슬라이드가 열리게 함. hash-fix: "C# 수업" 같은 폴더의 테마를 찾게 함
+  return [...['guard.cjs', 'vite-cache.cjs', 'glob-fix.cjs', 'percent-fix.cjs', 'hash-fix.cjs'].flatMap(f => ['-r', path.join(helpers, f)]), path.join(job.setup.slidev, 'bin', 'slidev.mjs')]
 }
 
 // ---------- 미리보기 서버 ----------
